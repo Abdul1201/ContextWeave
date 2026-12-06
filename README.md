@@ -20,6 +20,7 @@ node dist/cli/index.js index examples/fixture
 node dist/cli/index.js reuse examples/fixture --json
 node dist/cli/index.js compile examples/fixture --task "formatTitle normalizeTitle" --budget 10000 --json
 node dist/cli/index.js route --models examples/models.json --task-kind design --reasoning-effort high --context-tokens 20000 --output-tokens 3000 --json
+node dist/cli/index.js dashboard examples/fixture --task "formatTitle normalizeTitle" --budget 10000 --models examples/models.json --task-kind edit --reasoning-effort medium --output-tokens 1000 --out ..\ContextWeave-report.html
 ```
 
 For development without a production build:
@@ -34,6 +35,7 @@ The package and installed executable are named `contextweave`. The current comma
 - `contextweave reuse <repository> [--json]` — show declarations with identical normalized Tree-sitter syntax and their provenance.
 - `contextweave compile <repository> --task <text> --budget <tokens> [--required <path>] [--json]` — retrieve whole source files using AST symbol matches, include local dependencies, related tests, applicable instructions, and project manifests, then count the complete bundle with `js-tiktoken` (`cl100k_base`). Repeat `--required` to make files mandatory.
 - `contextweave route --models <catalog.json> --task-kind <kind> --reasoning-effort <effort> --context-tokens <n> --output-tokens <n> [--json]` — recommend the lowest caller-ranked capable profile that fits the context and output reserve. This local dry run reads a caller-supplied catalog and never calls a provider.
+- `contextweave dashboard <repository> --task <text> --budget <tokens> --models <catalog.json> --task-kind <kind> --reasoning-effort <effort> --output-tokens <n> --out <report.html>` — write a standalone local report for index, reuse, compilation, and route evidence. The output path must be outside the analyzed repository and must not already exist. The report contains metadata and paths, never source bodies or compiled bundles.
 
 The demo in `examples/fixture/` includes a reusable utility, an importing dependency, a test, and ignored/irrelevant files. Reuse matches are review candidates, not claims of equivalent behavior. A measured demo compile for task `formatTitle normalizeTitle` counted 389 eligible-context tokens and 214 bundle tokens (44.99% reduction); these are local tokenizer estimates for that fixture, not benchmark results or provider usage. A 1-token budget run reports a conflict and emits no partial bundle. Unsupported, ignored, oversized, or secret-suspect files are listed as omissions; only supported source/context files enter the full-repository baseline.
 
@@ -44,6 +46,10 @@ Run `npm run benchmark` to compare the full eligible fixture, task-term seed ret
 ## Local routing recommendation
 
 `examples/models.json` shows the catalog schema. The `costRank`, context window, task kinds, and reasoning efforts are sample inputs, not current provider specifications or prices. Update profiles from sources you trust. A recommendation requires a profile that supports both requested task kind and reasoning effort and can fit `contextTokens + outputTokens`; otherwise the command returns a reasoned no-route status.
+
+## Standalone dashboard
+
+The dashboard command writes one self-contained HTML report and starts no server. It has no remote assets or network calls. It refuses output inside the analyzed repository and will not replace an existing report. See [`docs/dashboard.md`](docs/dashboard.md) for the report contents and safety boundaries.
 
 ## How Codex contributed
 

@@ -8,7 +8,7 @@
 
 ## Results
 - Clean dependency installation: `npm ci` passed from the lockfile after the package's native dependency scripts were explicitly allow-listed in `package.json`.
-- Unit tests: `npm test` passed, 8 files / 34 tests.
+- Unit tests: `npm test` passed, 10 files / 40 tests.
 - TypeScript build: `npm run build` passed.
 - CLI demo: `scripts/demo.ps1` passed. Index, reuse, and the successful compile exited 0; the deliberately undersized compile budget exited 3 and emitted no partial bundle.
 - Compiler accounting: for task `formatTitle normalizeTitle`, direct `js-tiktoken` counts matched the serialized output (389 eligible-context baseline tokens, 214 bundle tokens, 44.99% reduction). This is one synthetic fixture run, not a comparative benchmark or provider-usage measurement.
@@ -39,3 +39,15 @@
 - `npm test` passed, 8 files / 34 tests; `npm run build` passed.
 - `npm run dev -- route --models examples/models.json --task-kind design --reasoning-effort high --context-tokens 20000 --output-tokens 3000 --json` returned `recommended` and selected `reasoning-large` from the sample catalog with a 23,000-token fit requirement.
 - The CLI test verifies local JSON output, candidate rejection reasons, malformed arguments, and that no provider invocation field is emitted. No provider or network integration exists in this module.
+
+## Dashboard verification results
+- `npm test` passed, 10 files / 40 tests; `npm run build` and `npm pack --dry-run` passed.
+- Unit tests confirm index/reuse/compile/route evidence renders, malicious task/symbol strings are escaped, and raw source sentinel text is absent.
+- CLI tests confirm report creation outside the analyzed root, refusal inside the root, refusal to overwrite, and malformed model catalog rejection.
+- The generated report has no remote dependencies; the dashboard command does not start a server.
+- MCP currently has a design plan only; no protocol tests or runtime support are claimed.
+
+## Dashboard verification plan
+- Verify the HTML contains accessible sections and safely escaped metadata, with no source body, serialized context bundle, or remote resources.
+- Verify explicit output paths stay outside the analyzed root and existing files are never overwritten.
+- Re-run the project test/build/package checks plus demo and benchmark commands.

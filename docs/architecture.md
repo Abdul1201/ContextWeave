@@ -13,8 +13,9 @@
 - `src/compressor/compiler.ts` matches task terms against AST-derived symbols, expands local dependency closure and importing tests, includes applicable `AGENTS.md`/`package.json` files and the root README, and emits complete selected files only. One tokenizer/serializer computes both eligible-repository baseline and output counts.
 - `src/benchmark/benchmark.ts` compares the compiler's eligible-repository baseline, task-only seeds, and expanded retrieval on fixed fixtures while reusing the same index, serializer, and tokenizer.
 - `src/router/advisor.ts` selects from caller-provided model profiles by task kind, reasoning effort, context fit, and ordinal cost rank. It performs no provider discovery or execution.
-- `src/cli/` provides `index`, `reuse`, `compile`, and `route` in text or JSON form and calls the same exported core as library consumers.
+- `src/dashboard/render.ts` generates a standalone, accessible HTML report from metadata and evidence; it does not include source bodies or bundles.
+- `src/cli/` provides `index`, `reuse`, `compile`, `route`, and `dashboard` and calls the same exported core as library consumers.
 
 ## Boundaries and next milestones
 
-This compiler does not perform partial AST pruning. If selected files exceed budget it returns a conflict and no bundle. Import resolution covers relative static imports only; dynamic imports, `require`, package aliases, and type-aware edges are not resolved. The dashboard and MCP adapter remain future work. The routing policy only interprets caller-supplied profile data; provider execution is not implemented.
+This compiler does not perform partial AST pruning. If selected files exceed budget it returns a conflict and no bundle. Import resolution covers relative static imports only; dynamic imports, `require`, package aliases, and type-aware edges are not resolved. MCP adapter implementation remains future work. The routing policy only interprets caller-supplied profile data; provider execution is not implemented.

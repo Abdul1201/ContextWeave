@@ -17,3 +17,7 @@ Compiler review checked ambiguous/unresolved imports, root escapes, required pat
 Benchmark review confirmed all strategies share the same index, serializer, and tokenizer; task cases and ordering are stable; raw results contain path/count/digest evidence rather than source; and repeated runs are byte-identical. Results are clearly labeled synthetic and make no production or answer-quality claims.
 
 Routing review confirmed recommendations use only caller-supplied profiles, enforce context/output fit, treat cost rank as an ordinal input, expose candidate rejection reasons, and make no provider call or content transfer. Catalog values are user-maintained and are not verified against live provider specifications.
+
+Dashboard review confirmed metadata-only rendering, escaped dynamic values, inline assets, repository-boundary enforcement, and exclusive output creation. The report does not provide source previews; generated HTML may still expose repository paths and task text entered by the user.
+
+Dashboard review must confirm no source or compiled bundle is embedded, all derived text is escaped and rendered safely, there are no remote dependencies, and the selected output cannot mutate the analyzed repository or overwrite existing files.

@@ -33,8 +33,14 @@ The full challenge scope also requires secret-safe exports and unresolved import
 ## Completed milestone: reproducible retrieval benchmarks
 The offline harness compares eligible-repository baseline, task-term retrieval, and expanded retrieval for two checked-in synthetic tasks. It stores deterministic raw JSON and documents reproduction and measurement limits.
 
+## Completed milestone: local dashboard
+The dashboard CLI writes a standalone, read-only HTML report for index/reuse/compiler evidence and a caller-catalog route recommendation. It avoids external services and omits raw source and compiled bundles.
+
+## Next planned task: MCP integration plan
+Document a future local stdio adapter that exposes the same read-only core operations without duplicating parsing, tokenization, or routing policy. Keep the adapter unimplemented until protocol SDK and host constraints are reviewed.
+
 ## Completed milestone: model advisor and dry-run routing
 The local policy selects a caller-supplied profile by task capability, reasoning effort, context-window fit, and caller-assigned ordinal cost rank. The CLI returns explanations and no-route statuses without invoking providers.
 
 ## Next planned task: local dashboard
-Provide a read-only local interface for indexing, reuse evidence, context compilation, benchmark summaries, and route recommendations. Keep analyzed repositories read-only and avoid external services.
+Generate a standalone, read-only HTML report for index/reuse/compiler evidence and route recommendations. Keep analyzed repositories read-only, avoid external services, and do not embed raw source or compiled bundles in the report.

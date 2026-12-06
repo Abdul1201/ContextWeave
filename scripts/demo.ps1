@@ -31,3 +31,4 @@ if ($LASTEXITCODE -ne 3) {
 }
 
 Write-Output "ContextWeave budget conflict confirmed with no bundle."
+$global:LASTEXITCODE = 0

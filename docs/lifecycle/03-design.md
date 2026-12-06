@@ -102,3 +102,33 @@ Provide a local CLI that can explain where reusable JavaScript/TypeScript code l
 - Unit-test context boundary fit, insufficient context, task/effort incompatibility, lower cost-rank selection, deterministic ties, malformed/duplicate profiles, and no-route explanations.
 - CLI-test the example catalog JSON output and confirm no provider call path exists.
 - Run `npm test`, `npm run build`, and a route dry run; inspect help text, product naming, and docs.
+
+## Local dashboard design (next module)
+
+### Acceptance criteria
+- Add `contextweave dashboard <repository> --task <text> --budget <tokens> --models <catalog.json> --task-kind <kind> --reasoning-effort <effort> --output-tokens <n> --out <report.html>`.
+- Reuse `indexRepository`, `findReuseCandidates`, `compileContext`, and `recommendModel` data contracts where applicable; do not implement parsing, tokenization, reuse matching, or routing logic again.
+- Generate a self-contained HTML file with no CDN, remote fonts, external scripts, or network calls. Show ContextWeave identity, indexed file/symbol counts, reuse candidates with provenance, compile token totals/status and selected paths, and a sample-catalog route recommendation.
+- Do not embed source bodies or compiler bundle content. Dynamic strings must be HTML-escaped; the report only displays metadata and evidence already returned by safe local modules.
+- Use semantic headings, labeled search, readable tables, visible keyboard focus, and responsive layout. Search filters symbols and reuse candidates without external libraries.
+- Require an explicit output file path whose resolved parent exists; reject outputs inside the analyzed repository and refuse overwrite. Keep target analysis read-only.
+- Add tests for generated sections, escaping adversarial names/task text, absence of raw source/bundle, output boundary checks, and overwrite refusal.
+
+### Design decisions
+- Generate a static artifact rather than start a server. This avoids an HTTP attack surface, service lifecycle, and unexpected network exposure.
+- Use inline CSS/JavaScript only and render repository-derived values as escaped text/attributes. Keep HTML generation in `src/dashboard/` and output-path/write policy in the CLI.
+- Require task and budget so the report consistently includes context compiler evidence. Use the caller-supplied catalog and route requirements for the recommendation panel; display catalog-derived constraints and clarify that no provider is called.
+- On report-generation errors, return a nonzero CLI code and leave the target repository unchanged. Use exclusive file creation so existing reports are not silently replaced.
+
+### Verification plan
+- Unit-test dashboard HTML for required semantic sections, data rendering, escaping, source/bundle omission, and search-field presence.
+- CLI-test generation to an external temp directory, refusal for output inside the source root, refusal to overwrite, and malformed arguments.
+- Run the generated report command, `npm test`, `npm run build`, `npm pack --dry-run`, and the existing demo/benchmark workflows.
+
+## MCP adapter integration plan (documentation scope)
+- Future adapter should use a maintained MCP TypeScript SDK after a current protocol/security review and pinned dependency selection.
+- Keep transport local over stdio. Do not expose an HTTP listener, connect to provider APIs, or execute analyzed repository code.
+- Expose thin tools for repository index, reuse candidates, context compilation, and local model recommendation by delegating to the existing exported core functions.
+- Validate and bound tool input, require a caller-authorized repository root, preserve read-only traversal, and return structured status/provenance rather than guessing or suppressing conflicts.
+- Treat compile output as sensitive because it can contain selected source. Do not log bundle contents; let the MCP host/user control where results are sent.
+- Add protocol integration tests, tool-schema tests, boundary/symlink tests, and host launch documentation before claiming MCP support.

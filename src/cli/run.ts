@@ -1,8 +1,10 @@
-import { readFile } from "node:fs/promises";
+import { readFile, realpath, writeFile } from "node:fs/promises";
+import path from "node:path";
 import { indexRepository } from "../indexer/index.js";
 import { findReuseCandidates } from "../reuse/match.js";
 import { compileContext } from "../compressor/compiler.js";
 import { recommendModel, type ModelProfile, type RouteRequest } from "../router/advisor.js";
+import { renderDashboard } from "../dashboard/render.js";
 
 interface Output {
   stdout: (value: string, appendNewline?: boolean) => void;
@@ -16,6 +18,7 @@ Usage:
   contextweave reuse <repository> [--json]
   contextweave compile <repository> --task <text> --budget <tokens> [--required <path>] [--json]
   contextweave route --models <catalog.json> --task-kind <kind> --reasoning-effort <effort> --context-tokens <n> --output-tokens <n> [--json]
+  contextweave dashboard <repository> --task <text> --budget <tokens> --models <catalog.json> --task-kind <kind> --reasoning-effort <effort> --output-tokens <n> --out <report.html>
   contextweave --help
 
 Commands:
@@ -23,6 +26,7 @@ Commands:
   reuse   Find exact normalized AST matches to review as reuse candidates.
   compile Compile task-focused, dependency-aware context within a token budget.
   route   Recommend a model from a local catalog; does not call a provider.
+  dashboard Generate a standalone evidence report outside the analyzed repository.
 
 Analyzed repositories are read-only. ContextWeave does not execute repository code.`;
 
@@ -38,6 +42,68 @@ export async function runCli(args: string[], output: Output = defaultOutput): Pr
   }
 
   const [command, ...rest] = args;
+  if (command === "dashboard") {
+    const parsed = parseDashboardArguments(rest);
+    if ("error" in parsed) {
+      output.stderr(`ContextWeave: ${parsed.error}`);
+      return 2;
+    }
+    try {
+      const index = await indexRepository(parsed.root);
+      const compilation = compileContext(index, { task: parsed.task, budget: parsed.budget });
+      const models = await readModelCatalog(parsed.modelsPath);
+      const route: { status: string; explanation: string; selectedModel?: { id: string; provider: string } } = compilation.outputTokenEstimate === null
+        ? { status: "not_evaluated", explanation: `No route recommendation because compilation status is ${compilation.status}.` }
+        : recommendModel({
+          taskKind: parsed.request.taskKind,
+          reasoningEffort: parsed.request.reasoningEffort,
+          contextTokens: compilation.outputTokenEstimate,
+          reservedOutputTokens: parsed.request.reservedOutputTokens,
+        }, models);
+      const html = renderDashboard({
+        repositoryName: path.basename(index.root),
+        task: compilation.task,
+        budget: compilation.budget,
+        indexedFileCount: index.files.length,
+        symbols: index.symbols.map(({ name, kind, signature, path: filePath, startLine }) => ({ name, kind, signature, path: filePath, startLine })),
+        reuseCandidates: findReuseCandidates(index).map((candidate) => ({
+          explanation: candidate.explanation,
+          symbols: candidate.symbols.map(({ name, signature, path: filePath, startLine }) => ({ name, signature, path: filePath, startLine })),
+        })),
+        compilation: {
+          status: compilation.status,
+          inputTokenEstimate: compilation.inputTokenEstimate,
+          outputTokenEstimate: compilation.outputTokenEstimate,
+          reductionPercentage: compilation.reductionPercentage,
+          selectedFiles: compilation.selectedFiles.map(({ path: filePath, roles }) => ({ path: filePath, roles })),
+        },
+        route: {
+          status: route.status,
+          modelId: route.status === "recommended" ? route.selectedModel?.id : undefined,
+          provider: route.status === "recommended" ? route.selectedModel?.provider : undefined,
+          explanation: route.explanation,
+        },
+      });
+      const rootPath = await realpath(index.root);
+      const requestedOutput = path.resolve(parsed.outputPath);
+      const outputParent = await realpath(path.dirname(requestedOutput));
+      const resolvedOutput = path.join(outputParent, path.basename(requestedOutput));
+      const relativeOutput = path.relative(rootPath, resolvedOutput);
+      const outputIsInsideRoot = relativeOutput === "" ||
+        (relativeOutput !== ".." && !relativeOutput.startsWith(`..${path.sep}`) && !path.isAbsolute(relativeOutput));
+      if (outputIsInsideRoot) {
+        throw new Error("Dashboard output must be outside the analyzed repository");
+      }
+      await writeFile(resolvedOutput, html, { encoding: "utf8", flag: "wx" });
+      output.stdout(`ContextWeave dashboard wrote ${path.basename(resolvedOutput)}. Open the standalone report locally.`);
+      return 0;
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Unexpected dashboard error";
+      output.stderr(`ContextWeave: ${message}`);
+      return 1;
+    }
+  }
+
   if (command === "route") {
     const parsed = parseRouteArguments(rest);
     if ("error" in parsed) {
@@ -45,11 +111,8 @@ export async function runCli(args: string[], output: Output = defaultOutput): Pr
       return 2;
     }
     try {
-      const catalogValue: unknown = JSON.parse(await readFile(parsed.modelsPath, "utf8"));
-      if (!catalogValue || typeof catalogValue !== "object" || !Array.isArray((catalogValue as { models?: unknown }).models)) {
-        throw new Error("Model catalog must be a JSON object with a models array");
-      }
-      const result = recommendModel(parsed.request, (catalogValue as { models: ModelProfile[] }).models);
+      const models = await readModelCatalog(parsed.modelsPath);
+      const result = recommendModel(parsed.request, models);
       if (parsed.json) output.stdout(JSON.stringify(result, null, 2));
       else {
         output.stdout(`ContextWeave route ${result.status}${result.selectedModel ? `: ${result.selectedModel.id} (${result.selectedModel.provider})` : ""}.`);
@@ -157,6 +220,57 @@ export async function runCli(args: string[], output: Output = defaultOutput): Pr
     output.stderr(`ContextWeave: ${message}`);
     return 1;
   }
+}
+
+async function readModelCatalog(modelsPath: string): Promise<ModelProfile[]> {
+  const catalogValue: unknown = JSON.parse(await readFile(modelsPath, "utf8"));
+  if (!catalogValue || typeof catalogValue !== "object" || !Array.isArray((catalogValue as { models?: unknown }).models)) {
+    throw new Error("Model catalog must be a JSON object with a models array");
+  }
+  return (catalogValue as { models: ModelProfile[] }).models;
+}
+
+function parseDashboardArguments(args: string[]): {
+  root: string;
+  task: string;
+  budget: number;
+  modelsPath: string;
+  request: RouteRequest;
+  outputPath: string;
+} | { error: string } {
+  const root = args[0];
+  if (!root || root.startsWith("--")) return { error: "dashboard requires a repository path" };
+  const valueFlags = new Set(["--task", "--budget", "--models", "--task-kind", "--reasoning-effort", "--output-tokens", "--out"]);
+  const values = new Map<string, string>();
+  for (let index = 1; index < args.length; index += 1) {
+    const flag = args[index]!;
+    if (!valueFlags.has(flag)) return { error: `unknown dashboard option "${flag}"` };
+    if (values.has(flag)) return { error: `${flag} may only be provided once` };
+    const value = args[index + 1];
+    if (!value || value.startsWith("--")) return { error: `${flag} requires a value` };
+    values.set(flag, value);
+    index += 1;
+  }
+  const missing = [...valueFlags].filter((flag) => !values.has(flag));
+  if (missing.length > 0) return { error: `dashboard requires ${missing.join(", ")}` };
+  const budget = Number(values.get("--budget"));
+  const outputTokens = Number(values.get("--output-tokens"));
+  if (!Number.isSafeInteger(budget) || budget <= 0 || !Number.isSafeInteger(outputTokens) || outputTokens < 0) {
+    return { error: "--budget must be positive and --output-tokens must be a non-negative safe integer" };
+  }
+  return {
+    root,
+    task: values.get("--task")!,
+    budget,
+    modelsPath: values.get("--models")!,
+    request: {
+      taskKind: values.get("--task-kind") as RouteRequest["taskKind"],
+      reasoningEffort: values.get("--reasoning-effort") as RouteRequest["reasoningEffort"],
+      contextTokens: 0,
+      reservedOutputTokens: outputTokens,
+    },
+    outputPath: values.get("--out")!,
+  };
 }
 
 function parseRouteArguments(args: string[]): { modelsPath: string; request: RouteRequest; json: boolean } | { error: string } {

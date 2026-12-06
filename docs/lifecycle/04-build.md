@@ -1,7 +1,7 @@
 # 04 — Build
 
 ## Current task
-Current status: local model advisor and dry-run routing policy are implemented and verified. Next module: local read-only dashboard; scope is recorded in `01-understand.md`.
+Current status: standalone local dashboard is implemented and verified. Next task: document the read-only MCP adapter integration plan; no MCP runtime is claimed.
 
 ## Before implementation
 - [x] Workspace inspected; empty bootstrap workspace confirmed.
@@ -24,3 +24,6 @@ Current status: local model advisor and dry-run routing policy are implemented a
 - [x] Add pure model recommendation policy with capability, effort, context, and caller-ranked cost constraints.
 - [x] Add local JSON/text `route` CLI, example model catalog, no-route errors, and policy tests.
 - [x] Verify recommendation output and document that no provider is invoked.
+- [x] Generate a standalone dashboard with accessible evidence tables and local filtering.
+- [x] Keep source bodies/bundles out of the report and enforce an external, non-overwrite output path.
+- [x] Test HTML escaping, CLI output boundaries, no-overwrite behavior, and catalog-based routing.
