@@ -1,0 +1,17 @@
+# ContextWeave security notes
+
+## Current protections
+
+- Repository analysis reads files only; ContextWeave does not import or execute repository code or scripts.
+- The caller supplies the root. Child traversal skips symlinks/junctions and checks resolved paths remain inside the root.
+- Root and nested `.gitignore` rules are applied. `.git`, `node_modules`, common build directories, and files larger than 1 MB are skipped.
+- Only `.js`, `.jsx`, `.ts`, and `.tsx` files are parsed. Unsupported files such as `.env` are not read as source.
+- CLI summaries include symbol signatures and provenance, not source bodies or the internal AST fingerprint. Signatures intentionally omit parameter text and literal defaults; fingerprints are SHA-256 hashes of canonicalized AST structure.
+
+## Limits
+
+- Global Git excludes and `.git/info/exclude` are not read in this version.
+- Symbol names and file paths can themselves contain sensitive text; users should choose an authorized repository and review exported paths before sharing output.
+- There is no comprehensive secret scanner or redaction engine yet. Do not treat CLI output as guaranteed secret-free.
+- Tree-sitter can report malformed input and still return partial syntax; syntax issues are surfaced with locations.
+- Reuse groups are syntactic candidates only. A human must verify behavior independently.

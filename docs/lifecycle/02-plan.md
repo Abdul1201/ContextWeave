@@ -13,7 +13,7 @@
 ## Work plan
 - Bootstrap: create ContextWeave instructions, npm metadata, lifecycle docs, evidence folder, and initial Git history.
 - Parser module: initialize language grammars once, parse source, identify declarations/imports from AST nodes, and preserve line spans.
-- Index and reuse: walk supported files within a repository root, rank exact/normalized declaration candidates, and report evidence.
+- Index and reuse: walk supported files within a repository root, respect root/nested `.gitignore` rules, skip `.git`, `node_modules`, and common build output directories, rank exact/normalized declaration candidates, and report evidence.
 - CLI: `index` and `reuse`, text and JSON modes, deterministic ordering, and safe failure behavior.
 - Verify: unit tests for parsing, imports, malformed input, traversal boundaries, matching, and CLI contract; run `npm test` and `npm run build`.
 - Review and document: review diffs, create README/architecture/security notes, update lifecycle/evidence, and propose a scoped commit.

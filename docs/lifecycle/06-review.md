@@ -10,4 +10,4 @@
 - Remaining limitations and unverified challenge requirements are explicit.
 
 ## Status
-Pending implementation. Findings and disposition will be recorded after code review.
+Reviewed the first CLI slice. No blocking defects remain in the tested path. Global Git excludes, semantic import resolution, dynamic imports/`require`, a comprehensive secret scanner, and behavioral equivalence checks remain outside this milestone and are documented as limits. Reuse output retains the “review independently” warning.

@@ -1,0 +1,44 @@
+# ContextWeave
+
+**Find reusable code. Build focused context.**
+
+ContextWeave is a local-first context compiler for JavaScript and TypeScript repositories. Its first CLI milestone parses source with Tree-sitter, indexes declarations and imports with line provenance, and groups exact normalized AST matches as reuse candidates.
+
+## Requirements
+
+- Node.js 22.12 or newer (the current build was verified with Node 24.22.3).
+- npm. On the supplied Windows workspace, invoke it as `C:\Program Files\nodejs\npm.cmd` because npm is not on `PATH`.
+
+## Install and run from a checkout
+
+```powershell
+& 'C:\Program Files\nodejs\npm.cmd' ci
+& 'C:\Program Files\nodejs\npm.cmd' test
+& 'C:\Program Files\nodejs\npm.cmd' run build
+node dist/cli/index.js index examples/fixture
+node dist/cli/index.js reuse examples/fixture --json
+```
+
+For development without a production build:
+
+```powershell
+& 'C:\Program Files\nodejs\npm.cmd' run dev -- index examples/fixture --json
+```
+
+The package and installed executable are named `contextweave`. The current commands are:
+
+- `contextweave index <repository> [--json]` — list supported source files, declaration signatures, import specifiers, syntax issues, and source locations.
+- `contextweave reuse <repository> [--json]` — show declarations with identical normalized Tree-sitter syntax and their provenance.
+
+The demo in `examples/fixture/` includes a reusable utility, an importing dependency, a test, and ignored/irrelevant files. Reuse matches are review candidates, not claims of equivalent behavior. The first release does not yet compile dependency-aware context bundles or count/prune tokens.
+
+## How Codex contributed
+
+Codex initialized this project from an empty workspace, recorded the lifecycle and design decisions before implementation, checked npm package compatibility, built the parser/index/reuse CLI, and added Vitest tests. Challenge rules for the referenced GeeksforGeeks “1-Month Build Challenge” were not available in authoritative materials during this build; see [the rubric-to-evidence checklist](docs/rubric-to-evidence.md) for the current verification status. The session did not observe or independently verify a model/effort setting.
+
+## Project docs
+
+- [Architecture](docs/architecture.md)
+- [Security notes](docs/security.md)
+- [Lifecycle](docs/lifecycle/01-understand.md)
+- [Evidence log](evidence/model-discipline-log.md)

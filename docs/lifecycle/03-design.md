@@ -17,10 +17,10 @@ Provide a local CLI that can explain where reusable JavaScript/TypeScript code l
 
 ## Decisions
 - Supported source extensions in this slice: `.ts`, `.tsx`, `.js`, `.jsx`; grammar selection follows the extension.
-- Extract declaration nodes from AST node types, not regex. Preserve exact source text and 1-based inclusive line spans. For a stable first signature, derive the declaration header by AST child boundaries and whitespace normalization; do not remove comments with regex.
+- Extract declaration nodes from AST node types, not regex. Preserve exact source text and 1-based inclusive line spans. Callable summaries use the AST name and the count of non-extra parameter nodes; comments do not affect arity. Do not remove comments with regex.
 - Import edges are syntactic specifiers and remain unresolved until a later resolver stage.
-- Walk only regular files under the caller-supplied root, skip `.git`, `node_modules`, and common build output directories, and do not follow symlinks.
-- Candidate ranking starts with exact normalized declaration source and a documented normalized syntax representation. Report normalization and source spans. Similarity is a candidate hint only.
+- Walk only regular files under the caller-supplied root, apply root and nested `.gitignore` patterns, skip `.git`, `node_modules`, and common build output directories, and do not follow symlinks. Global Git excludes are not read in this first slice.
+- Candidate grouping uses identical SHA-256 fingerprints of canonical Tree-sitter ASTs plus matching kind/signature summaries. Comments and formatting are ignored; identifiers and literals remain. Report source spans. A match is only a reuse candidate.
 - Emit JSON on `--json`; default text output includes the ContextWeave name. Exit nonzero for invalid arguments or inaccessible root.
 - Never invoke repository scripts or load repository modules while indexing.
 
@@ -29,5 +29,5 @@ Provide a local CLI that can explain where reusable JavaScript/TypeScript code l
 
 ## Verification plan
 - Unit-test grammar selection, valid/malformed syntax, declaration extraction, import spans/specifiers, duplicate candidates, and stable output.
-- Exercise invalid roots and ensure traversal skips ignored directories and symlinks.
+- Exercise invalid roots and ensure traversal skips `.gitignore`-excluded paths, ignored directories, and symlinks.
 - Run `npm test` and `npm run build`; inspect the final diff and package/CLI identity.

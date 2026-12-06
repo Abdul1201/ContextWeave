@@ -11,4 +11,4 @@
 - Release packaging and public publication are out of scope until explicitly requested.
 
 ## Status
-Pending first CLI implementation and verification.
+The package passes local clean install and `npm pack --dry-run`; CI is configured but has not run on a remote provider. No publication, push, or release was requested or performed.

@@ -7,4 +7,4 @@
 - Lifecycle records and `evidence/model-discipline-log.md` with real verification outcomes.
 
 ## Status
-Pending first CLI implementation. Do not publish invented benchmark figures or unverified competition rules.
+README, architecture, security, and rubric-to-evidence checklist are present. The competition-specific rubric remains unverified; no benchmark figures are claimed.
