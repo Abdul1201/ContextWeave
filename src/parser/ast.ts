@@ -90,6 +90,9 @@ function kindForNode(node: Parser.SyntaxNode): string | undefined {
   const mapped = SYMBOL_KINDS.get(node.type);
   if (mapped) return mapped;
   if (node.type !== "variable_declarator") return undefined;
+  let scope = node.parent?.parent ?? null;
+  if (scope?.type === "export_statement") scope = scope.parent;
+  if (scope?.type !== "program") return undefined;
   const value = node.childForFieldName("value");
   return value && ["arrow_function", "function_expression"].includes(value.type) ? "function" : "variable";
 }

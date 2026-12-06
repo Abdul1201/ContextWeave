@@ -17,6 +17,7 @@
 - CLI: `index` and `reuse`, text and JSON modes, deterministic ordering, and safe failure behavior.
 - Verify: unit tests for parsing, imports, malformed input, traversal boundaries, matching, and CLI contract; run `npm test` and `npm run build`.
 - Review and document: review diffs, create README/architecture/security notes, update lifecycle/evidence, and propose a scoped commit.
+- Context compiler: retain source text only in the in-memory index; resolve supported relative imports; retrieve symbols from task terms and explicit required paths; expand dependencies and importing tests; include applicable `AGENTS.md` files plus root package/readme context; reject malformed or secret-suspect selected files; serialize complete files; count the exact serialized bundle and full-repository baseline with `js-tiktoken`; return a conflict instead of partial output when selected context exceeds budget.
 
 ## Gate and constraints
 - Do not add routing, compression, a web dashboard, an MCP adapter, or benchmark claims in this first slice.

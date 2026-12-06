@@ -29,6 +29,12 @@ describe("parseSource", () => {
     expect(parsed.symbols[0].signature).toBe("function add/2");
   });
 
+  it("keeps block-local variables out of repository-level symbols", () => {
+    const parsed = parseSource("src/math.js", "export function add(a, b) { const temporary = a + b; return temporary; }");
+
+    expect(parsed.symbols.map((symbol) => symbol.name)).toEqual(["add"]);
+  });
+
   it("reports malformed source using AST error nodes without throwing", () => {
     const parsed = parseSource("broken.ts", "export function missing( {");
 

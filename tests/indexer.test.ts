@@ -32,23 +32,30 @@ describe("indexRepository", () => {
     expect(result.files).toEqual(["src/main.ts"]);
     expect(result.symbols.map((symbol) => symbol.name)).toEqual(["value"]);
     expect(result.imports[0]).toMatchObject({ specifier: "./dep.js", path: "src/main.ts" });
+    expect(result.fileExclusions).toContainEqual({ path: "node_modules/", reason: "directory excluded by ContextWeave defaults" });
+    expect(result.fileExclusions).toContainEqual({ path: "dist/", reason: "directory excluded by ContextWeave defaults" });
+    expect(result.fileExclusions).toContainEqual({ path: ".env", reason: "unsupported file type" });
   });
 
   it("applies root and nested .gitignore rules before reading source files", async () => {
     const root = await makeRoot();
     await mkdir(path.join(root, "src"), { recursive: true });
     await mkdir(path.join(root, "ignored"));
-    await writeFile(path.join(root, ".gitignore"), "private.js\nignored/\n");
-    await writeFile(path.join(root, "src", ".gitignore"), "local.js\n");
+    await writeFile(path.join(root, ".gitignore"), "private.js\nignored/\nsrc/keep.js\n");
+    await writeFile(path.join(root, "src", ".gitignore"), "local.js\n!keep.js\n");
     await writeFile(path.join(root, "src", "main.ts"), "export function visible() {}");
+    await writeFile(path.join(root, "src", "keep.js"), "export function restored() {}");
     await writeFile(path.join(root, "src", "local.js"), "export function localSecret() {}");
     await writeFile(path.join(root, "private.js"), "export function privateSecret() {}");
     await writeFile(path.join(root, "ignored", "ignored.js"), "export function ignored() {}");
 
     const result = await indexRepository(root);
 
-    expect(result.files).toEqual(["src/main.ts"]);
-    expect(result.symbols.map((symbol) => symbol.name)).toEqual(["visible"]);
+    expect(result.files).toEqual(["src/keep.js", "src/main.ts"]);
+    expect(result.symbols.map((symbol) => symbol.name)).toEqual(["restored", "visible"]);
+    expect(result.fileExclusions).toContainEqual({ path: "ignored/", reason: "directory excluded by .gitignore" });
+    expect(result.fileExclusions).toContainEqual({ path: "src/local.js", reason: "file excluded by .gitignore" });
+    expect(result.fileExclusions).not.toContainEqual({ path: "src/keep.js", reason: "file excluded by .gitignore" });
   });
 
   it("does not follow directory symlinks or junctions outside the root", async () => {
@@ -61,6 +68,7 @@ describe("indexRepository", () => {
     const result = await indexRepository(root);
     expect(result.files).toEqual([]);
     expect(result.symbols).toEqual([]);
+    expect(result.fileExclusions).toContainEqual({ path: "linked", reason: "symlink not followed" });
   });
 
   it("rejects non-directory and inaccessible roots", async () => {
@@ -80,5 +88,6 @@ describe("indexRepository", () => {
     const result = await indexRepository(root);
     expect(result.files).toEqual([]);
     expect(result.skippedLargeFiles).toEqual(["large.js"]);
+    expect(result.fileExclusions).toContainEqual({ path: "large.js", reason: "source file exceeds the 1 MB indexing limit" });
   });
 });

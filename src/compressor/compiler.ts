@@ -1,0 +1,422 @@
+import { getEncoding } from "js-tiktoken";
+import path from "node:path";
+import type { RepositoryIndex } from "../indexer/index.js";
+import { resolveImport, type ImportResolution } from "../indexer/resolve.js";
+
+export const TOKEN_ENCODING = "cl100k_base" as const;
+
+export interface CompileOptions {
+  task: string;
+  budget: number;
+  requiredPaths?: string[];
+}
+
+export interface SelectedContextFile {
+  path: string;
+  roles: string[];
+  matchedTerms: string[];
+  relevanceScore: number;
+}
+
+export interface ContextOmission {
+  path: string;
+  reason: string;
+}
+
+export interface UnresolvedContextImport {
+  fromPath: string;
+  specifier: string;
+  status: Extract<ImportResolution["status"], "unresolved" | "ambiguous" | "root_escape">;
+  candidates: string[];
+}
+
+export interface CompileResult {
+  product: "ContextWeave";
+  command: "compile";
+  status: "ready" | "no_match" | "budget_conflict" | "missing_required" | "sensitive_context" | "invalid_source";
+  task: string;
+  budget: number;
+  encoding: typeof TOKEN_ENCODING;
+  inputTokenEstimate: number;
+  outputTokenEstimate: number | null;
+  reductionPercentage: number | null;
+  selectedFiles: SelectedContextFile[];
+  omittedFiles: ContextOmission[];
+  missingRequiredFiles: string[];
+  unresolvedImports: UnresolvedContextImport[];
+  syntaxIssues: Array<{ path: string; startLine: number; endLine: number; kind: string }>;
+  budgetConflict: { requiredTokens: number; overBy: number } | null;
+  bundle?: string;
+}
+
+type FileRole = "task_match" | "dependency" | "related_test" | "instruction" | "project_metadata" | "required";
+
+interface MutableSelection {
+  roles: Set<FileRole>;
+  matchedTerms: Set<string>;
+  relevanceScore: number;
+}
+
+interface BundleFile {
+  path: string;
+  content: string;
+  roles: string[];
+}
+
+const tokenEncoder = getEncoding(TOKEN_ENCODING);
+const SECRET_PATTERNS = [
+  /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/,
+  /\bAKIA[0-9A-Z]{16}\b/,
+  /\bxox[baprs]-[A-Za-z0-9-]{20,}\b/,
+  /\bgh[pousr]_[A-Za-z0-9]{20,}\b/,
+  /\bgithub_pat_[A-Za-z0-9_]{20,}\b/,
+  /\bsk-(?:proj-)?[A-Za-z0-9_-]{20,}\b/,
+];
+
+function countTokens(text: string): number {
+  return tokenEncoder.encode(text, [], []).length;
+}
+
+function hasSuspectedSecret(content: string): boolean {
+  return SECRET_PATTERNS.some((pattern) => pattern.test(content));
+}
+
+function taskTerms(task: string): string[] {
+  return [...new Set(task.toLowerCase().split(/[^\p{L}\p{N}_$]+/u).filter(Boolean))];
+}
+
+function scoreSymbol(pathName: string, symbolName: string, signature: string, terms: string[]) {
+  const fields = [symbolName.toLowerCase(), signature.toLowerCase(), pathName.toLowerCase()];
+  const matchedTerms = new Set<string>();
+  let score = 0;
+  for (const term of terms) {
+    const fieldIndex = fields.findIndex((field) => field.includes(term));
+    if (fieldIndex < 0) continue;
+    matchedTerms.add(term);
+    score += fieldIndex === 0 ? 5 : fieldIndex === 1 ? 3 : 2;
+  }
+  return { score, matchedTerms };
+}
+
+function normalizeRequiredPath(value: string): string | undefined {
+  const portable = value.replaceAll("\\", "/");
+  const normalized = path.posix.normalize(portable);
+  if (!normalized || normalized === "." || path.posix.isAbsolute(normalized) || normalized === ".." || normalized.startsWith("../")) {
+    return undefined;
+  }
+  return normalized;
+}
+
+function isTestPath(filePath: string): boolean {
+  const lower = filePath.toLowerCase();
+  const parts = lower.split("/");
+  return parts.some((part) => part === "test" || part === "tests") || lower.includes(".test.") || lower.includes(".spec.");
+}
+
+function fenceTicks(content: string): string {
+  let longest = 2;
+  let current = 0;
+  for (const character of content) {
+    if (character === "`") {
+      current += 1;
+      longest = Math.max(longest, current);
+    } else {
+      current = 0;
+    }
+  }
+  return "`".repeat(longest + 1);
+}
+
+function languageForPath(filePath: string): string {
+  const extension = path.posix.extname(filePath).toLowerCase();
+  return extension === ".md" ? "markdown" : extension.slice(1);
+}
+
+function serializeBundle(task: string, budget: number, files: BundleFile[]): string {
+  const ordered = [...files].sort((left, right) => left.path.localeCompare(right.path));
+  const lines = [
+    "# ContextWeave compiled context",
+    "",
+    `Encoding: ${TOKEN_ENCODING}`,
+    `Token budget: ${budget}`,
+    "",
+    "## Task",
+    task,
+    "",
+    "## Included files",
+    ...ordered.map((file) => `- ${file.path} (${file.roles.join(", ")})`),
+    "",
+    "## Source material",
+    "",
+  ];
+
+  for (const file of ordered) {
+    const fence = fenceTicks(file.content);
+    lines.push(`### ${file.path}`, "", `${fence}${languageForPath(file.path)}`, file.content, fence, "");
+  }
+  return lines.join("\n");
+}
+
+function addSelection(
+  selection: Map<string, MutableSelection>,
+  filePath: string,
+  role: FileRole,
+  matchedTerms: Iterable<string> = [],
+  relevanceScore = 0,
+): boolean {
+  const existing = selection.get(filePath);
+  const item = existing ?? { roles: new Set<FileRole>(), matchedTerms: new Set<string>(), relevanceScore: 0 };
+  item.roles.add(role);
+  for (const term of matchedTerms) item.matchedTerms.add(term);
+  item.relevanceScore = Math.max(item.relevanceScore, relevanceScore);
+  selection.set(filePath, item);
+  return !existing;
+}
+
+function applicableInstructionPaths(index: RepositoryIndex, sourcePath: string): string[] {
+  const result: string[] = [];
+  let directory = path.posix.dirname(sourcePath);
+  while (true) {
+    for (const basename of ["AGENTS.md", "package.json"]) {
+      const contextPath = directory === "." ? basename : path.posix.join(directory, basename);
+      if (index.contextByPath.has(contextPath)) result.push(contextPath);
+    }
+    if (directory === ".") break;
+    const parent = path.posix.dirname(directory);
+    directory = parent === directory ? "." : parent;
+  }
+  return result;
+}
+
+function unresolvedImport(
+  fromPath: string,
+  specifier: string,
+  resolution: ImportResolution,
+): UnresolvedContextImport | undefined {
+  if (resolution.status === "unresolved" || resolution.status === "ambiguous" || resolution.status === "root_escape") {
+    return {
+      fromPath,
+      specifier,
+      status: resolution.status,
+      candidates: resolution.status === "root_escape" ? [] : resolution.candidates,
+    };
+  }
+  return undefined;
+}
+
+function percentageReduction(input: number, output: number): number | null {
+  if (input === 0) return null;
+  return Math.round(((input - output) / input) * 10_000) / 100;
+}
+
+/** Compile complete source/context files into a task-focused bundle without silent pruning. */
+export function compileContext(index: RepositoryIndex, options: CompileOptions): CompileResult {
+  if (!Number.isSafeInteger(options.budget) || options.budget <= 0) {
+    throw new Error("Token budget must be a positive safe integer");
+  }
+
+  const availableContent = new Map<string, string>([
+    ...index.sourceByPath.entries(),
+    ...index.contextByPath.entries(),
+  ]);
+  const safeContent = new Map<string, string>();
+  const omittedFiles: ContextOmission[] = index.fileExclusions.map(({ path: filePath, reason }) => ({ path: filePath, reason }));
+  for (const [filePath, content] of availableContent) {
+    if (hasSuspectedSecret(content)) omittedFiles.push({ path: filePath, reason: "suspected secret pattern; file withheld" });
+    else safeContent.set(filePath, content);
+  }
+  const taskIsSensitive = hasSuspectedSecret(options.task);
+  const taskText = taskIsSensitive ? "[withheld: suspected secret pattern]" : options.task;
+  if (taskIsSensitive) omittedFiles.push({ path: "<task>", reason: "suspected secret pattern; task text withheld" });
+
+  const allEligibleFiles: BundleFile[] = [...safeContent.entries()].map(([filePath, content]) => ({
+    path: filePath,
+    content,
+    roles: ["eligible repository context"],
+  }));
+  const baseline = serializeBundle(taskText, options.budget, allEligibleFiles);
+  const inputTokenEstimate = countTokens(baseline);
+  if (taskIsSensitive) {
+    return {
+      product: "ContextWeave",
+      command: "compile",
+      status: "sensitive_context",
+      task: taskText,
+      budget: options.budget,
+      encoding: TOKEN_ENCODING,
+      inputTokenEstimate,
+      outputTokenEstimate: null,
+      reductionPercentage: null,
+      selectedFiles: [],
+      omittedFiles: omittedFiles.sort((left, right) => left.path.localeCompare(right.path)),
+      missingRequiredFiles: [],
+      unresolvedImports: [],
+      syntaxIssues: [],
+      budgetConflict: null,
+    };
+  }
+  const availablePaths = new Set(index.files);
+  const selection = new Map<string, MutableSelection>();
+  const terms = taskTerms(taskText);
+  const seedScores = new Map<string, { score: number; matchedTerms: Set<string> }>();
+
+  for (const symbol of index.symbols) {
+    const scored = scoreSymbol(symbol.path, symbol.name, symbol.signature, terms);
+    if (scored.score === 0) continue;
+    const fileScore = seedScores.get(symbol.path) ?? { score: 0, matchedTerms: new Set<string>() };
+    fileScore.score = Math.max(fileScore.score, scored.score);
+    for (const term of scored.matchedTerms) fileScore.matchedTerms.add(term);
+    seedScores.set(symbol.path, fileScore);
+  }
+  for (const [filePath, match] of seedScores) {
+    addSelection(selection, filePath, "task_match", match.matchedTerms, match.score);
+  }
+
+  const missingRequiredFiles: string[] = [];
+  for (const requested of options.requiredPaths ?? []) {
+    const filePath = normalizeRequiredPath(requested);
+    if (!filePath || !availableContent.has(filePath)) {
+      missingRequiredFiles.push(requested);
+      continue;
+    }
+    addSelection(selection, filePath, "required");
+  }
+
+  const unresolvedImports: UnresolvedContextImport[] = [];
+  const unresolvedKeys = new Set<string>();
+  const processed = new Set<string>();
+  function expandDependencies(initialPaths: string[]): void {
+    const queue = [...initialPaths];
+    while (queue.length > 0) {
+      const importer = queue.shift()!;
+      if (processed.has(importer)) continue;
+      processed.add(importer);
+      for (const item of index.imports.filter((candidate) => candidate.path === importer)) {
+        const resolution = resolveImport(importer, item.specifier, availablePaths);
+        if (resolution.status === "local") {
+          if (addSelection(selection, resolution.path, "dependency")) queue.push(resolution.path);
+        } else {
+          const unresolved = unresolvedImport(importer, item.specifier, resolution);
+          if (unresolved) {
+            const key = `${unresolved.fromPath}\u0000${unresolved.specifier}\u0000${unresolved.status}`;
+            if (!unresolvedKeys.has(key)) {
+              unresolvedKeys.add(key);
+              unresolvedImports.push(unresolved);
+            }
+          }
+        }
+      }
+    }
+  }
+  expandDependencies([...selection.keys()].filter((filePath) => availablePaths.has(filePath)));
+
+  const selectedSourcePaths = new Set([...selection.keys()].filter((filePath) => availablePaths.has(filePath)));
+  const importsByPath = new Map<string, typeof index.imports>();
+  for (const item of index.imports) {
+    const items = importsByPath.get(item.path) ?? [];
+    items.push(item);
+    importsByPath.set(item.path, items);
+  }
+  const relatedTestPaths: string[] = [];
+  for (const filePath of index.files.filter(isTestPath)) {
+    const imports = importsByPath.get(filePath) ?? [];
+    const relatesToSelection = imports.some((item) => {
+      const resolution = resolveImport(filePath, item.specifier, availablePaths);
+      return resolution.status === "local" && selectedSourcePaths.has(resolution.path);
+    });
+    if (relatesToSelection) {
+      addSelection(selection, filePath, "related_test");
+      relatedTestPaths.push(filePath);
+    }
+  }
+  expandDependencies(relatedTestPaths);
+
+  const selectedSourcePathsFinal = [...selection.keys()].filter((filePath) => availablePaths.has(filePath));
+  if (selectedSourcePathsFinal.length > 0) {
+    for (const sourcePath of selectedSourcePathsFinal) {
+      for (const contextPath of applicableInstructionPaths(index, sourcePath)) {
+        addSelection(selection, contextPath, contextPath.endsWith("package.json") ? "project_metadata" : "instruction");
+      }
+    }
+    if (index.contextByPath.has("README.md")) addSelection(selection, "README.md", "project_metadata");
+  }
+
+  for (const filePath of [...selection.keys()]) {
+    if (!availableContent.has(filePath)) omittedFiles.push({ path: filePath, reason: "required path is unavailable or excluded" });
+  }
+
+  const selectedFiles: SelectedContextFile[] = [...selection.entries()]
+    .map(([filePath, item]) => ({
+      path: filePath,
+      roles: [...item.roles].sort(),
+      matchedTerms: [...item.matchedTerms].sort(),
+      relevanceScore: item.relevanceScore,
+    }))
+    .sort((left, right) => left.path.localeCompare(right.path));
+  const selectedPaths = new Set(selectedFiles.map((file) => file.path));
+  const suspiciousSelected = selectedFiles.filter((file) => availableContent.has(file.path) && !safeContent.has(file.path));
+  const syntaxIssues = index.issues.filter((issue) => selectedPaths.has(issue.path));
+  const missingRequiredFilesSorted = [...new Set(missingRequiredFiles)].sort();
+  const hasRequiredSelection = (options.requiredPaths?.length ?? 0) > 0;
+
+  for (const filePath of availableContent.keys()) {
+    if (!selectedPaths.has(filePath) && !omittedFiles.some((item) => item.path === filePath)) {
+      omittedFiles.push({ path: filePath, reason: "not selected by task retrieval" });
+    }
+  }
+  omittedFiles.sort((left, right) => left.path.localeCompare(right.path) || left.reason.localeCompare(right.reason));
+
+  const baseResult = {
+    product: "ContextWeave" as const,
+    command: "compile" as const,
+    task: taskText,
+    budget: options.budget,
+    encoding: TOKEN_ENCODING,
+    inputTokenEstimate,
+    outputTokenEstimate: null,
+    reductionPercentage: null,
+    selectedFiles,
+    omittedFiles,
+    missingRequiredFiles: missingRequiredFilesSorted,
+    unresolvedImports: unresolvedImports.sort((left, right) => left.fromPath.localeCompare(right.fromPath) || left.specifier.localeCompare(right.specifier)),
+    syntaxIssues: syntaxIssues.map(({ path: filePath, startLine, endLine, kind }) => ({ path: filePath, startLine, endLine, kind })),
+    budgetConflict: null,
+  };
+
+  if (missingRequiredFilesSorted.length > 0) {
+    return { ...baseResult, status: "missing_required" };
+  }
+  if (suspiciousSelected.length > 0) {
+    return { ...baseResult, status: "sensitive_context" };
+  }
+  if (syntaxIssues.length > 0) {
+    return { ...baseResult, status: "invalid_source" };
+  }
+  if (selectedFiles.length === 0 || (selectedSourcePathsFinal.length === 0 && !hasRequiredSelection)) {
+    return { ...baseResult, status: "no_match" };
+  }
+
+  const candidateFiles: BundleFile[] = selectedFiles.map((file) => ({
+    path: file.path,
+    content: safeContent.get(file.path)!,
+    roles: file.roles,
+  }));
+  const bundle = serializeBundle(taskText, options.budget, candidateFiles);
+  const outputTokenEstimate = countTokens(bundle);
+  if (outputTokenEstimate > options.budget) {
+    return {
+      ...baseResult,
+      status: "budget_conflict",
+      outputTokenEstimate,
+      reductionPercentage: percentageReduction(inputTokenEstimate, outputTokenEstimate),
+      budgetConflict: { requiredTokens: outputTokenEstimate, overBy: outputTokenEstimate - options.budget },
+    };
+  }
+  return {
+    ...baseResult,
+    status: "ready",
+    outputTokenEstimate,
+    reductionPercentage: percentageReduction(inputTokenEstimate, outputTokenEstimate),
+    bundle,
+  };
+}

@@ -10,11 +10,11 @@ As of 2026-12-06, web searches did not locate authoritative terms for the refere
 |---|---|---|
 | Local JavaScript/TypeScript AST indexing | `src/parser/ast.ts`, `src/indexer/index.ts`, parser/indexer tests | Implemented; tests pass |
 | Explainable reuse candidate with provenance | `src/reuse/match.ts`, CLI `reuse` output, demo fixture | Implemented; candidates do not claim behavioral equivalence |
-| Context compilation and token accounting | Planned modules | Not implemented |
+| Context compilation and token accounting | `src/compressor/compiler.ts`, `contextweave compile`, compiler tests | Implemented for whole-file retrieval; demo measured 389 input / 214 output tokens (44.99% reduction) on one task; not a benchmark result |
 | Model/reasoning advisor or authorized routing | Planned module | Not implemented |
 | Dashboard | Planned product surface | Not implemented |
 | Read-only MCP adapter | Planned product surface | Not implemented |
 | Reproducible comparison of three retrieval strategies | Benchmark plan and raw results | Not implemented; no measurements claimed |
-| Tests and build | Vitest suite and TypeScript build | 13 tests pass; build passes on Node 24.22.3 |
-| Clean install and release package | lockfile, install docs, package metadata | Clean-install check pending; not published |
-| Demo flow | `examples/fixture/` and CLI commands | Built CLI verified; index and reuse JSON commands exit 0 |
+| Tests and build | Vitest suite and TypeScript build | 26 tests pass; build passes on Node 24.22.3 |
+| Clean install and release package | lockfile, install docs, package metadata | Clean install and package dry run pass; not published |
+| Demo flow | `examples/fixture/` and CLI commands | Built CLI verified; index/reuse/compile commands work; the 1-token compile rerun returns a budget conflict with no bundle |

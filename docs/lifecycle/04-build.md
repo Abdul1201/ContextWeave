@@ -1,7 +1,7 @@
 # 04 — Build
 
 ## Current task
-First executable milestone: index symbols/imports and explain reuse candidates from a fixture.
+Current status: dependency-aware context compilation is implemented, verified, and ready for its scoped milestone commit. Next planned module: reproducible retrieval benchmarks.
 
 ## Before implementation
 - [x] Workspace inspected; empty bootstrap workspace confirmed.
@@ -12,4 +12,9 @@ First executable milestone: index symbols/imports and explain reuse candidates f
 - [x] Reuse candidate and CLI implementation.
 - [x] Vitest coverage, including malformed input, nested/root `.gitignore`, symlink boundary, ignored directories, budgeted file size, and misleading matches.
 - [x] README, security/architecture docs, and an original synthetic fixture.
-- [x] Record actual verification in `05-verify.md` and `evidence/model-discipline-log.md`.
+- [x] Record first CLI verification in `05-verify.md` and `evidence/model-discipline-log.md`.
+- [x] Implement safe local static import resolution and whole-file compiler serialization.
+- [x] Include dependency closure, related tests, applicable instructions/manifests, and required paths.
+- [x] Add token/budget accounting and best-effort secret-suspect omission with focused tests.
+- [x] Add a repeatable CLI demo for success and budget-conflict paths.
+- [x] Update architecture, security, README, lifecycle evidence, and model-discipline log.

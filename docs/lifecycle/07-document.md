@@ -7,4 +7,6 @@
 - Lifecycle records and `evidence/model-discipline-log.md` with real verification outcomes.
 
 ## Status
-README, architecture, security, and rubric-to-evidence checklist are present. The competition-specific rubric remains unverified; no benchmark figures are claimed.
+README, architecture, security, rubric-to-evidence checklist, and repeatable fixture demo are present. The competition-specific rubric remains unverified; no comparative benchmark figures are claimed.
+
+Compiler documentation now describes CLI syntax, retrieval behavior, tokenizer accounting, omission/conflict statuses, and security limitations. The fixture demo runs index, reuse, successful compile, and budget conflict paths.

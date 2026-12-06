@@ -24,3 +24,11 @@ Developers and coding agents need a small, auditable set of repository context i
 - Reuse workflow explains the candidate evidence and does not infer behavioral equivalence.
 - CLI supports JSON output and clear errors for invalid roots/files.
 - `npm test` and `npm run build` pass after implementation.
+
+## Completed milestone: context compilation
+The CLI compiles task-focused bundles from whole source files, expands local dependencies, includes related tests and applicable repository instructions, counts the complete serialized bundle with `js-tiktoken`, and reports omissions or budget conflicts without silently dropping selected material.
+
+The full challenge scope also requires secret-safe exports and unresolved import reporting. Exact competition terms remain unverified; this task follows the supplied master prompt.
+
+## Next planned task: reproducible retrieval benchmarks
+Compare the whole-repository baseline, task-term retrieval, and task-term retrieval with dependency/test expansion on fixed fixtures. Store raw measurements and document methodology, limits, and deterministic reproduction commands.

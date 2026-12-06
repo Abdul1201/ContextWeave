@@ -17,6 +17,7 @@ ContextWeave is a local-first context compiler for JavaScript and TypeScript rep
 & 'C:\Program Files\nodejs\npm.cmd' run build
 node dist/cli/index.js index examples/fixture
 node dist/cli/index.js reuse examples/fixture --json
+node dist/cli/index.js compile examples/fixture --task "formatTitle normalizeTitle" --budget 10000 --json
 ```
 
 For development without a production build:
@@ -29,8 +30,9 @@ The package and installed executable are named `contextweave`. The current comma
 
 - `contextweave index <repository> [--json]` — list supported source files, declaration signatures, import specifiers, syntax issues, and source locations.
 - `contextweave reuse <repository> [--json]` — show declarations with identical normalized Tree-sitter syntax and their provenance.
+- `contextweave compile <repository> --task <text> --budget <tokens> [--required <path>] [--json]` — retrieve whole source files using AST symbol matches, include local dependencies, related tests, applicable instructions, and project manifests, then count the complete bundle with `js-tiktoken` (`cl100k_base`). Repeat `--required` to make files mandatory.
 
-The demo in `examples/fixture/` includes a reusable utility, an importing dependency, a test, and ignored/irrelevant files. Reuse matches are review candidates, not claims of equivalent behavior. The first release does not yet compile dependency-aware context bundles or count/prune tokens.
+The demo in `examples/fixture/` includes a reusable utility, an importing dependency, a test, and ignored/irrelevant files. Reuse matches are review candidates, not claims of equivalent behavior. A measured demo compile for task `formatTitle normalizeTitle` counted 389 eligible-context tokens and 214 bundle tokens (44.99% reduction); these are local tokenizer estimates for that fixture, not benchmark results or provider usage. A 1-token budget run reports a conflict and emits no partial bundle. Unsupported, ignored, oversized, or secret-suspect files are listed as omissions; only supported source/context files enter the full-repository baseline.
 
 ## How Codex contributed
 

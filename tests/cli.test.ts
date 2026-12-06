@@ -47,4 +47,18 @@ describe("ContextWeave CLI", () => {
     expect(invalidCode).toBe(2);
     expect(io.stderr[0]).toContain("ContextWeave");
   });
+
+  it("compiles JSON context through the shared CLI workflow", async () => {
+    const root = await mkdtemp(path.join(os.tmpdir(), "contextweave-cli-"));
+    roots.push(root);
+    await writeFile(path.join(root, "index.ts"), "export function answer() { return 42; }");
+    const io = capture();
+
+    const code = await runCli(["compile", root, "--task", "answer", "--budget", "10000", "--json"], io.output);
+    const result = JSON.parse(io.stdout[0]);
+
+    expect(code).toBe(0);
+    expect(result).toMatchObject({ product: "ContextWeave", command: "compile", status: "ready", encoding: "cl100k_base" });
+    expect(result.bundle).toContain("# ContextWeave compiled context");
+  });
 });
