@@ -1,4 +1,4 @@
-import { readdir, readFile, realpath, stat } from "node:fs/promises";
+import { lstat, opendir, readFile, realpath, stat } from "node:fs/promises";
 import path from "node:path";
 import ignore from "ignore";
 import { parseSource, type ParseIssue, type ParsedImport, type ParsedSymbol } from "../parser/ast.js";
@@ -15,6 +15,36 @@ const IGNORED_DIRECTORIES = new Set([
 ]);
 const CONTEXT_FILENAMES = new Set(["AGENTS.md", "package.json"]);
 const MAX_SOURCE_BYTES = 1_000_000;
+interface RepositoryResourceLimits {
+  maxEntries: number;
+  maxFiles: number;
+  maxTotalBytes: number;
+  maxDirectoryDepth: number;
+  maxGitignoreBytes: number;
+  maxGitignoreRules: number;
+}
+
+const DEFAULT_REPOSITORY_LIMITS: RepositoryResourceLimits = {
+  maxEntries: 50_000,
+  maxFiles: 10_000,
+  maxTotalBytes: 16_000_000,
+  maxDirectoryDepth: 128,
+  maxGitignoreBytes: 256_000,
+  maxGitignoreRules: 10_000,
+} as const;
+
+export type RepositoryLimits = Partial<RepositoryResourceLimits>;
+
+function resolveRepositoryLimits(overrides: RepositoryLimits): RepositoryResourceLimits {
+  const limits = { ...DEFAULT_REPOSITORY_LIMITS, ...overrides };
+  for (const [name, value] of Object.entries(limits)) {
+    const defaultValue = DEFAULT_REPOSITORY_LIMITS[name as keyof typeof DEFAULT_REPOSITORY_LIMITS];
+    if (!Number.isSafeInteger(value) || value <= 0 || value > defaultValue) {
+      throw new Error(`Indexing limits must be positive safe integers no greater than defaults (${name})`);
+    }
+  }
+  return limits;
+}
 
 export interface IndexedSymbol extends ParsedSymbol {
   path: string;
@@ -75,22 +105,45 @@ interface RepositoryInventory {
   fileExclusions: FileExclusion[];
 }
 
-async function collectRepositoryFiles(root: string): Promise<RepositoryInventory> {
+async function collectRepositoryFiles(root: string, limits: typeof DEFAULT_REPOSITORY_LIMITS): Promise<RepositoryInventory> {
   const sourceFiles: string[] = [];
   const contextFiles: string[] = [];
   const fileExclusions: FileExclusion[] = [];
-  async function visit(directory: string, parentScopes: IgnoreScope[]): Promise<void> {
+  let entriesVisited = 0;
+  let eligibleFiles = 0;
+  async function visit(directory: string, parentScopes: IgnoreScope[], depth: number): Promise<void> {
     let scopes = parentScopes;
+    const ignorePath = path.join(directory, ".gitignore");
     try {
-      const rules = await readFile(path.join(directory, ".gitignore"), "utf8");
-      scopes = [...parentScopes, { base: directory, matcher: ignore().add(rules) }];
+      const metadata = await lstat(ignorePath);
+      if (metadata.isFile() && !metadata.isSymbolicLink()) {
+        if (metadata.size > limits.maxGitignoreBytes) {
+          throw new Error(`Repository indexing exceeded .gitignore byte limit (${limits.maxGitignoreBytes})`);
+        }
+        const rules = await readFile(ignorePath, "utf8");
+        if (Buffer.byteLength(rules, "utf8") > limits.maxGitignoreBytes) {
+          throw new Error(`Repository indexing exceeded .gitignore byte limit (${limits.maxGitignoreBytes})`);
+        }
+        const ruleCount = rules.split(/\r?\n/).filter((rule) => rule.length > 0).length;
+        if (ruleCount > limits.maxGitignoreRules) {
+          throw new Error(`Repository indexing exceeded .gitignore rule limit (${limits.maxGitignoreRules})`);
+        }
+        scopes = [...parentScopes, { base: directory, matcher: ignore().add(rules) }];
+      }
     } catch (error) {
-      if (!(error instanceof Error && "code" in error && error.code === "ENOENT")) throw error;
+      if (error instanceof Error && "code" in error && error.code === "ENOENT") {
+        // No ignore rules at this directory.
+      } else {
+        throw error;
+      }
     }
 
-    const entries = await readdir(directory, { withFileTypes: true });
-    entries.sort((left, right) => left.name.localeCompare(right.name));
-    for (const entry of entries) {
+    const entries = await opendir(directory);
+    for await (const entry of entries) {
+      entriesVisited += 1;
+      if (entriesVisited > limits.maxEntries) {
+        throw new Error(`Repository indexing exceeded directory entry limit (${limits.maxEntries})`);
+      }
       const absolutePath = path.join(directory, entry.name);
       const relativePath = portableRelative(root, absolutePath);
       if (entry.isSymbolicLink()) {
@@ -103,7 +156,10 @@ async function collectRepositoryFiles(root: string): Promise<RepositoryInventory
         } else if (isGitIgnored(absolutePath, true, scopes)) {
           fileExclusions.push({ path: `${relativePath}/`, reason: "directory excluded by .gitignore" });
         } else {
-          await visit(absolutePath, scopes);
+          if (depth >= limits.maxDirectoryDepth) {
+            throw new Error(`Repository indexing exceeded directory depth limit (${limits.maxDirectoryDepth})`);
+          }
+          await visit(absolutePath, scopes, depth + 1);
         }
       } else if (entry.isFile() && isGitIgnored(absolutePath, false, scopes)) {
         fileExclusions.push({ path: relativePath, reason: "file excluded by .gitignore" });
@@ -114,10 +170,16 @@ async function collectRepositoryFiles(root: string): Promise<RepositoryInventory
         if (isSource) sourceFiles.push(absolutePath);
         else if (isInstruction || isRootMetadata) contextFiles.push(absolutePath);
         else fileExclusions.push({ path: relativePath, reason: "unsupported file type" });
+        if (isSource || isInstruction || isRootMetadata) {
+          eligibleFiles += 1;
+          if (eligibleFiles > limits.maxFiles) {
+            throw new Error(`Repository indexing exceeded eligible file limit (${limits.maxFiles})`);
+          }
+        }
       }
     }
   }
-  await visit(root, []);
+  await visit(root, [], 0);
   sourceFiles.sort();
   contextFiles.sort();
   fileExclusions.sort((left, right) => left.path.localeCompare(right.path));
@@ -125,7 +187,8 @@ async function collectRepositoryFiles(root: string): Promise<RepositoryInventory
 }
 
 /** Read and parse source files under the caller-authorized root without executing repository code. */
-export async function indexRepository(rootPath: string): Promise<RepositoryIndex> {
+export async function indexRepository(rootPath: string, limitOverrides: RepositoryLimits = {}): Promise<RepositoryIndex> {
+  const limits = resolveRepositoryLimits(limitOverrides);
   let root: string;
   try {
     root = await realpath(rootPath);
@@ -143,8 +206,9 @@ export async function indexRepository(rootPath: string): Promise<RepositoryIndex
   const imports: IndexedImport[] = [];
   const issues: Array<ParseIssue & { path: string }> = [];
   const skippedLargeFiles: string[] = [];
-  const inventory = await collectRepositoryFiles(root);
+  const inventory = await collectRepositoryFiles(root, limits);
   const fileExclusions = [...inventory.fileExclusions];
+  let totalContentBytes = 0;
 
   for (const absolutePath of inventory.sourceFiles) {
     const actualPath = await realpath(absolutePath);
@@ -155,6 +219,10 @@ export async function indexRepository(rootPath: string): Promise<RepositoryIndex
       skippedLargeFiles.push(relativePath);
       fileExclusions.push({ path: relativePath, reason: "source file exceeds the 1 MB indexing limit" });
       continue;
+    }
+    totalContentBytes += metadata.size;
+    if (totalContentBytes > limits.maxTotalBytes) {
+      throw new Error(`Repository indexing exceeded aggregate source/context byte limit (${limits.maxTotalBytes})`);
     }
     const source = await readFile(actualPath, "utf8");
     const parsed = parseSource(actualPath, source);
@@ -174,6 +242,10 @@ export async function indexRepository(rootPath: string): Promise<RepositoryIndex
       skippedLargeFiles.push(relativePath);
       fileExclusions.push({ path: relativePath, reason: "context file exceeds the 1 MB indexing limit" });
       continue;
+    }
+    totalContentBytes += metadata.size;
+    if (totalContentBytes > limits.maxTotalBytes) {
+      throw new Error(`Repository indexing exceeded aggregate source/context byte limit (${limits.maxTotalBytes})`);
     }
     contextFiles.push(relativePath);
     contextByPath.set(relativePath, await readFile(actualPath, "utf8"));

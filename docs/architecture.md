@@ -7,7 +7,7 @@
 ## Modules
 
 - `src/parser/ast.ts` selects the JavaScript, TypeScript, or TSX grammar, parses source text, and extracts declarations, static imports/re-exports, syntax issues, and line spans. It hashes the canonicalized AST so source literals are not retained in the reuse fingerprint.
-- `src/indexer/index.ts` resolves the authorized root, walks source extensions, applies root and nested `.gitignore` rules, skips generated/dependency directories, symlinks, and files above 1 MB, then assembles deterministic results.
+- `src/indexer/index.ts` resolves the authorized root, incrementally walks entries with `opendir`, applies root and nested `.gitignore` rules, skips generated/dependency directories and symlinks, and enforces finite entry/file/aggregate-byte/depth/ignore-file limits in addition to the 1 MB per-file limit.
 - `src/indexer/resolve.ts` resolves relative static import/re-export specifiers against indexed files. Extensionless ambiguity, unresolved local imports, and root escapes are reported instead of guessed.
 - `src/reuse/match.ts` groups declarations with the same kind, signature summary, and canonicalized AST. Comments and formatting are ignored by Tree-sitter structure; identifiers and literals remain part of the fingerprint.
 - `src/compressor/compiler.ts` matches task terms against AST-derived symbols, expands local dependency closure and importing tests, includes applicable `AGENTS.md`/`package.json` files and the root README, and emits complete selected files only. One tokenizer/serializer computes both eligible-repository baseline and output counts.

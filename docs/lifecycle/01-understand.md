@@ -36,11 +36,21 @@ The offline harness compares eligible-repository baseline, task-term retrieval, 
 ## Completed milestone: local dashboard
 The dashboard CLI writes a standalone, read-only HTML report for index/reuse/compiler evidence and a caller-catalog route recommendation. It avoids external services and omits raw source and compiled bundles.
 
-## Next planned task: MCP integration plan
-Document a future local stdio adapter that exposes the same read-only core operations without duplicating parsing, tokenization, or routing policy. Keep the adapter unimplemented until protocol SDK and host constraints are reviewed.
+## Completed milestone: MCP integration plan
+Documented a future local stdio adapter that exposes existing read-only core operations without duplicating parsing, tokenization, or routing policy. The adapter remains unimplemented pending protocol SDK and host review.
 
 ## Completed milestone: model advisor and dry-run routing
 The local policy selects a caller-supplied profile by task capability, reasoning effort, context-window fit, and caller-assigned ordinal cost rank. The CLI returns explanations and no-route statuses without invoking providers.
 
-## Next planned task: local dashboard
-Generate a standalone, read-only HTML report for index/reuse/compiler evidence and route recommendations. Keep analyzed repositories read-only, avoid external services, and do not embed raw source or compiled bundles in the report.
+## Completed milestone: local dashboard
+Generated a standalone, read-only HTML report for index/reuse/compiler evidence and route recommendations. It keeps analyzed repositories read-only, avoids external services, and omits raw source and compiled bundles.
+
+## Security finding: aggregate repository input limits
+The completed offline source review found that per-file limits do not cap total traversal entries, eligible file count, aggregate source/context bytes, recursion depth, or `.gitignore` size/rule count. A local user who indexes an attacker-influenced repository could incur excessive memory or CPU use. This is a local availability issue requiring explicit user invocation; the scan reported one Low finding (CWE-400).
+
+### Acceptance criteria
+- Traverse directories incrementally and enforce finite entry and nesting limits.
+- Enforce eligible file-count, aggregate source/context byte, and `.gitignore` byte/rule limits before retaining unbounded data.
+- Keep the existing one-megabyte per-file behavior and provide clear limit errors.
+- Cover limit boundaries with Vitest tests; preserve normal indexing and compile output behavior.
+- Run `npm test`, `npm run build`, demo, and benchmark; record actual results.

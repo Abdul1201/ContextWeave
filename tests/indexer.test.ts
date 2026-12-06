@@ -90,4 +90,61 @@ describe("indexRepository", () => {
     expect(result.skippedLargeFiles).toEqual(["large.js"]);
     expect(result.fileExclusions).toContainEqual({ path: "large.js", reason: "source file exceeds the 1 MB indexing limit" });
   });
+
+  it("rejects a repository after its directory-entry budget is reached", async () => {
+    const root = await makeRoot();
+    await writeFile(path.join(root, "a.js"), "1;\n");
+    await writeFile(path.join(root, "b.js"), "2;\n");
+
+    await expect(indexRepository(root, { maxEntries: 1 })).rejects.toThrow("directory entry limit");
+  });
+
+  it("rejects a repository after its eligible-file budget is reached", async () => {
+    const root = await makeRoot();
+    await writeFile(path.join(root, "a.js"), "1;\n");
+    await writeFile(path.join(root, "b.ts"), "2;\n");
+
+    await expect(indexRepository(root, { maxFiles: 1 })).rejects.toThrow("eligible file limit");
+  });
+
+  it("rejects content that exceeds the aggregate source and context byte budget", async () => {
+    const root = await makeRoot();
+    await writeFile(path.join(root, "a.js"), "12345");
+    await writeFile(path.join(root, "b.js"), "67890");
+
+    await expect(indexRepository(root, { maxTotalBytes: 8 })).rejects.toThrow("aggregate source/context byte limit");
+  });
+
+  it("rejects an oversized .gitignore before loading its rules", async () => {
+    const root = await makeRoot();
+    await writeFile(path.join(root, ".gitignore"), "ignored/\n");
+
+    await expect(indexRepository(root, { maxGitignoreBytes: 4 })).rejects.toThrow(".gitignore byte limit");
+  });
+
+  it("rejects a .gitignore that exceeds the rule-count limit", async () => {
+    const root = await makeRoot();
+    await writeFile(path.join(root, ".gitignore"), "one\ntwo\n");
+
+    await expect(indexRepository(root, { maxGitignoreRules: 1 })).rejects.toThrow(".gitignore rule limit");
+  });
+
+  it("rejects directory nesting beyond the configured depth", async () => {
+    const root = await makeRoot();
+    await mkdir(path.join(root, "one", "two"), { recursive: true });
+
+    await expect(indexRepository(root, { maxDirectoryDepth: 1 })).rejects.toThrow("directory depth limit");
+  });
+
+  it("rejects invalid limit overrides", async () => {
+    const root = await makeRoot();
+
+    await expect(indexRepository(root, { maxEntries: 0 })).rejects.toThrow("Indexing limits must be positive safe integers");
+  });
+
+  it("does not allow caller overrides to raise the safe defaults", async () => {
+    const root = await makeRoot();
+
+    await expect(indexRepository(root, { maxEntries: 50_001 })).rejects.toThrow("no greater than defaults");
+  });
 });

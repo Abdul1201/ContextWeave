@@ -51,3 +51,17 @@
 - Verify the HTML contains accessible sections and safely escaped metadata, with no source body, serialized context bundle, or remote resources.
 - Verify explicit output paths stay outside the analyzed root and existing files are never overwritten.
 - Re-run the project test/build/package checks plus demo and benchmark commands.
+
+## Aggregate input limit verification plan
+- Use lower per-test limits to verify entry count, file count, aggregate bytes, ignore-file bytes/rules, and directory depth fail with clear errors before over-limit contents are retained.
+- Verify ordinary indexing still indexes supported files and that per-file oversize behavior, `.gitignore`, symlink containment, and parse diagnostics remain intact.
+- Run `npm test`, `npm run build`, `scripts/demo.ps1`, and `npm run benchmark`; inspect the working diff and search for consistent ContextWeave identity.
+
+## Aggregate input limit verification results
+- TDD red phase: 7 new boundary tests failed because the indexer ignored the requested limits. After implementation, all 7 passed. An eighth test verifies callers cannot raise defaults.
+- `npm test` passed: 10 files / 48 tests.
+- `npm run build` passed.
+- `scripts/demo.ps1` passed, including normal index/reuse/compile output and the expected no-bundle budget conflict.
+- `npm pack --dry-run --json` passed for `contextweave@0.1.0` with the `contextweave` binary target.
+- `npm run benchmark` passed twice; both generated files had SHA-256 `B92F6055550AB5BCBBBD46380F05F0D0EB7882BBF650EFCA6AD5CE084D81A454`.
+- `git diff --check` passed. A scoped Codex Security diff scan reviewed all 9 changed files against `b222708` and completed with zero findings.

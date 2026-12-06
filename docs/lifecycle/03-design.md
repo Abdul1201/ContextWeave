@@ -132,3 +132,11 @@ Provide a local CLI that can explain where reusable JavaScript/TypeScript code l
 - Validate and bound tool input, require a caller-authorized repository root, preserve read-only traversal, and return structured status/provenance rather than guessing or suppressing conflicts.
 - Treat compile output as sensitive because it can contain selected source. Do not log bundle contents; let the MCP host/user control where results are sent.
 - Add protocol integration tests, tool-schema tests, boundary/symlink tests, and host launch documentation before claiming MCP support.
+
+## Aggregate input resource bounds
+- Extend `indexRepository` with optional stricter limits, merged with safe finite defaults; caller overrides may lower, never raise, the defaults.
+- Reuse the existing indexer traversal and ignore matcher. Replace eager `readdir` arrays with async `opendir` iteration so per-directory allocation is not proportional to entry count.
+- Apply defaults for maximum directory entries, eligible files, aggregate source/context bytes, recursion depth, `.gitignore` bytes, and `.gitignore` rules. Check limits before adding paths, reading eligible content, or descending into another directory.
+- Preserve the existing 1 MB per-file skip behavior. Report exceeded aggregate limits with a specific error and stop indexing rather than returning a silently incomplete index.
+- Tests will use smaller stricter limit values to verify each boundary without creating huge fixtures. No parser, reuse, compiler, or router helper is needed; existing interfaces are sufficient.
+- Verification includes indexer unit tests, full `npm test`, `npm run build`, fixture demo, benchmark determinism, and security diff review. Confirm existing supported code still parses using the shared Tree-sitter parser.

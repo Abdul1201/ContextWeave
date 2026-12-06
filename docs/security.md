@@ -3,8 +3,9 @@
 ## Current protections
 
 - Repository analysis reads files only; ContextWeave does not import or execute repository code or scripts.
-- The caller supplies the root. Child traversal skips symlinks/junctions and checks resolved paths remain inside the root.
-- Root and nested `.gitignore` rules are applied. `.git`, `node_modules`, common build directories, and files larger than 1 MB are skipped.
+- The caller supplies the root. Child traversal skips symlinks/junctions and checks resolved paths remain inside the root. Directory entries are enumerated incrementally.
+- Root and nested `.gitignore` rules are applied. `.git`, `node_modules`, common build directories, symlinked ignore files, and files larger than 1 MB are skipped.
+- Indexing defaults cap the walk at 50,000 entries and 128 directory levels, eligible source/context files at 10,000, aggregate source/context content at 16,000,000 bytes, and each `.gitignore` at 256,000 bytes and 10,000 non-empty rules. Library callers can set stricter per-run limits; overrides cannot raise these defaults.
 - File discovery records symlinks, Git-ignored paths, default-excluded directories, unsupported files, and oversized files as omissions without reading their contents.
 - Only `.js`, `.jsx`, `.ts`, and `.tsx` files are parsed. Unsupported files such as `.env` are not read as source.
 - CLI summaries include symbol signatures and provenance, not source bodies or the internal AST fingerprint. Signatures intentionally omit parameter text and literal defaults; fingerprints are SHA-256 hashes of canonicalized AST structure.
@@ -20,3 +21,7 @@
 - There is no comprehensive secret scanner or redaction engine. Do not treat CLI output as guaranteed secret-free.
 - Tree-sitter can report malformed input and still return partial syntax; syntax issues are surfaced with locations.
 - Reuse groups are syntactic candidates only. A human must verify behavior independently.
+
+## Security review
+
+- An offline source review of revision `b222708` identified one Low-severity local availability finding (CWE-400) for missing aggregate input bounds. The working-tree remediation adds incremental traversal and finite limits. A scoped offline diff scan against that revision reviewed all 9 changed files and returned zero findings.

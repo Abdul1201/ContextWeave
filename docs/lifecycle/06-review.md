@@ -21,3 +21,17 @@ Routing review confirmed recommendations use only caller-supplied profiles, enfo
 Dashboard review confirmed metadata-only rendering, escaped dynamic values, inline assets, repository-boundary enforcement, and exclusive output creation. The report does not provide source previews; generated HTML may still expose repository paths and task text entered by the user.
 
 Dashboard review must confirm no source or compiled bundle is embedded, all derived text is escaped and rendered safely, there are no remote dependencies, and the selected output cannot mutate the analyzed repository or overwrite existing files.
+
+## Aggregate input hardening review plan
+- Confirm directory enumeration is incremental and all recursive, collection, and content-read paths share finite limits.
+- Confirm caller-provided limit overrides can only tighten defaults and invalid limits fail before traversal.
+- Confirm `.gitignore` is size-bounded before content is read and its rule count is bounded before matcher construction.
+- Confirm errors identify the exhausted resource and no silently partial index can reach the compiler.
+- Review the final security diff and rerun a scoped security diff scan when supported.
+
+## Aggregate input hardening review results
+- The indexer now uses incremental `opendir` iteration; there is no eager per-directory `readdir` array.
+- The six defaults are finite and caller overrides can only tighten them. File and aggregate byte budgets are checked before reading eligible source/context content; `.gitignore` size is checked before loading and its rule count before constructing the ignore matcher.
+- Limit exhaustion throws a resource-specific error; the indexer does not return a partial result to the compiler.
+- Eight focused tests cover each limit category, invalid values, and attempts to raise defaults. Full test/build/demo/benchmark/package checks passed.
+- The original offline Standard scan found one Low (CWE-400) finding at `b222708`. The follow-up diff scan reviewed all 9 changed files and found no remaining reportable issue in the bounded-input remediation. It did not include adversarial large-repository or concurrent-mutation stress testing; the byte-limit tests use source files, while the implementation shares one counter across source and context files.

@@ -22,6 +22,7 @@
 - Advisor/router module: select from a caller-supplied, validated model catalog using explicit task kind, reasoning effort, input context, output reserve, and caller-assigned cost rank. Return selection or a safe no-route result with reasons; never call a provider or imply live capability/price discovery.
 - Dashboard module: generate a standalone HTML report from the existing index/reuse/compiler core. Require an explicit output path outside the analyzed repository, refuse overwrite, escape all dynamic HTML, include accessible summary/search tables, and never embed source bodies or compiled bundles.
 - MCP integration plan: document a future local stdio adapter for existing index/reuse/compile/route APIs. Verify SDK and host requirements at implementation time; no MCP runtime or network transport is claimed in the current release.
+- Aggregate input hardening: extend the existing indexer rather than adding another walker; stream directory entries through `opendir`, apply a validated set of finite indexing limits, fail clearly when a limit is exceeded, and cover entry/file/byte/ignore/depth boundaries. Then verify, review the exact diff, and run a Codex Security diff scan if available.
 
 ## Gate and constraints
 - Do not make provider-routing or model-performance claims without measured authorized provider data. Benchmark results must identify fixture provenance and remain reproducible locally.
