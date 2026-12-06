@@ -1,0 +1,24 @@
+# 02 — Plan
+
+## Ordered lifecycle
+1. Understand — record goals, evidence, unknowns, and scope.
+2. Plan — sequence bounded work and acceptance criteria.
+3. Design — document architecture and decisions before implementation.
+4. Build — implement the Day 1 parser/index/reuse CLI slice.
+5. Verify — run Vitest and TypeScript build; record actual results.
+6. Review — inspect safety, provenance, naming, and limitations.
+7. Document — update usage, architecture, and evidence.
+8. Ship and Automate — prepare a local milestone and CI/release automation. This combines the final delivery pair to retain the requested eight-stage lifecycle.
+
+## Work plan
+- Bootstrap: create ContextWeave instructions, npm metadata, lifecycle docs, evidence folder, and initial Git history.
+- Parser module: initialize language grammars once, parse source, identify declarations/imports from AST nodes, and preserve line spans.
+- Index and reuse: walk supported files within a repository root, rank exact/normalized declaration candidates, and report evidence.
+- CLI: `index` and `reuse`, text and JSON modes, deterministic ordering, and safe failure behavior.
+- Verify: unit tests for parsing, imports, malformed input, traversal boundaries, matching, and CLI contract; run `npm test` and `npm run build`.
+- Review and document: review diffs, create README/architecture/security notes, update lifecycle/evidence, and propose a scoped commit.
+
+## Gate and constraints
+- Do not add routing, compression, a web dashboard, an MCP adapter, or benchmark claims in this first slice.
+- Do not execute commands from analyzed repositories. Keep reads bounded to supported source files and never mutate the target repository.
+- Challenge-specific judging criteria remain unverified; map the provided prompt's deliverables to evidence until official materials are available.

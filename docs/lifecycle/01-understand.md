@@ -1,0 +1,26 @@
+# 01 — Understand
+
+## Goal
+Bootstrap ContextWeave in the empty `D:\ContextWeave` workspace as a local-first context compiler for JavaScript and TypeScript repositories. The first milestone is the Day 1 CLI workflow: parse a fixture, index symbols and imports, and explain a reuse candidate.
+
+## User and problem
+Developers and coding agents need a small, auditable set of repository context instead of repeatedly passing whole repositories. The product must show what it selected, where it came from, and what it omitted.
+
+## Inputs inspected
+- Workspace was empty at task start; no Git repository, `AGENTS.md`, `package.json`, or source tree existed.
+- Runtime: Node v24.22.3, Git 2.56.0, npm 11.21.3 at `C:\Program Files\nodejs\npm.cmd` (not on PATH).
+- npm registry metadata: tree-sitter 0.25.1, tree-sitter-typescript 0.23.2, tree-sitter-javascript 0.25.0, js-tiktoken 1.0.21; Vitest 5.1.2 accepts Node ^22.12.0, ^24, or >=26.
+- Challenge lookup did not locate authoritative GfG rules for the stated “1-Month Build Challenge”, an exact 100-point rubric, deadline, or submission requirements. Results surfaced a different GfG invite-only “Build with Codex” event and a separate OpenAI Build Week. Neither is treated as the user's competition rubric. These requirements remain unverified.
+- Working lifecycle and deliverables therefore follow the supplied ContextWeave master prompt and the user's explicit 8-stage discipline.
+
+## Scope for this milestone
+- Establish package identity, instructions, lifecycle records, evidence log, and fresh Git history.
+- Implement a tree-sitter-backed index and explainable reuse candidate workflow with Vitest coverage.
+- Defer dependency-aware bundle compilation, token budgeting, router, dashboard, MCP, and benchmark experiments to later milestones.
+
+## Acceptance criteria
+- Package is `contextweave`; executable is `contextweave`; product-facing output and docs say ContextWeave.
+- Index uses real Tree-sitter grammars and returns symbol names, signatures, imports, source paths, and line spans.
+- Reuse workflow explains the candidate evidence and does not infer behavioral equivalence.
+- CLI supports JSON output and clear errors for invalid roots/files.
+- `npm test` and `npm run build` pass after implementation.
