@@ -10,6 +10,7 @@
 - CLI summaries include symbol signatures and provenance, not source bodies or the internal AST fingerprint. Signatures intentionally omit parameter text and literal defaults; fingerprints are SHA-256 hashes of canonicalized AST structure.
 - The compiler screens candidate text for several common private-key and API-token formats. It withholds a whole suspected file or task value and never prints the matched secret. This best-effort check can miss secrets and can flag non-secret examples.
 - Source text is held in memory by the repository index for local compilation. The CLI does not serialize that map directly; the compiler emits only selected files after safety and syntax checks.
+- The `route` command reads a caller-selected JSON model catalog and applies local policy only. It makes no network requests, executes no provider, and does not send task or source content to a service.
 
 ## Limits
 

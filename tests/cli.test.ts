@@ -61,4 +61,36 @@ describe("ContextWeave CLI", () => {
     expect(result).toMatchObject({ product: "ContextWeave", command: "compile", status: "ready", encoding: "cl100k_base" });
     expect(result.bundle).toContain("# ContextWeave compiled context");
   });
+
+  it("prints a local JSON route recommendation from a caller-supplied catalog", async () => {
+    const catalog = path.resolve("examples/models.json");
+    const io = capture();
+
+    const code = await runCli([
+      "route", "--models", catalog, "--task-kind", "design", "--reasoning-effort", "high",
+      "--context-tokens", "20000", "--output-tokens", "3000", "--json",
+    ], io.output);
+    const result = JSON.parse(io.stdout[0]);
+
+    expect(code).toBe(0);
+    expect(result).toMatchObject({
+      product: "ContextWeave",
+      command: "route",
+      status: "recommended",
+      selectedModel: { id: "reasoning-large", provider: "example-provider" },
+    });
+    expect(result.providerInvoked).toBeUndefined();
+    expect(io.stderr).toEqual([]);
+  });
+
+  it("rejects unknown route flags and missing catalog fields", async () => {
+    const io = capture();
+    const code = await runCli(["route", "--unexpected"], io.output);
+    const missingIo = capture();
+    const missingCode = await runCli(["route", "--models", "examples/models.json"], missingIo.output);
+    expect(code).toBe(2);
+    expect(io.stderr[0]).toContain("unknown route option");
+    expect(missingCode).toBe(2);
+    expect(missingIo.stderr[0]).toContain("--task-kind");
+  });
 });

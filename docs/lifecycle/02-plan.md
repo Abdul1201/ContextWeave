@@ -19,6 +19,7 @@
 - Review and document: review diffs, create README/architecture/security notes, update lifecycle/evidence, and propose a scoped commit.
 - Context compiler: retain source text only in the in-memory index; resolve supported relative imports; retrieve symbols from task terms and explicit required paths; expand dependencies and importing tests; include applicable `AGENTS.md` files plus root package/readme context; reject malformed or secret-suspect selected files; serialize complete files; count the exact serialized bundle and full-repository baseline with `js-tiktoken`; return a conflict instead of partial output when selected context exceeds budget.
 - Benchmark module: use the compiler's shared serializer/tokenizer to compare eligible-repository baseline, task-only retrieval, and expanded retrieval on fixed local fixtures. Store raw per-case results and a deterministic reproduction command; do not describe synthetic fixture runs as model/provider performance.
+- Advisor/router module: select from a caller-supplied, validated model catalog using explicit task kind, reasoning effort, input context, output reserve, and caller-assigned cost rank. Return selection or a safe no-route result with reasons; never call a provider or imply live capability/price discovery.
 
 ## Gate and constraints
 - Do not make provider-routing or model-performance claims without measured authorized provider data. Benchmark results must identify fixture provenance and remain reproducible locally.

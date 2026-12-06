@@ -58,7 +58,7 @@ Provide a local CLI that can explain where reusable JavaScript/TypeScript code l
 - Test that every emitted source block reparses with zero Tree-sitter issues and all included paths remain under the root.
 - Run `npm test`, `npm run build`, `npm ci`, and the built CLI against the demo fixture.
 
-## Reproducible retrieval benchmark design (next module)
+## Reproducible retrieval benchmark design
 
 ### Acceptance criteria
 - Compare three defined strategies on the same checked-in synthetic fixtures and task prompts: eligible-repository baseline, task-term seed files only, and task-term seeds plus local dependency/test/context expansion.
@@ -79,3 +79,26 @@ Provide a local CLI that can explain where reusable JavaScript/TypeScript code l
 - Add benchmark tests asserting strategy ordering, baseline token counts, selected expected paths, and output token counts equal direct encoding of the exact bundle.
 - Execute the documented command twice and compare generated JSON byte-for-byte; run `npm test` and `npm run build`.
 - Review fixture licensing/provenance, checked-in result freshness, deterministic ordering, and claims in README/evidence documentation.
+
+## Model advisor and dry-run routing design
+
+### Acceptance criteria
+- Add a pure local routing policy that selects only from caller-supplied model profiles.
+- Require task kind (`lookup`, `edit`, `debug`, `design`), reasoning effort (`low`, `medium`, `high`), context token count, and reserved output token count.
+- Reject profiles that lack the requested task/effort capability or cannot fit context plus reserved output in their declared context window.
+- Select the lowest caller-assigned relative `costRank` among capable fitting models, breaking ties deterministically by model ID. Never fetch model lists/prices or claim the rank is live pricing.
+- Return a structured explanation, filtered candidate reasons, and a no-route status when nothing fits; never silently pick a model that violates constraints.
+- Add `contextweave route --models <catalog.json> ... [--json]` as a local dry run. It reads the chosen JSON catalog and prints a recommendation; it does not invoke a provider or send task/source content anywhere.
+- Validate malformed catalogs, duplicate IDs, invalid ranks/windows/capabilities, invalid token counts, and unknown CLI flags with Vitest coverage.
+- Provide a small example catalog and document how users supply and update their own model profiles.
+
+### Design decisions
+- Treat context window, task capabilities, reasoning efforts, and relative cost rank as user-provided profile data. Provider/model specifications and prices can change, so do not bake in external current claims.
+- Export `recommendModel` as a pure function and keep file reading/CLI formatting in the CLI layer. This makes policy deterministic and usable by future local UI/MCP adapters.
+- Cost rank is an ordinal preference supplied by the user, not a price or automatic cost estimate. Tie-break by profile ID for stable output.
+- Keep provider execution behind a future explicit adapter and user authorization gate; this milestone only recommends a route.
+
+### Verification plan
+- Unit-test context boundary fit, insufficient context, task/effort incompatibility, lower cost-rank selection, deterministic ties, malformed/duplicate profiles, and no-route explanations.
+- CLI-test the example catalog JSON output and confirm no provider call path exists.
+- Run `npm test`, `npm run build`, and a route dry run; inspect help text, product naming, and docs.

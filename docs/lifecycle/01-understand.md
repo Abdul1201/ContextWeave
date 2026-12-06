@@ -33,5 +33,8 @@ The full challenge scope also requires secret-safe exports and unresolved import
 ## Completed milestone: reproducible retrieval benchmarks
 The offline harness compares eligible-repository baseline, task-term retrieval, and expanded retrieval for two checked-in synthetic tasks. It stores deterministic raw JSON and documents reproduction and measurement limits.
 
-## Next planned task: model advisor and routing policy
-Define a local, explainable model recommendation contract using task and context characteristics. Keep provider execution opt-in and unimplemented until credentials, supported providers, and user authorization are explicitly available.
+## Completed milestone: model advisor and dry-run routing
+The local policy selects a caller-supplied profile by task capability, reasoning effort, context-window fit, and caller-assigned ordinal cost rank. The CLI returns explanations and no-route statuses without invoking providers.
+
+## Next planned task: local dashboard
+Provide a read-only local interface for indexing, reuse evidence, context compilation, benchmark summaries, and route recommendations. Keep analyzed repositories read-only and avoid external services.

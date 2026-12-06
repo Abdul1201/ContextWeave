@@ -1,7 +1,7 @@
 # 04 — Build
 
 ## Current task
-Current task: deterministic retrieval benchmark harness and raw synthetic fixture results.
+Current status: local model advisor and dry-run routing policy are implemented and verified. Next module: local read-only dashboard; scope is recorded in `01-understand.md`.
 
 ## Before implementation
 - [x] Workspace inspected; empty bootstrap workspace confirmed.
@@ -21,3 +21,6 @@ Current task: deterministic retrieval benchmark harness and raw synthetic fixtur
 - [x] Compare repository baseline, task-only retrieval, and expanded retrieval using shared compiler accounting.
 - [x] Add a fixed task manifest, deterministic benchmark runner, raw report, and reproduction documentation.
 - [x] Verify expected fixture paths and byte-identical report generation across repeated runs.
+- [x] Add pure model recommendation policy with capability, effort, context, and caller-ranked cost constraints.
+- [x] Add local JSON/text `route` CLI, example model catalog, no-route errors, and policy tests.
+- [x] Verify recommendation output and document that no provider is invoked.

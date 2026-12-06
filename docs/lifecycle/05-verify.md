@@ -8,7 +8,7 @@
 
 ## Results
 - Clean dependency installation: `npm ci` passed from the lockfile after the package's native dependency scripts were explicitly allow-listed in `package.json`.
-- Unit tests: `npm test` passed, 7 files / 28 tests.
+- Unit tests: `npm test` passed, 8 files / 34 tests.
 - TypeScript build: `npm run build` passed.
 - CLI demo: `scripts/demo.ps1` passed. Index, reuse, and the successful compile exited 0; the deliberately undersized compile budget exited 3 and emitted no partial bundle.
 - Compiler accounting: for task `formatTitle normalizeTitle`, direct `js-tiktoken` counts matched the serialized output (389 eligible-context baseline tokens, 214 bundle tokens, 44.99% reduction). This is one synthetic fixture run, not a comparative benchmark or provider-usage measurement.
@@ -29,3 +29,13 @@
 - Unit tests cover task-only versus expanded selection, stable serialization, expected paths, output digest, and duplicate case IDs. The compiler's existing direct tokenizer test verifies exact bundle counts.
 - Fixture reductions: `formatTitle` baseline 387, task-only 77 (80.10%), expanded 163 (57.88%); `summarizeCategory` baseline 389, task-only/expanded 209 (46.27%). These are synthetic token-volume measurements only.
 - No answer-quality, provider usage, cost, latency, routing quality, or production performance claims are made.
+
+## Routing verification plan
+- Validate the local recommendation policy with capability, effort, context-window boundary, cost-rank, deterministic tie, and no-fit cases.
+- Run the `route` CLI against the checked-in caller-supplied example catalog in JSON and text modes.
+- Verify malformed catalogs and arguments fail clearly, and verify the route command makes no provider/network calls.
+
+## Routing verification results
+- `npm test` passed, 8 files / 34 tests; `npm run build` passed.
+- `npm run dev -- route --models examples/models.json --task-kind design --reasoning-effort high --context-tokens 20000 --output-tokens 3000 --json` returned `recommended` and selected `reasoning-large` from the sample catalog with a 23,000-token fit requirement.
+- The CLI test verifies local JSON output, candidate rejection reasons, malformed arguments, and that no provider invocation field is emitted. No provider or network integration exists in this module.

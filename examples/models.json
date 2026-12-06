@@ -1,0 +1,28 @@
+{
+  "models": [
+    {
+      "id": "fast-general",
+      "provider": "example-provider",
+      "contextWindowTokens": 8192,
+      "supportedTaskKinds": ["lookup", "edit", "debug"],
+      "supportedReasoningEfforts": ["low", "medium"],
+      "costRank": 1
+    },
+    {
+      "id": "balanced-general",
+      "provider": "example-provider",
+      "contextWindowTokens": 32768,
+      "supportedTaskKinds": ["lookup", "edit", "debug", "design"],
+      "supportedReasoningEfforts": ["low", "medium"],
+      "costRank": 2
+    },
+    {
+      "id": "reasoning-large",
+      "provider": "example-provider",
+      "contextWindowTokens": 65536,
+      "supportedTaskKinds": ["lookup", "edit", "debug", "design"],
+      "supportedReasoningEfforts": ["low", "medium", "high"],
+      "costRank": 4
+    }
+  ]
+}

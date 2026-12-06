@@ -1,6 +1,8 @@
+import { readFile } from "node:fs/promises";
 import { indexRepository } from "../indexer/index.js";
 import { findReuseCandidates } from "../reuse/match.js";
 import { compileContext } from "../compressor/compiler.js";
+import { recommendModel, type ModelProfile, type RouteRequest } from "../router/advisor.js";
 
 interface Output {
   stdout: (value: string, appendNewline?: boolean) => void;
@@ -13,12 +15,14 @@ Usage:
   contextweave index <repository> [--json]
   contextweave reuse <repository> [--json]
   contextweave compile <repository> --task <text> --budget <tokens> [--required <path>] [--json]
+  contextweave route --models <catalog.json> --task-kind <kind> --reasoning-effort <effort> --context-tokens <n> --output-tokens <n> [--json]
   contextweave --help
 
 Commands:
   index   Parse JS/TS files and list symbols, imports, and source locations.
   reuse   Find exact normalized AST matches to review as reuse candidates.
   compile Compile task-focused, dependency-aware context within a token budget.
+  route   Recommend a model from a local catalog; does not call a provider.
 
 Analyzed repositories are read-only. ContextWeave does not execute repository code.`;
 
@@ -34,6 +38,34 @@ export async function runCli(args: string[], output: Output = defaultOutput): Pr
   }
 
   const [command, ...rest] = args;
+  if (command === "route") {
+    const parsed = parseRouteArguments(rest);
+    if ("error" in parsed) {
+      output.stderr(`ContextWeave: ${parsed.error}`);
+      return 2;
+    }
+    try {
+      const catalogValue: unknown = JSON.parse(await readFile(parsed.modelsPath, "utf8"));
+      if (!catalogValue || typeof catalogValue !== "object" || !Array.isArray((catalogValue as { models?: unknown }).models)) {
+        throw new Error("Model catalog must be a JSON object with a models array");
+      }
+      const result = recommendModel(parsed.request, (catalogValue as { models: ModelProfile[] }).models);
+      if (parsed.json) output.stdout(JSON.stringify(result, null, 2));
+      else {
+        output.stdout(`ContextWeave route ${result.status}${result.selectedModel ? `: ${result.selectedModel.id} (${result.selectedModel.provider})` : ""}.`);
+        output.stdout(result.explanation);
+        for (const candidate of result.candidates) {
+          output.stdout(`  ${candidate.eligible ? "eligible" : "rejected"} ${candidate.id}${candidate.reasons.length ? `: ${candidate.reasons.join("; ")}` : ""}`);
+        }
+      }
+      return result.status === "recommended" ? 0 : 1;
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Unexpected routing error";
+      output.stderr(`ContextWeave: ${message}`);
+      return 1;
+    }
+  }
+
   if (command === "compile") {
     const parsed = parseCompileArguments(rest);
     if ("error" in parsed) {
@@ -125,6 +157,45 @@ export async function runCli(args: string[], output: Output = defaultOutput): Pr
     output.stderr(`ContextWeave: ${message}`);
     return 1;
   }
+}
+
+function parseRouteArguments(args: string[]): { modelsPath: string; request: RouteRequest; json: boolean } | { error: string } {
+  const valueFlags = new Set(["--models", "--task-kind", "--reasoning-effort", "--context-tokens", "--output-tokens"]);
+  const values = new Map<string, string>();
+  let json = false;
+  for (let index = 0; index < args.length; index += 1) {
+    const flag = args[index]!;
+    if (flag === "--json") {
+      if (json) return { error: "--json may only be provided once" };
+      json = true;
+      continue;
+    }
+    if (!valueFlags.has(flag)) return { error: `unknown route option "${flag}"` };
+    if (values.has(flag)) return { error: `${flag} may only be provided once` };
+    const value = args[index + 1];
+    if (!value || value.startsWith("--")) return { error: `${flag} requires a value` };
+    values.set(flag, value);
+    index += 1;
+  }
+
+  const requiredFlags = [...valueFlags];
+  const missing = requiredFlags.filter((flag) => !values.has(flag));
+  if (missing.length > 0) return { error: `route requires ${missing.join(", ")}` };
+  const contextTokens = Number(values.get("--context-tokens"));
+  const outputTokens = Number(values.get("--output-tokens"));
+  if (!Number.isSafeInteger(contextTokens) || contextTokens < 0 || !Number.isSafeInteger(outputTokens) || outputTokens < 0) {
+    return { error: "--context-tokens and --output-tokens must be non-negative safe integers" };
+  }
+  return {
+    modelsPath: values.get("--models")!,
+    request: {
+      taskKind: values.get("--task-kind") as RouteRequest["taskKind"],
+      reasoningEffort: values.get("--reasoning-effort") as RouteRequest["reasoningEffort"],
+      contextTokens,
+      reservedOutputTokens: outputTokens,
+    },
+    json,
+  };
 }
 
 function parseCompileArguments(args: string[]):
