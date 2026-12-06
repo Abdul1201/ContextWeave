@@ -57,3 +57,25 @@ Provide a local CLI that can explain where reusable JavaScript/TypeScript code l
 - Add tests for dependency closure, related tests, instruction applicability, unresolved/ambiguous imports, source spans/whole-file preservation, exact token accounting, budget conflicts, missing required files, syntax errors, secret-suspect omission, and stable ordering.
 - Test that every emitted source block reparses with zero Tree-sitter issues and all included paths remain under the root.
 - Run `npm test`, `npm run build`, `npm ci`, and the built CLI against the demo fixture.
+
+## Reproducible retrieval benchmark design (next module)
+
+### Acceptance criteria
+- Compare three defined strategies on the same checked-in synthetic fixtures and task prompts: eligible-repository baseline, task-term seed files only, and task-term seeds plus local dependency/test/context expansion.
+- Reuse compiler indexing, serialization, and `cl100k_base` counting. Do not add a second token counter or claim model/provider token usage.
+- Record each case's strategy, task identifier, input baseline tokens, selected/output tokens, reduction percentage, selected paths/roles, and result status as deterministic JSON. Keep raw results checked in.
+- Run from a documented command with no network calls, no randomness, and no target-repository writes beyond the benchmark output artifact.
+- Include at least two tasks with different expected relevant files. Validate that task-only and expanded strategies produce valid bundles and that expanded retrieval adds expected dependencies/tests on the fixture.
+- Document that this fixture benchmark measures retrieval/token volume only; it does not measure answer quality, latency, cost, or production repositories.
+
+### Design decisions
+- Add an explicit retrieval strategy option to the existing compiler core, defaulting to expanded behavior so the CLI contract does not change. Task-only mode reuses task matching and serialization while disabling dependency, test, instruction, and README expansion.
+- The benchmark harness invokes the same compiler core for task-only and expanded cases. Its baseline is the compiler's already-tokenized eligible-context estimate for the same index/task.
+- Use fixture manifests for stable task IDs and expected path assertions. Avoid duplicating parser, tokenizer, serializer, import resolution, or relevance ranking logic.
+- Keep benchmark results labeled synthetic and version the result schema. No quality score is inferred from retrieval size.
+
+### Verification plan
+- Unit test strategy selection and deterministic JSON serialization.
+- Add benchmark tests asserting strategy ordering, baseline token counts, selected expected paths, and output token counts equal direct encoding of the exact bundle.
+- Execute the documented command twice and compare generated JSON byte-for-byte; run `npm test` and `npm run build`.
+- Review fixture licensing/provenance, checked-in result freshness, deterministic ordering, and claims in README/evidence documentation.

@@ -13,6 +13,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "vitest run",
+    "benchmark": "tsx scripts/benchmark.ts",
     "dev": "tsx src/cli/index.ts"
   },
   "files": [

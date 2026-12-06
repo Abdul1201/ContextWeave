@@ -13,4 +13,4 @@
 ## Status
 The package passes local clean install, 26 Vitest tests, TypeScript build, the repeatable CLI demo, and `npm pack --dry-run`; CI is configured but has not run on a remote provider. No publication, push, or release was requested or performed.
 
-The compiler milestone satisfies local exit criteria. The success path emits a bundle; the budget-conflict path exits 3 without emitting one. Reproducible strategy benchmarks, advisor/router, dashboard, and MCP adapter remain planned.
+The compiler milestone satisfies local exit criteria. The success path emits a bundle; the budget-conflict path exits 3 without emitting one. The benchmark milestone has a deterministic offline runner and checked-in raw results. Advisor/router, dashboard, and MCP adapter remain planned.

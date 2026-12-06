@@ -18,8 +18,9 @@
 - Verify: unit tests for parsing, imports, malformed input, traversal boundaries, matching, and CLI contract; run `npm test` and `npm run build`.
 - Review and document: review diffs, create README/architecture/security notes, update lifecycle/evidence, and propose a scoped commit.
 - Context compiler: retain source text only in the in-memory index; resolve supported relative imports; retrieve symbols from task terms and explicit required paths; expand dependencies and importing tests; include applicable `AGENTS.md` files plus root package/readme context; reject malformed or secret-suspect selected files; serialize complete files; count the exact serialized bundle and full-repository baseline with `js-tiktoken`; return a conflict instead of partial output when selected context exceeds budget.
+- Benchmark module: use the compiler's shared serializer/tokenizer to compare eligible-repository baseline, task-only retrieval, and expanded retrieval on fixed local fixtures. Store raw per-case results and a deterministic reproduction command; do not describe synthetic fixture runs as model/provider performance.
 
 ## Gate and constraints
-- Do not add routing, compression, a web dashboard, an MCP adapter, or benchmark claims in this first slice.
+- Do not make provider-routing or model-performance claims without measured authorized provider data. Benchmark results must identify fixture provenance and remain reproducible locally.
 - Do not execute commands from analyzed repositories. Keep reads bounded to supported source files and never mutate the target repository.
 - Challenge-specific judging criteria remain unverified; map the provided prompt's deliverables to evidence until official materials are available.

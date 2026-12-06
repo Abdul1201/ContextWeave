@@ -13,3 +13,5 @@
 Reviewed the parser/index/reuse and compiler slices. No blocking defects remain in the tested paths. Global Git excludes, semantic import resolution, dynamic imports/`require`, a comprehensive secret scanner, and behavioral equivalence checks remain outside these milestones and are documented as limits. Reuse output retains the “review independently” warning.
 
 Compiler review checked ambiguous/unresolved imports, root escapes, required paths, secret-suspect omissions, complete-file budget conflicts, and serialized bundle token accounting. The full serialized bundle is counted, and conflicts omit the bundle. Selection is static and heuristic; whole-file inclusion can over-select, and secret filtering only catches common patterns. No claim of complete secret detection or semantic dependency resolution is made.
+
+Benchmark review confirmed all strategies share the same index, serializer, and tokenizer; task cases and ordering are stable; raw results contain path/count/digest evidence rather than source; and repeated runs are byte-identical. Results are clearly labeled synthetic and make no production or answer-quality claims.

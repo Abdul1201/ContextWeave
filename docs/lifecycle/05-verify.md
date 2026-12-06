@@ -8,7 +8,7 @@
 
 ## Results
 - Clean dependency installation: `npm ci` passed from the lockfile after the package's native dependency scripts were explicitly allow-listed in `package.json`.
-- Unit tests: `npm test` passed, 6 files / 26 tests.
+- Unit tests: `npm test` passed, 7 files / 28 tests.
 - TypeScript build: `npm run build` passed.
 - CLI demo: `scripts/demo.ps1` passed. Index, reuse, and the successful compile exited 0; the deliberately undersized compile budget exited 3 and emitted no partial bundle.
 - Compiler accounting: for task `formatTitle normalizeTitle`, direct `js-tiktoken` counts matched the serialized output (389 eligible-context baseline tokens, 214 bundle tokens, 44.99% reduction). This is one synthetic fixture run, not a comparative benchmark or provider-usage measurement.
@@ -22,3 +22,10 @@
 - Dependency resolution covers relative static imports/re-exports; dynamic imports, `require`, aliases, and type-aware edges are unresolved.
 - Secret-suspect detection is best effort and is not a general secret scanner.
 - Remote CI execution has not been observed.
+
+## Benchmark verification
+- `npm run benchmark` passed twice on the fixed local fixture; both reports had SHA-256 `B92F6055550AB5BCBBBD46380F05F0D0EB7882BBF650EFCA6AD5CE084D81A454`.
+- The checked-in raw JSON compares repository baseline, task-only retrieval, and expanded retrieval for two tasks. Both expanded cases include all expected paths.
+- Unit tests cover task-only versus expanded selection, stable serialization, expected paths, output digest, and duplicate case IDs. The compiler's existing direct tokenizer test verifies exact bundle counts.
+- Fixture reductions: `formatTitle` baseline 387, task-only 77 (80.10%), expanded 163 (57.88%); `summarizeCategory` baseline 389, task-only/expanded 209 (46.27%). These are synthetic token-volume measurements only.
+- No answer-quality, provider usage, cost, latency, routing quality, or production performance claims are made.

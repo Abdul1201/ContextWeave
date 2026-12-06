@@ -9,6 +9,7 @@ export interface CompileOptions {
   task: string;
   budget: number;
   requiredPaths?: string[];
+  retrievalStrategy?: "task_only" | "expanded";
 }
 
 export interface SelectedContextFile {
@@ -256,6 +257,7 @@ export function compileContext(index: RepositoryIndex, options: CompileOptions):
     };
   }
   const availablePaths = new Set(index.files);
+  const retrievalStrategy = options.retrievalStrategy ?? "expanded";
   const selection = new Map<string, MutableSelection>();
   const terms = taskTerms(taskText);
   const seedScores = new Map<string, { score: number; matchedTerms: Set<string> }>();
@@ -308,39 +310,42 @@ export function compileContext(index: RepositoryIndex, options: CompileOptions):
       }
     }
   }
-  expandDependencies([...selection.keys()].filter((filePath) => availablePaths.has(filePath)));
+  if (retrievalStrategy === "expanded") {
+    expandDependencies([...selection.keys()].filter((filePath) => availablePaths.has(filePath)));
 
-  const selectedSourcePaths = new Set([...selection.keys()].filter((filePath) => availablePaths.has(filePath)));
-  const importsByPath = new Map<string, typeof index.imports>();
-  for (const item of index.imports) {
-    const items = importsByPath.get(item.path) ?? [];
-    items.push(item);
-    importsByPath.set(item.path, items);
-  }
-  const relatedTestPaths: string[] = [];
-  for (const filePath of index.files.filter(isTestPath)) {
-    const imports = importsByPath.get(filePath) ?? [];
-    const relatesToSelection = imports.some((item) => {
-      const resolution = resolveImport(filePath, item.specifier, availablePaths);
-      return resolution.status === "local" && selectedSourcePaths.has(resolution.path);
-    });
-    if (relatesToSelection) {
-      addSelection(selection, filePath, "related_test");
-      relatedTestPaths.push(filePath);
+    const selectedSourcePaths = new Set([...selection.keys()].filter((filePath) => availablePaths.has(filePath)));
+    const importsByPath = new Map<string, typeof index.imports>();
+    for (const item of index.imports) {
+      const items = importsByPath.get(item.path) ?? [];
+      items.push(item);
+      importsByPath.set(item.path, items);
     }
-  }
-  expandDependencies(relatedTestPaths);
-
-  const selectedSourcePathsFinal = [...selection.keys()].filter((filePath) => availablePaths.has(filePath));
-  if (selectedSourcePathsFinal.length > 0) {
-    for (const sourcePath of selectedSourcePathsFinal) {
-      for (const contextPath of applicableInstructionPaths(index, sourcePath)) {
-        addSelection(selection, contextPath, contextPath.endsWith("package.json") ? "project_metadata" : "instruction");
+    const relatedTestPaths: string[] = [];
+    for (const filePath of index.files.filter(isTestPath)) {
+      const imports = importsByPath.get(filePath) ?? [];
+      const relatesToSelection = imports.some((item) => {
+        const resolution = resolveImport(filePath, item.specifier, availablePaths);
+        return resolution.status === "local" && selectedSourcePaths.has(resolution.path);
+      });
+      if (relatesToSelection) {
+        addSelection(selection, filePath, "related_test");
+        relatedTestPaths.push(filePath);
       }
     }
-    if (index.contextByPath.has("README.md")) addSelection(selection, "README.md", "project_metadata");
+    expandDependencies(relatedTestPaths);
+
+    const selectedSourcesForContext = [...selection.keys()].filter((filePath) => availablePaths.has(filePath));
+    if (selectedSourcesForContext.length > 0) {
+      for (const sourcePath of selectedSourcesForContext) {
+        for (const contextPath of applicableInstructionPaths(index, sourcePath)) {
+          addSelection(selection, contextPath, contextPath.endsWith("package.json") ? "project_metadata" : "instruction");
+        }
+      }
+      if (index.contextByPath.has("README.md")) addSelection(selection, "README.md", "project_metadata");
+    }
   }
 
+  const selectedSourcePathsFinal = [...selection.keys()].filter((filePath) => availablePaths.has(filePath));
   for (const filePath of [...selection.keys()]) {
     if (!availableContent.has(filePath)) omittedFiles.push({ path: filePath, reason: "required path is unavailable or excluded" });
   }

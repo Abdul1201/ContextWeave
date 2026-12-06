@@ -14,7 +14,7 @@ As of 2026-12-06, web searches did not locate authoritative terms for the refere
 | Model/reasoning advisor or authorized routing | Planned module | Not implemented |
 | Dashboard | Planned product surface | Not implemented |
 | Read-only MCP adapter | Planned product surface | Not implemented |
-| Reproducible comparison of three retrieval strategies | Benchmark plan and raw results | Not implemented; no measurements claimed |
-| Tests and build | Vitest suite and TypeScript build | 26 tests pass; build passes on Node 24.22.3 |
+| Reproducible comparison of three retrieval strategies | `npm run benchmark`, `docs/benchmarks.md`, raw report | Implemented; two synthetic tasks, deterministic output; token volume only |
+| Tests and build | Vitest suite and TypeScript build | 28 tests pass; build passes on Node 24.22.3 |
 | Clean install and release package | lockfile, install docs, package metadata | Clean install and package dry run pass; not published |
 | Demo flow | `examples/fixture/` and CLI commands | Built CLI verified; index/reuse/compile commands work; the 1-token compile rerun returns a budget conflict with no bundle |

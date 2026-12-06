@@ -30,5 +30,8 @@ The CLI compiles task-focused bundles from whole source files, expands local dep
 
 The full challenge scope also requires secret-safe exports and unresolved import reporting. Exact competition terms remain unverified; this task follows the supplied master prompt.
 
-## Next planned task: reproducible retrieval benchmarks
-Compare the whole-repository baseline, task-term retrieval, and task-term retrieval with dependency/test expansion on fixed fixtures. Store raw measurements and document methodology, limits, and deterministic reproduction commands.
+## Completed milestone: reproducible retrieval benchmarks
+The offline harness compares eligible-repository baseline, task-term retrieval, and expanded retrieval for two checked-in synthetic tasks. It stores deterministic raw JSON and documents reproduction and measurement limits.
+
+## Next planned task: model advisor and routing policy
+Define a local, explainable model recommendation contract using task and context characteristics. Keep provider execution opt-in and unimplemented until credentials, supported providers, and user authorization are explicitly available.

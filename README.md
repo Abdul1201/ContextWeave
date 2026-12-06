@@ -2,7 +2,7 @@
 
 **Find reusable code. Build focused context.**
 
-ContextWeave is a local-first context compiler for JavaScript and TypeScript repositories. Its first CLI milestone parses source with Tree-sitter, indexes declarations and imports with line provenance, and groups exact normalized AST matches as reuse candidates.
+ContextWeave is a local-first context compiler for JavaScript and TypeScript repositories. It parses source with Tree-sitter, indexes declarations and imports with line provenance, finds exact normalized AST reuse candidates, and compiles dependency-aware task bundles with `js-tiktoken` token accounting.
 
 ## Requirements
 
@@ -15,6 +15,7 @@ ContextWeave is a local-first context compiler for JavaScript and TypeScript rep
 & 'C:\Program Files\nodejs\npm.cmd' ci
 & 'C:\Program Files\nodejs\npm.cmd' test
 & 'C:\Program Files\nodejs\npm.cmd' run build
+& 'C:\Program Files\nodejs\npm.cmd' run benchmark
 node dist/cli/index.js index examples/fixture
 node dist/cli/index.js reuse examples/fixture --json
 node dist/cli/index.js compile examples/fixture --task "formatTitle normalizeTitle" --budget 10000 --json
@@ -33,6 +34,10 @@ The package and installed executable are named `contextweave`. The current comma
 - `contextweave compile <repository> --task <text> --budget <tokens> [--required <path>] [--json]` — retrieve whole source files using AST symbol matches, include local dependencies, related tests, applicable instructions, and project manifests, then count the complete bundle with `js-tiktoken` (`cl100k_base`). Repeat `--required` to make files mandatory.
 
 The demo in `examples/fixture/` includes a reusable utility, an importing dependency, a test, and ignored/irrelevant files. Reuse matches are review candidates, not claims of equivalent behavior. A measured demo compile for task `formatTitle normalizeTitle` counted 389 eligible-context tokens and 214 bundle tokens (44.99% reduction); these are local tokenizer estimates for that fixture, not benchmark results or provider usage. A 1-token budget run reports a conflict and emits no partial bundle. Unsupported, ignored, oversized, or secret-suspect files are listed as omissions; only supported source/context files enter the full-repository baseline.
+
+## Reproducible retrieval benchmark
+
+Run `npm run benchmark` to compare the full eligible fixture, task-term seed retrieval, and expanded retrieval. The deterministic raw report is written to `benchmarks/results/contextweave-fixture.json`; methodology, measured results, and limitations are in [`docs/benchmarks.md`](docs/benchmarks.md). These synthetic results measure token volume and selected paths only, not answer quality or production performance.
 
 ## How Codex contributed
 

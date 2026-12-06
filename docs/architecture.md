@@ -11,8 +11,9 @@
 - `src/indexer/resolve.ts` resolves relative static import/re-export specifiers against indexed files. Extensionless ambiguity, unresolved local imports, and root escapes are reported instead of guessed.
 - `src/reuse/match.ts` groups declarations with the same kind, signature summary, and canonicalized AST. Comments and formatting are ignored by Tree-sitter structure; identifiers and literals remain part of the fingerprint.
 - `src/compressor/compiler.ts` matches task terms against AST-derived symbols, expands local dependency closure and importing tests, includes applicable `AGENTS.md`/`package.json` files and the root README, and emits complete selected files only. One tokenizer/serializer computes both eligible-repository baseline and output counts.
+- `src/benchmark/benchmark.ts` compares the compiler's eligible-repository baseline, task-only seeds, and expanded retrieval on fixed fixtures while reusing the same index, serializer, and tokenizer.
 - `src/cli/` provides `index`, `reuse`, and `compile` in text or JSON form and calls the same exported core as library consumers.
 
 ## Boundaries and next milestones
 
-This compiler does not perform partial AST pruning. If selected files exceed budget it returns a conflict and no bundle. Import resolution covers relative static imports only; dynamic imports, `require`, package aliases, and type-aware edges are not resolved. The model advisor/router, dashboard, benchmark harness, and MCP adapter remain future work.
+This compiler does not perform partial AST pruning. If selected files exceed budget it returns a conflict and no bundle. Import resolution covers relative static imports only; dynamic imports, `require`, package aliases, and type-aware edges are not resolved. The model advisor/router, dashboard, and MCP adapter remain future work.

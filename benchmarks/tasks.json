@@ -1,0 +1,15 @@
+{
+  "fixture": "examples/fixture",
+  "cases": [
+    {
+      "id": "format-title",
+      "task": "formatTitle",
+      "expectedPaths": ["src/format.js", "src/shared.js", "tests/shared.test.js"]
+    },
+    {
+      "id": "report-category",
+      "task": "summarizeCategory",
+      "expectedPaths": ["src/reporting.js"]
+    }
+  ]
+}

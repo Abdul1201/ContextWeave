@@ -1,7 +1,7 @@
 # 04 — Build
 
 ## Current task
-Current status: dependency-aware context compilation is implemented, verified, and ready for its scoped milestone commit. Next planned module: reproducible retrieval benchmarks.
+Current task: deterministic retrieval benchmark harness and raw synthetic fixture results.
 
 ## Before implementation
 - [x] Workspace inspected; empty bootstrap workspace confirmed.
@@ -18,3 +18,6 @@ Current status: dependency-aware context compilation is implemented, verified, a
 - [x] Add token/budget accounting and best-effort secret-suspect omission with focused tests.
 - [x] Add a repeatable CLI demo for success and budget-conflict paths.
 - [x] Update architecture, security, README, lifecycle evidence, and model-discipline log.
+- [x] Compare repository baseline, task-only retrieval, and expanded retrieval using shared compiler accounting.
+- [x] Add a fixed task manifest, deterministic benchmark runner, raw report, and reproduction documentation.
+- [x] Verify expected fixture paths and byte-identical report generation across repeated runs.

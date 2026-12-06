@@ -1,0 +1,229 @@
+{
+  "product": "ContextWeave",
+  "schemaVersion": 1,
+  "fixture": "examples/fixture",
+  "encoding": "cl100k_base",
+  "tokenBudget": 100000,
+  "cases": [
+    {
+      "id": "format-title",
+      "task": "formatTitle",
+      "expectedPaths": [
+        "src/format.js",
+        "src/shared.js",
+        "tests/shared.test.js"
+      ],
+      "measurements": [
+        {
+          "strategy": "repository_baseline",
+          "status": "ready",
+          "inputTokens": 387,
+          "outputTokens": 387,
+          "reductionPercentage": 0,
+          "selectedFiles": [
+            {
+              "path": "src/format.js",
+              "roles": [
+                "eligible_repository_context"
+              ],
+              "matchedTerms": [],
+              "relevanceScore": 0
+            },
+            {
+              "path": "src/legacy.js",
+              "roles": [
+                "eligible_repository_context"
+              ],
+              "matchedTerms": [],
+              "relevanceScore": 0
+            },
+            {
+              "path": "src/reporting.js",
+              "roles": [
+                "eligible_repository_context"
+              ],
+              "matchedTerms": [],
+              "relevanceScore": 0
+            },
+            {
+              "path": "src/shared.js",
+              "roles": [
+                "eligible_repository_context"
+              ],
+              "matchedTerms": [],
+              "relevanceScore": 0
+            },
+            {
+              "path": "tests/shared.test.js",
+              "roles": [
+                "eligible_repository_context"
+              ],
+              "matchedTerms": [],
+              "relevanceScore": 0
+            }
+          ],
+          "expectedPathsPresent": null
+        },
+        {
+          "strategy": "task_only",
+          "status": "ready",
+          "inputTokens": 387,
+          "outputTokens": 77,
+          "reductionPercentage": 80.1,
+          "selectedFiles": [
+            {
+              "path": "src/format.js",
+              "roles": [
+                "task_match"
+              ],
+              "matchedTerms": [
+                "formattitle"
+              ],
+              "relevanceScore": 5
+            }
+          ],
+          "expectedPathsPresent": null,
+          "bundleSha256": "a21ccbaa77c778452261dff2bf368f487cd89fb358453fb1580a3e52ebd2e9f6"
+        },
+        {
+          "strategy": "expanded",
+          "status": "ready",
+          "inputTokens": 387,
+          "outputTokens": 163,
+          "reductionPercentage": 57.88,
+          "selectedFiles": [
+            {
+              "path": "src/format.js",
+              "roles": [
+                "task_match"
+              ],
+              "matchedTerms": [
+                "formattitle"
+              ],
+              "relevanceScore": 5
+            },
+            {
+              "path": "src/shared.js",
+              "roles": [
+                "dependency"
+              ],
+              "matchedTerms": [],
+              "relevanceScore": 0
+            },
+            {
+              "path": "tests/shared.test.js",
+              "roles": [
+                "related_test"
+              ],
+              "matchedTerms": [],
+              "relevanceScore": 0
+            }
+          ],
+          "expectedPathsPresent": true,
+          "bundleSha256": "353b63a57c0189c2989e0569689189cab86ec4c2bbea46b07a10046d4590a5cc"
+        }
+      ]
+    },
+    {
+      "id": "report-category",
+      "task": "summarizeCategory",
+      "expectedPaths": [
+        "src/reporting.js"
+      ],
+      "measurements": [
+        {
+          "strategy": "repository_baseline",
+          "status": "ready",
+          "inputTokens": 389,
+          "outputTokens": 389,
+          "reductionPercentage": 0,
+          "selectedFiles": [
+            {
+              "path": "src/format.js",
+              "roles": [
+                "eligible_repository_context"
+              ],
+              "matchedTerms": [],
+              "relevanceScore": 0
+            },
+            {
+              "path": "src/legacy.js",
+              "roles": [
+                "eligible_repository_context"
+              ],
+              "matchedTerms": [],
+              "relevanceScore": 0
+            },
+            {
+              "path": "src/reporting.js",
+              "roles": [
+                "eligible_repository_context"
+              ],
+              "matchedTerms": [],
+              "relevanceScore": 0
+            },
+            {
+              "path": "src/shared.js",
+              "roles": [
+                "eligible_repository_context"
+              ],
+              "matchedTerms": [],
+              "relevanceScore": 0
+            },
+            {
+              "path": "tests/shared.test.js",
+              "roles": [
+                "eligible_repository_context"
+              ],
+              "matchedTerms": [],
+              "relevanceScore": 0
+            }
+          ],
+          "expectedPathsPresent": null
+        },
+        {
+          "strategy": "task_only",
+          "status": "ready",
+          "inputTokens": 389,
+          "outputTokens": 209,
+          "reductionPercentage": 46.27,
+          "selectedFiles": [
+            {
+              "path": "src/reporting.js",
+              "roles": [
+                "task_match"
+              ],
+              "matchedTerms": [
+                "summarizecategory"
+              ],
+              "relevanceScore": 5
+            }
+          ],
+          "expectedPathsPresent": null,
+          "bundleSha256": "83a0114b7a46258c33886a575a9b55b94e792048128aedae9eb409d364c603b4"
+        },
+        {
+          "strategy": "expanded",
+          "status": "ready",
+          "inputTokens": 389,
+          "outputTokens": 209,
+          "reductionPercentage": 46.27,
+          "selectedFiles": [
+            {
+              "path": "src/reporting.js",
+              "roles": [
+                "task_match"
+              ],
+              "matchedTerms": [
+                "summarizecategory"
+              ],
+              "relevanceScore": 5
+            }
+          ],
+          "expectedPathsPresent": true,
+          "bundleSha256": "83a0114b7a46258c33886a575a9b55b94e792048128aedae9eb409d364c603b4"
+        }
+      ]
+    }
+  ]
+}
