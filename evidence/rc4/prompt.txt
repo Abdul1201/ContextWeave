@@ -1,0 +1,1 @@
+Fix indentString so includeEmptyLines indents each CRLF-delimited line exactly once, preserves the CRLF separators, and retains existing LF and default behavior. Use only the supplied bundle. Do not use tools. Return only a unified diff or INSUFFICIENT CONTEXT.

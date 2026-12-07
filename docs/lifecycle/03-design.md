@@ -232,3 +232,5 @@ Full-checkout parser verification is tracked in the [release verification plan](
 The three-codebase retrieval and reuse evidence is tracked in the [frozen benchmark protocol](../../evidence/codex-sessions/three-codebase/protocol.md).
 
 Retrieval modes expose the existing expanded policy as aggressive and a retention policy that rejects an over-budget full expansion. Verify against the same serializer, static graph and task selection.
+
+RC4 distinguishes candidate size from an emitted bundle. Verify both states through the renderer and installed CLI. See the [frozen comparison](../../evidence/rc4/protocol.md).
