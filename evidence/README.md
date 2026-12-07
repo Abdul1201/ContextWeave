@@ -69,3 +69,7 @@ MCP protocol-level smoke and a real Codex CLI invocation are separate verificati
 - Public repository [Abdul1201/ContextWeave](https://github.com/Abdul1201/ContextWeave) and [release-pinned Evidence Pack](https://github.com/Abdul1201/ContextWeave/blob/v0.1.1-rc.1/evidence/README.md).
 - Runnable prerelease [tarball](https://github.com/Abdul1201/ContextWeave/releases/download/v0.1.1-rc.1/contextweave-0.1.1-rc.1.tgz) and [checksums](https://github.com/Abdul1201/ContextWeave/releases/download/v0.1.1-rc.1/SHA256SUMS). See the [handoff](ky-study/local-release.md) for the package source and installed verification.
 - The official [submission form](https://docs.google.com/forms/d/e/1FAIpQLScmhNGybHj5MBDIqfYy_u_bZWBR7xec9_VbiInaSVbRYESVjg/viewform) lists required email, name, Codex account email, workshop attendance date, project title, repository, Evidence Pack, and live/runnable release fields. The participant and workshop values were not supplied; the form has not been submitted. The invite-specific session date, slot, joining link, and exact five checkpoint names are unavailable. The judge score remains unverified; no 100/100 prediction is made.
+
+## Local RC4 candidate
+
+[RC4 judge handoff](rc4/README.md) links the frozen four-arm trial, model evidence, and installed dashboard verification.

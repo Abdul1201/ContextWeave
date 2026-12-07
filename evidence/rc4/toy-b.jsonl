@@ -1,0 +1,4 @@
+{"type": "thread.started"}
+{"type": "turn.started"}
+{"type": "item.completed", "item": {"id": "item_0", "type": "agent_message", "text": "--- a/index.js\n+++ b/index.js\n@@ -1 +1 @@\n-export const answer = 1;\n+export const answer = 2;"}}
+{"type": "turn.completed", "usage": {"input_tokens": 13107, "cached_input_tokens": 3968, "cache_write_input_tokens": 0, "output_tokens": 36, "reasoning_output_tokens": 0}}

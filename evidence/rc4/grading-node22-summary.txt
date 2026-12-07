@@ -1,0 +1,14 @@
+Supplemental Node 22.23.5, same dependency tree and upstream npm test command.
+Baseline: 10 AVA tests passed; tsd reports 2791 errors.
+11 tests passed
+2791 errors
+a apply=0 acceptance=0 regression=1
+10 tests passed
+2791 errors
+b apply=0 acceptance=0 regression=1
+11 tests passed
+2791 errors
+c apply=0 acceptance=0 regression=1
+10 tests passed
+2791 errors
+d apply=0 acceptance=0 regression=1

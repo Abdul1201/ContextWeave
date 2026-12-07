@@ -223,3 +223,5 @@ The three-codebase retrieval and reuse evidence is tracked in the [frozen benchm
 ## Retrieval mode verification
 
 Compile and dashboard accept `--mode retention` and `--mode aggressive` (default). Retention keeps the full available static expansion for selected task files or emits a budget conflict. Aggressive may prune optional whole files and reports omissions. Dogfooding at 8,000 tokens produced 71.74% savings in aggressive mode. The fixture's expanded p-limit result retained both expected files with 19.51% savings; its task-only comparison saved 45.77% and retained one of two. Savings and completeness depend on the workload and the static graph.
+
+RC4 dashboard and packaged verification are linked from the [RC4 handoff](../../evidence/rc4/README.md).

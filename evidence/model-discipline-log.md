@@ -54,3 +54,7 @@
 - 2026-12-07 23:04 +05:30 | All stages | LOW | Submission audit | Model/effort unobserved | All eight lifecycle stages and required local evidence present. Local RC3 prepared; public submission links still point to verified RC2.
 
 - 2026-12-07 23:06 +05:30 | Ship | HIGH | RC3 artifact and tagged reproduction | Model/effort unobserved | Verified package version, expected SHA-256 and source ancestry; pinned the Evidence Pack demo.
+
+- 2026-12-07 23:24 +05:30 | Verify | HIGH recommended for frozen comparative evidence | Requested gpt-6.2-sol medium for trial, effective settings unobserved | Four first patches applied and passed acceptance; Node 24 regression hits the upstream baseline lint failure. See [exact invocation and runtime usage](rc4/model-use.md).
+
+- 2026-12-07 23:24 +05:30 | Ship | LOW recommended for local packaging and smoke checks | Requested model and effort unobserved | 74 tests, build, two equal benchmark digests, installed CLI/MCP/dashboard checks verified. Public RC3 preserved.

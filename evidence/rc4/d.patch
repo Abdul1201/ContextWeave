@@ -1,0 +1,11 @@
+--- a/index.js
++++ b/index.js
+@@ -32,7 +32,7 @@
+ 		return string;
+ 	}
+ 
+-	const regex = includeEmptyLines ? /^/gm : /^(?!\s*$)/gm;
++	const regex = includeEmptyLines ? /^(?!(?<=\r)\n)/gm : /^(?!\s*$)/gm;
+ 
+ 	return string.replace(regex, indent.repeat(count));
+ }

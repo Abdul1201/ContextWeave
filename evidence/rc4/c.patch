@@ -1,0 +1,27 @@
+diff --git a/index.js b/index.js
+--- a/index.js
++++ b/index.js
+@@ -32,7 +32,7 @@ export default function indentString(string, count = 1, options = {}) {
+ 		return string;
+ 	}
+ 
+-	const regex = includeEmptyLines ? /^/gm : /^(?!\s*$)/gm;
++	const regex = includeEmptyLines ? /^(?!(?<=\r)\n)/gm : /^(?!\s*$)/gm;
+ 
+ 	return string.replace(regex, indent.repeat(count));
+ }
+diff --git a/test.js b/test.js
+--- a/test.js
++++ b/test.js
+@@ -55,7 +55,11 @@
+ test('indent every line if options.blank is true', t => {
+ 	t.is(indentString('foo\n\nbar\n	', 1, {includeEmptyLines: true}), ' foo\n \n bar\n 	');
+ });
+ 
++test('indent each CRLF-delimited line once', t => {
++	t.is(indentString('foo\r\n\r\nbar\r\n', 1, {includeEmptyLines: true}), ' foo\r\n \r\n bar\r\n ');
++});
++
+ test('indent with leading whitespace', t => {
+ 	t.is(indentString(' foo\n bar\n', 1), '  foo\n  bar\n');
+ });

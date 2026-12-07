@@ -1,0 +1,101 @@
+{
+  "product": "ContextWeave",
+  "command": "compile",
+  "indexStatus": "complete",
+  "task": "indentString",
+  "budget": 16000,
+  "encoding": "cl100k_base",
+  "inputTokenEstimate": 1514,
+  "outputTokenEstimate": 1514,
+  "reductionPercentage": 0,
+  "selectedFiles": [
+    {
+      "path": "index.d.ts",
+      "roles": [
+        "eligible repository context"
+      ],
+      "matchedTerms": [],
+      "relevanceScore": 0
+    },
+    {
+      "path": "index.js",
+      "roles": [
+        "eligible repository context"
+      ],
+      "matchedTerms": [],
+      "relevanceScore": 0
+    },
+    {
+      "path": "index.test-d.ts",
+      "roles": [
+        "eligible repository context"
+      ],
+      "matchedTerms": [],
+      "relevanceScore": 0
+    },
+    {
+      "path": "package.json",
+      "roles": [
+        "eligible repository context"
+      ],
+      "matchedTerms": [],
+      "relevanceScore": 0
+    },
+    {
+      "path": "test.js",
+      "roles": [
+        "eligible repository context"
+      ],
+      "matchedTerms": [],
+      "relevanceScore": 0
+    }
+  ],
+  "omittedFiles": [
+    {
+      "path": ".editorconfig",
+      "reason": "unsupported file type"
+    },
+    {
+      "path": ".git/",
+      "reason": "directory excluded by ContextWeave defaults"
+    },
+    {
+      "path": ".gitattributes",
+      "reason": "unsupported file type"
+    },
+    {
+      "path": ".github/funding.yml",
+      "reason": "unsupported file type"
+    },
+    {
+      "path": ".github/security.md",
+      "reason": "unsupported file type"
+    },
+    {
+      "path": ".github/workflows/main.yml",
+      "reason": "unsupported file type"
+    },
+    {
+      "path": ".gitignore",
+      "reason": "unsupported file type"
+    },
+    {
+      "path": ".npmrc",
+      "reason": "unsupported file type"
+    },
+    {
+      "path": "license",
+      "reason": "unsupported file type"
+    },
+    {
+      "path": "readme.md",
+      "reason": "unsupported file type"
+    }
+  ],
+  "omittedDependencies": [],
+  "missingRequiredFiles": [],
+  "unresolvedImports": [],
+  "syntaxIssues": [],
+  "budgetConflict": null,
+  "status": "ready"
+}

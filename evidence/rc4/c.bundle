@@ -1,0 +1,257 @@
+This file is a merged representation of a subset of the codebase, containing specifically included files, combined into a single document by Repomix.
+
+# File Summary
+
+## Purpose
+This file contains a packed representation of a subset of the repository's contents that is considered the most important context.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+
+## File Format
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  a. A header with the file path (## File: path/to/file)
+  b. The full contents of the file in a code block
+
+## Usage Guidelines
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+
+## Notes
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Only files matching these patterns are included: index.d.ts, index.js, index.test-d.ts, package.json, test.js
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+
+# Directory Structure
+```
+index.d.ts
+index.js
+index.test-d.ts
+package.json
+test.js
+```
+
+# Files
+
+## File: index.d.ts
+````typescript
+export interface Options {
+	/**
+	The string to use for the indent.
+
+	@default ' '
+	*/
+	readonly indent?: string;
+
+	/**
+	Also indent empty lines.
+
+	@default false
+	*/
+	readonly includeEmptyLines?: boolean;
+}
+
+/**
+Indent each line in a string.
+
+@param string - The string to indent.
+@param count - How many times you want `options.indent` repeated. Default: `1`.
+
+@example
+```
+import indentString from 'indent-string';
+
+indentString('Unicorns\nRainbows', 4);
+//=> '    Unicorns\n    Rainbows'
+
+indentString('Unicorns\nRainbows', 4, {indent: '♥'});
+//=> '♥♥♥♥Unicorns\n♥♥♥♥Rainbows'
+```
+*/
+export default function indentString(
+	string: string,
+	count?: number,
+	options?: Options
+): string;
+````
+
+## File: index.js
+````javascript
+export default function indentString(string, count = 1, options = {}) {
+	const {
+		indent = ' ',
+		includeEmptyLines = false
+	} = options;
+
+	if (typeof string !== 'string') {
+		throw new TypeError(
+			`Expected \`input\` to be a \`string\`, got \`${typeof string}\``
+		);
+	}
+
+	if (typeof count !== 'number') {
+		throw new TypeError(
+			`Expected \`count\` to be a \`number\`, got \`${typeof count}\``
+		);
+	}
+
+	if (count < 0) {
+		throw new RangeError(
+			`Expected \`count\` to be at least 0, got \`${count}\``
+		);
+	}
+
+	if (typeof indent !== 'string') {
+		throw new TypeError(
+			`Expected \`options.indent\` to be a \`string\`, got \`${typeof indent}\``
+		);
+	}
+
+	if (count === 0) {
+		return string;
+	}
+
+	const regex = includeEmptyLines ? /^/gm : /^(?!\s*$)/gm;
+
+	return string.replace(regex, indent.repeat(count));
+}
+````
+
+## File: index.test-d.ts
+````typescript
+import {expectType} from 'tsd';
+import indentString from './index.js';
+
+expectType<string>(indentString('Unicorns\nRainbows'));
+expectType<string>(indentString('Unicorns\nRainbows', 4));
+expectType<string>(indentString('Unicorns\nRainbows', 4, {indent: '♥'}));
+expectType<string>(indentString('Unicorns\nRainbows', 4, {includeEmptyLines: true}));
+````
+
+## File: test.js
+````javascript
+import test from 'ava';
+import indentString from './index.js';
+
+test('throw if input is not a string', t => {
+	t.throws(() => {
+		indentString(5);
+	}, {
+		message: 'Expected `input` to be a `string`, got `number`'
+	});
+
+	t.throws(() => {
+		indentString(true);
+	}, {
+		message: 'Expected `input` to be a `string`, got `boolean`'
+	});
+});
+
+test('throw if count is not a number', t => {
+	t.throws(() => {
+		indentString('foo', 'bar');
+	}, {
+		message: 'Expected `count` to be a `number`, got `string`'
+	});
+});
+
+test('throw if count is a negative', t => {
+	t.throws(() => {
+		indentString('foo', -1);
+	}, {
+		message: 'Expected `count` to be at least 0, got `-1`'
+	});
+});
+
+test('throw if indent is not a string', t => {
+	t.throws(() => {
+		indentString('foo', 1, {indent: 1});
+	}, {
+		message: 'Expected `options.indent` to be a `string`, got `number`'
+	});
+});
+
+test('indent each line in a string', t => {
+	t.is(indentString('foo\nbar'), ' foo\n bar');
+	t.is(indentString('foo\nbar', 1), ' foo\n bar');
+	t.is(indentString('foo\r\nbar', 1), ' foo\r\n bar');
+	t.is(indentString('foo\nbar', 4), '    foo\n    bar');
+});
+
+test('not indent whitespace only lines', t => {
+	t.is(indentString('foo\nbar\n', 1), ' foo\n bar\n');
+	t.is(indentString('foo\nbar\n', 1, {includeEmptyLines: false}), ' foo\n bar\n');
+	t.is(indentString('foo\nbar\n', 1, {includeEmptyLines: null}), ' foo\n bar\n');
+});
+
+test('indent every line if options.blank is true', t => {
+	t.is(indentString('foo\n\nbar\n	', 1, {includeEmptyLines: true}), ' foo\n \n bar\n 	');
+});
+
+test('indent with leading whitespace', t => {
+	t.is(indentString(' foo\n bar\n', 1), '  foo\n  bar\n');
+});
+
+test('indent with custom string', t => {
+	t.is(indentString('foo\nbar\n', 1, {indent: '♥'}), '♥foo\n♥bar\n');
+});
+
+test('not indent when count is 0', t => {
+	t.is(indentString('foo\nbar\n', 0), 'foo\nbar\n');
+});
+````
+
+## File: package.json
+````json
+{
+	"name": "indent-string",
+	"version": "5.0.0",
+	"description": "Indent each line in a string",
+	"license": "MIT",
+	"repository": "sindresorhus/indent-string",
+	"funding": "https://github.com/sponsors/sindresorhus",
+	"author": {
+		"name": "Sindre Sorhus",
+		"email": "sindresorhus@gmail.com",
+		"url": "https://sindresorhus.com"
+	},
+	"type": "module",
+	"exports": "./index.js",
+	"engines": {
+		"node": ">=12"
+	},
+	"scripts": {
+		"test": "xo && ava && tsd"
+	},
+	"files": [
+		"index.js",
+		"index.d.ts"
+	],
+	"keywords": [
+		"indent",
+		"string",
+		"pad",
+		"align",
+		"line",
+		"text",
+		"each",
+		"every"
+	],
+	"devDependencies": {
+		"ava": "^3.15.0",
+		"tsd": "^0.14.0",
+		"xo": "^0.38.2"
+	}
+}
+````

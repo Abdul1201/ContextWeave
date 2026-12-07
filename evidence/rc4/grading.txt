@@ -1,0 +1,204 @@
+Note: switching to '475241abcb055eb5223d51d26fec37df35a36a8b'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+
+> indent-string@5.0.0 test
+> xo && ava && tsd
+
+TypeError: util.isDate is not a function
+Occurred while linting C:\Users\shaik\AppData\Local\Temp\cw-rc4-grade-68a67839-cd29-43d1-8720-032ac5a45610\a\index.test-d.ts:1
+    at _deepEqual (D:\ContextWeave-RC4\baseline\node_modules\core-assert\index.js:174:19)
+    at module.exports (D:\ContextWeave-RC4\baseline\node_modules\deep-strict-equal\index.js:5:9)
+    at D:\ContextWeave-RC4\baseline\node_modules\eslint-plugin-ava\create-ava-rule.js:191:60
+    at Array.some (<anonymous>)
+    at ImportDeclaration (D:\ContextWeave-RC4\baseline\node_modules\eslint-plugin-ava\create-ava-rule.js:191:48)
+    at D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\safe-emitter.js:45:58
+    at Array.forEach (<anonymous>)
+    at Object.emit (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\safe-emitter.js:45:38)
+    at NodeEventGenerator.applySelector (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\node-event-generator.js:293:26)
+    at NodeEventGenerator.applySelectors (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\node-event-generator.js:322:22)
+    at NodeEventGenerator.enterNode (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\node-event-generator.js:336:14)
+    at CodePathAnalyzer.enterNode (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\code-path-analysis\code-path-analyzer.js:711:23)
+    at D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\linter.js:960:32
+    at Array.forEach (<anonymous>)
+    at runRules (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\linter.js:955:15)
+    at Linter._verifyWithoutProcessors (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\linter.js:1181:31)
+    at Linter._verifyWithoutProcessors (D:\ContextWeave-RC4\baseline\node_modules\eslint-plugin-eslint-comments\lib\utils\patch.js:181:42)
+    at Linter._verifyWithConfigArray (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\linter.js:1280:21)
+    at Linter.verify (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\linter.js:1235:25)
+    at Linter.verifyAndFix (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\linter.js:1428:29)
+    at verifyText (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\cli-engine\cli-engine.js:240:48)
+    at CLIEngine.executeOnFiles (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\cli-engine\cli-engine.js:808:28)
+    at runEslint (D:\ContextWeave-RC4\baseline\node_modules\xo\index.js:47:24)
+    at D:\ContextWeave-RC4\baseline\node_modules\xo\index.js:116:42
+    at Array.map (<anonymous>)
+    at Object.lintFiles (D:\ContextWeave-RC4\baseline\node_modules\xo\index.js:115:86)
+    at async D:\ContextWeave-RC4\baseline\node_modules\xo\cli-main.js:198:18
+a apply=0 acceptance=0 regression=1
+Note: switching to '475241abcb055eb5223d51d26fec37df35a36a8b'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+
+> indent-string@5.0.0 test
+> xo && ava && tsd
+
+TypeError: util.isDate is not a function
+Occurred while linting C:\Users\shaik\AppData\Local\Temp\cw-rc4-grade-68a67839-cd29-43d1-8720-032ac5a45610\b\index.test-d.ts:1
+    at _deepEqual (D:\ContextWeave-RC4\baseline\node_modules\core-assert\index.js:174:19)
+    at module.exports (D:\ContextWeave-RC4\baseline\node_modules\deep-strict-equal\index.js:5:9)
+    at D:\ContextWeave-RC4\baseline\node_modules\eslint-plugin-ava\create-ava-rule.js:191:60
+    at Array.some (<anonymous>)
+    at ImportDeclaration (D:\ContextWeave-RC4\baseline\node_modules\eslint-plugin-ava\create-ava-rule.js:191:48)
+    at D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\safe-emitter.js:45:58
+    at Array.forEach (<anonymous>)
+    at Object.emit (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\safe-emitter.js:45:38)
+    at NodeEventGenerator.applySelector (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\node-event-generator.js:293:26)
+    at NodeEventGenerator.applySelectors (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\node-event-generator.js:322:22)
+    at NodeEventGenerator.enterNode (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\node-event-generator.js:336:14)
+    at CodePathAnalyzer.enterNode (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\code-path-analysis\code-path-analyzer.js:711:23)
+    at D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\linter.js:960:32
+    at Array.forEach (<anonymous>)
+    at runRules (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\linter.js:955:15)
+    at Linter._verifyWithoutProcessors (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\linter.js:1181:31)
+    at Linter._verifyWithoutProcessors (D:\ContextWeave-RC4\baseline\node_modules\eslint-plugin-eslint-comments\lib\utils\patch.js:181:42)
+    at Linter._verifyWithConfigArray (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\linter.js:1280:21)
+    at Linter.verify (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\linter.js:1235:25)
+    at Linter.verifyAndFix (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\linter.js:1428:29)
+    at verifyText (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\cli-engine\cli-engine.js:240:48)
+    at CLIEngine.executeOnFiles (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\cli-engine\cli-engine.js:808:28)
+    at runEslint (D:\ContextWeave-RC4\baseline\node_modules\xo\index.js:47:24)
+    at D:\ContextWeave-RC4\baseline\node_modules\xo\index.js:116:42
+    at Array.map (<anonymous>)
+    at Object.lintFiles (D:\ContextWeave-RC4\baseline\node_modules\xo\index.js:115:86)
+    at async D:\ContextWeave-RC4\baseline\node_modules\xo\cli-main.js:198:18
+b apply=0 acceptance=0 regression=1
+Note: switching to '475241abcb055eb5223d51d26fec37df35a36a8b'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+
+> indent-string@5.0.0 test
+> xo && ava && tsd
+
+TypeError: util.isDate is not a function
+Occurred while linting C:\Users\shaik\AppData\Local\Temp\cw-rc4-grade-68a67839-cd29-43d1-8720-032ac5a45610\c\index.test-d.ts:1
+    at _deepEqual (D:\ContextWeave-RC4\baseline\node_modules\core-assert\index.js:174:19)
+    at module.exports (D:\ContextWeave-RC4\baseline\node_modules\deep-strict-equal\index.js:5:9)
+    at D:\ContextWeave-RC4\baseline\node_modules\eslint-plugin-ava\create-ava-rule.js:191:60
+    at Array.some (<anonymous>)
+    at ImportDeclaration (D:\ContextWeave-RC4\baseline\node_modules\eslint-plugin-ava\create-ava-rule.js:191:48)
+    at D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\safe-emitter.js:45:58
+    at Array.forEach (<anonymous>)
+    at Object.emit (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\safe-emitter.js:45:38)
+    at NodeEventGenerator.applySelector (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\node-event-generator.js:293:26)
+    at NodeEventGenerator.applySelectors (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\node-event-generator.js:322:22)
+    at NodeEventGenerator.enterNode (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\node-event-generator.js:336:14)
+    at CodePathAnalyzer.enterNode (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\code-path-analysis\code-path-analyzer.js:711:23)
+    at D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\linter.js:960:32
+    at Array.forEach (<anonymous>)
+    at runRules (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\linter.js:955:15)
+    at Linter._verifyWithoutProcessors (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\linter.js:1181:31)
+    at Linter._verifyWithoutProcessors (D:\ContextWeave-RC4\baseline\node_modules\eslint-plugin-eslint-comments\lib\utils\patch.js:181:42)
+    at Linter._verifyWithConfigArray (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\linter.js:1280:21)
+    at Linter.verify (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\linter.js:1235:25)
+    at Linter.verifyAndFix (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\linter.js:1428:29)
+    at verifyText (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\cli-engine\cli-engine.js:240:48)
+    at CLIEngine.executeOnFiles (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\cli-engine\cli-engine.js:808:28)
+    at runEslint (D:\ContextWeave-RC4\baseline\node_modules\xo\index.js:47:24)
+    at D:\ContextWeave-RC4\baseline\node_modules\xo\index.js:116:42
+    at Array.map (<anonymous>)
+    at Object.lintFiles (D:\ContextWeave-RC4\baseline\node_modules\xo\index.js:115:86)
+    at async D:\ContextWeave-RC4\baseline\node_modules\xo\cli-main.js:198:18
+c apply=0 acceptance=0 regression=1
+Note: switching to '475241abcb055eb5223d51d26fec37df35a36a8b'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+
+> indent-string@5.0.0 test
+> xo && ava && tsd
+
+TypeError: util.isDate is not a function
+Occurred while linting C:\Users\shaik\AppData\Local\Temp\cw-rc4-grade-68a67839-cd29-43d1-8720-032ac5a45610\d\index.test-d.ts:1
+    at _deepEqual (D:\ContextWeave-RC4\baseline\node_modules\core-assert\index.js:174:19)
+    at module.exports (D:\ContextWeave-RC4\baseline\node_modules\deep-strict-equal\index.js:5:9)
+    at D:\ContextWeave-RC4\baseline\node_modules\eslint-plugin-ava\create-ava-rule.js:191:60
+    at Array.some (<anonymous>)
+    at ImportDeclaration (D:\ContextWeave-RC4\baseline\node_modules\eslint-plugin-ava\create-ava-rule.js:191:48)
+    at D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\safe-emitter.js:45:58
+    at Array.forEach (<anonymous>)
+    at Object.emit (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\safe-emitter.js:45:38)
+    at NodeEventGenerator.applySelector (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\node-event-generator.js:293:26)
+    at NodeEventGenerator.applySelectors (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\node-event-generator.js:322:22)
+    at NodeEventGenerator.enterNode (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\node-event-generator.js:336:14)
+    at CodePathAnalyzer.enterNode (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\code-path-analysis\code-path-analyzer.js:711:23)
+    at D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\linter.js:960:32
+    at Array.forEach (<anonymous>)
+    at runRules (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\linter.js:955:15)
+    at Linter._verifyWithoutProcessors (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\linter.js:1181:31)
+    at Linter._verifyWithoutProcessors (D:\ContextWeave-RC4\baseline\node_modules\eslint-plugin-eslint-comments\lib\utils\patch.js:181:42)
+    at Linter._verifyWithConfigArray (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\linter.js:1280:21)
+    at Linter.verify (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\linter.js:1235:25)
+    at Linter.verifyAndFix (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\linter\linter.js:1428:29)
+    at verifyText (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\cli-engine\cli-engine.js:240:48)
+    at CLIEngine.executeOnFiles (D:\ContextWeave-RC4\baseline\node_modules\eslint\lib\cli-engine\cli-engine.js:808:28)
+    at runEslint (D:\ContextWeave-RC4\baseline\node_modules\xo\index.js:47:24)
+    at D:\ContextWeave-RC4\baseline\node_modules\xo\index.js:116:42
+    at Array.map (<anonymous>)
+    at Object.lintFiles (D:\ContextWeave-RC4\baseline\node_modules\xo\index.js:115:86)
+    at async D:\ContextWeave-RC4\baseline\node_modules\xo\cli-main.js:198:18
+d apply=0 acceptance=0 regression=1
