@@ -187,3 +187,54 @@ describe("compileContext", () => {
     expect(() => compileContext(index, { task: "anything", budget: 0 })).toThrow("positive safe integer");
   });
 });
+
+it("retrieves the declaration linked to a selected public JavaScript entry", async () => {
+  const root = await makeRoot();
+  await writeFile(path.join(root, "src", "package.json"),
+    JSON.stringify({ exports: { types: "./api.d.ts", default: "./format.js" } }));
+  await writeFile(path.join(root, "src", "api.d.ts"), "export declare function formatTitle(input: string): string;");
+  const result = compileContext(await indexRepository(root), { task: "formatTitle", budget: 20_000 });
+  expect(result.selectedFiles).toEqual(expect.arrayContaining([
+    expect.objectContaining({ path: "src/api.d.ts", roles: ["public_declaration"] }),
+  ]));
+});
+
+it("scopes public declarations to the independently frozen entry point", async () => {
+  const index = await indexRepository(path.resolve("evidence/public-declarations/fixture"));
+  const options = { task: "formatLabel", budget: 16_000 };
+  const result = compileContext(index, options);
+  expect(result.selectedFiles.map(({ path: filePath }) => filePath)).toEqual([
+    "contracts/label.d.ts", "lib/entry.js", "package.json",
+  ]);
+  expect(result.selectedFiles[0]?.declarationFor).toEqual([
+    { entry: "lib/entry.js", metadata: "package.json", field: 'exports["."].types' },
+  ]);
+  const tight = compileContext(index, { ...options, budget: 70 });
+  expect(tight.status).toBe("ready");
+  expect(tight.omittedDependencies).toContainEqual({
+    fromPath: "lib/entry.js", path: "contracts/label.d.ts", reason: "omitted to fit token budget",
+  });
+  expect(tight.outputTokenEstimate).toBe(getEncoding("cl100k_base").encode(tight.bundle!, [], []).length);
+  expect(tight.outputTokenEstimate).toBeLessThanOrEqual(70);
+  const noDeclaration = compileContext(index, { ...options, retrievalStrategy: "task_only" });
+  expect(noDeclaration.selectedFiles.map(({ path: filePath }) => filePath)).toEqual(["lib/entry.js"]);
+});
+
+it("reports missing declaration targets and ignores absent or escaping metadata", async () => {
+  const root = await makeRoot();
+  const metadata = path.join(root, "src", "package.json");
+  await writeFile(metadata, JSON.stringify({ main: "./format.js", types: "./missing.d.ts" }));
+  const options = { task: "formatTitle", budget: 16_000 };
+  const missing = compileContext(await indexRepository(root), options);
+  expect(missing.status).toBe("ready");
+  expect(missing.omittedDependencies).toContainEqual({
+    fromPath: "src/format.js", path: "src/missing.d.ts", reason: "public declaration target unavailable or excluded",
+  });
+  for (const pkg of [{ main: "./format.js" }, { main: "./format.js", types: "../../outside.d.ts" }]) {
+    await writeFile(metadata, JSON.stringify(pkg));
+    const result = compileContext(await indexRepository(root), options);
+    expect(result.status).toBe("ready");
+    expect(result.omittedDependencies).toEqual([]);
+    expect(result.selectedFiles.some((file) => file.declarationFor)).toBe(false);
+  }
+});

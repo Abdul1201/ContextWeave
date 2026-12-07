@@ -1,7 +1,7 @@
 import { getEncoding } from "js-tiktoken";
 import path from "node:path";
 import type { RepositoryIndex } from "../indexer/index.js";
-import { resolveImport, type ImportResolution } from "../indexer/resolve.js";
+import { publicDeclarationLinks, resolveImport, type ImportResolution } from "../indexer/resolve.js";
 
 export const TOKEN_ENCODING = "cl100k_base" as const;
 
@@ -17,6 +17,7 @@ export interface SelectedContextFile {
   roles: string[];
   matchedTerms: string[];
   relevanceScore: number;
+  declarationFor?: Array<{ entry: string; metadata: string; field: string }>;
 }
 
 export interface ContextOmission {
@@ -55,7 +56,7 @@ export interface CompileResult {
   bundle?: string;
 }
 
-type FileRole = "task_match" | "dependency" | "related_test" | "instruction" | "project_metadata" | "required" | "eligible repository context";
+type FileRole = "public_declaration" | "task_match" | "dependency" | "related_test" | "instruction" | "project_metadata" | "required" | "eligible repository context";
 
 interface MutableSelection {
   roles: Set<FileRole>;
@@ -339,6 +340,9 @@ export function compileContext(index: RepositoryIndex, options: CompileOptions):
     })));
   let emittedBundle: string | undefined;
   let emittedTokens: number | undefined;
+  const declarationLinks = retrievalStrategy === "expanded"
+    ? publicDeclarationLinks(new Map([...index.contextByPath].filter(([filePath]) => safeContent.has(filePath))))
+    : [];
   if (retrievalStrategy === "expanded") {
     const seeds = [...selection.keys()].filter((filePath) => availablePaths.has(filePath));
     expandDependencies(seeds.filter((filePath) => selection.get(filePath)!.roles.has("required")));
@@ -362,6 +366,12 @@ export function compileContext(index: RepositoryIndex, options: CompileOptions):
       }
     }
     expandDependencies(relatedTestPaths);
+
+    for (const { entry, declaration } of declarationLinks) {
+      if (selection.has(entry) && availablePaths.has(declaration)) {
+        addSelection(selection, declaration, "public_declaration");
+      }
+    }
 
     const selectedSourcesForContext = [...selection.keys()].filter((filePath) => availablePaths.has(filePath));
     if (selectedSourcesForContext.length > 0) {
@@ -423,6 +433,14 @@ export function compileContext(index: RepositoryIndex, options: CompileOptions):
     }))
     .sort((left, right) => left.path.localeCompare(right.path));
   const selectedPaths = new Set(selectedFiles.map((file) => file.path));
+  const selectedByPath = new Map(selectedFiles.map((file) => [file.path, file]));
+  for (const { entry, declaration, metadata, field } of declarationLinks) {
+    if (!selectedPaths.has(entry)) continue;
+    const selected = selectedByPath.get(declaration);
+    if (selected?.roles.includes("public_declaration")) {
+      (selected.declarationFor ??= []).push({ entry, metadata, field });
+    }
+  }
   const suspiciousSelected = selectedFiles.filter((file) => availableContent.has(file.path) && !safeContent.has(file.path));
   const syntaxIssues = index.issues.filter((issue) => selectedPaths.has(issue.path));
   const missingRequiredFilesSorted = [...new Set(missingRequiredFiles)].sort();
@@ -442,8 +460,13 @@ export function compileContext(index: RepositoryIndex, options: CompileOptions):
       const resolution = resolveImport(fromPath, specifier, availablePaths);
       if (resolution.status === "local" && !selectedPaths.has(resolution.path)) targets.add(resolution.path);
     }
+    const unselectedDeclarations = new Set(declarationLinks
+      .filter((link) => link.entry === fromPath && !selectedPaths.has(link.declaration))
+      .map((link) => link.declaration));
+    for (const dependency of unselectedDeclarations) targets.add(dependency);
     for (const dependency of [...targets].sort()) {
-      const reason = omissionReasons.get(dependency);
+      const reason = omissionReasons.get(dependency)
+        ?? (unselectedDeclarations.has(dependency) ? "public declaration target unavailable or excluded" : undefined);
       if (reason) omittedDependencies.push({ fromPath, path: dependency, reason });
     }
   }
