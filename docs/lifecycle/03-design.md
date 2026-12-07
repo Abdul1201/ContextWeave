@@ -230,3 +230,5 @@ Public TypeScript declaration retrieval (2026-12-07) is tracked in the [frozen p
 Full-checkout parser verification is tracked in the [release verification plan](../../evidence/public-declarations/full-checkout-plan.md).
 
 The three-codebase retrieval and reuse evidence is tracked in the [frozen benchmark protocol](../../evidence/codex-sessions/three-codebase/protocol.md).
+
+Retrieval modes expose the existing expanded policy as aggressive and a retention policy that rejects an over-budget full expansion. Verify against the same serializer, static graph and task selection.

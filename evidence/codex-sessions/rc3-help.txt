@@ -1,0 +1,20 @@
+ContextWeave — Find reusable code. Build focused context.
+
+Usage:
+  contextweave index <repository> [--json]
+  contextweave reuse <repository> [--json]
+  contextweave compile <repository> --task <text> --budget <tokens> [--mode retention|aggressive] [--required <path>] [--json]
+  contextweave benchmark <repository> --tasks <manifest.json> [--out <report.json>] [--json]
+  contextweave route --models <catalog.json> --task-kind <kind> --reasoning-effort <effort> --context-tokens <n> --output-tokens <n> [--json]
+  contextweave dashboard <repository> --task <text> --budget <tokens> [--mode retention|aggressive] --models <catalog.json> --task-kind <kind> --reasoning-effort <effort> --output-tokens <n> --out <report.html> [--benchmark <results.json>]
+  contextweave --help
+
+Commands:
+  index   Parse JS/TS files and list symbols, imports, and source locations.
+  reuse   Rank exact and structurally similar AST candidates with bounded search.
+  compile Compile task-focused, dependency-aware context within a token budget.
+  benchmark Compare repository-baseline, task-only, and expanded context retrieval.
+  route   Recommend a model from a local catalog; does not call a provider.
+  dashboard Generate a standalone evidence report outside the analyzed repository.
+
+Analyzed repositories are read-only. ContextWeave does not execute repository code.

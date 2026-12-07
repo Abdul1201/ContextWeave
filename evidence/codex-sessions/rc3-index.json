@@ -1,0 +1,240 @@
+{
+  "product": "ContextWeave",
+  "command": "index",
+  "root": "C:\\Users\\shaik\\.codex\\worktrees\\public-declarations\\ContextWeave\\examples\\fixture",
+  "indexStatus": "complete",
+  "files": [
+    "src/format.js",
+    "src/legacy.js",
+    "src/reporting.js",
+    "src/shared.js",
+    "tests/shared.test.js",
+    "third-party/p-limit/index.js",
+    "third-party/yocto-queue/index.js"
+  ],
+  "symbols": [
+    {
+      "name": "formatTitle",
+      "kind": "function",
+      "signature": "function formatTitle/1",
+      "startLine": 3,
+      "endLine": 5,
+      "path": "src/format.js"
+    },
+    {
+      "name": "normalizeTitle",
+      "kind": "function",
+      "signature": "function normalizeTitle/1",
+      "startLine": 2,
+      "endLine": 2,
+      "path": "src/legacy.js"
+    },
+    {
+      "name": "groupEventsByCategory",
+      "kind": "function",
+      "signature": "function groupEventsByCategory/1",
+      "startLine": 1,
+      "endLine": 10,
+      "path": "src/reporting.js"
+    },
+    {
+      "name": "summarizeCategory",
+      "kind": "function",
+      "signature": "function summarizeCategory/2",
+      "startLine": 12,
+      "endLine": 21,
+      "path": "src/reporting.js"
+    },
+    {
+      "name": "normalizeTitle",
+      "kind": "function",
+      "signature": "function normalizeTitle/1",
+      "startLine": 1,
+      "endLine": 3,
+      "path": "src/shared.js"
+    },
+    {
+      "name": "pLimit",
+      "kind": "function",
+      "signature": "function pLimit/1",
+      "startLine": 3,
+      "endLine": 131,
+      "path": "third-party/p-limit/index.js"
+    },
+    {
+      "name": "value",
+      "kind": "method",
+      "signature": "method value/0",
+      "startLine": 78,
+      "endLine": 89,
+      "path": "third-party/p-limit/index.js"
+    },
+    {
+      "name": "set",
+      "kind": "method",
+      "signature": "method set/1",
+      "startLine": 94,
+      "endLine": 104,
+      "path": "third-party/p-limit/index.js"
+    },
+    {
+      "name": "value",
+      "kind": "method",
+      "signature": "method value/2",
+      "startLine": 107,
+      "endLine": 126,
+      "path": "third-party/p-limit/index.js"
+    },
+    {
+      "name": "limitFunction",
+      "kind": "function",
+      "signature": "function limitFunction/2",
+      "startLine": 133,
+      "endLine": 142,
+      "path": "third-party/p-limit/index.js"
+    },
+    {
+      "name": "validateConcurrency",
+      "kind": "function",
+      "signature": "function validateConcurrency/1",
+      "startLine": 144,
+      "endLine": 148,
+      "path": "third-party/p-limit/index.js"
+    },
+    {
+      "name": "Node",
+      "kind": "class",
+      "signature": "class Node",
+      "startLine": 6,
+      "endLine": 13,
+      "path": "third-party/yocto-queue/index.js"
+    },
+    {
+      "name": "constructor",
+      "kind": "method",
+      "signature": "method constructor/1",
+      "startLine": 10,
+      "endLine": 12,
+      "path": "third-party/yocto-queue/index.js"
+    },
+    {
+      "name": "Queue",
+      "kind": "class",
+      "signature": "class Queue",
+      "startLine": 15,
+      "endLine": 90,
+      "path": "third-party/yocto-queue/index.js"
+    },
+    {
+      "name": "constructor",
+      "kind": "method",
+      "signature": "method constructor/0",
+      "startLine": 20,
+      "endLine": 22,
+      "path": "third-party/yocto-queue/index.js"
+    },
+    {
+      "name": "enqueue",
+      "kind": "method",
+      "signature": "method enqueue/1",
+      "startLine": 24,
+      "endLine": 36,
+      "path": "third-party/yocto-queue/index.js"
+    },
+    {
+      "name": "dequeue",
+      "kind": "method",
+      "signature": "method dequeue/0",
+      "startLine": 38,
+      "endLine": 53,
+      "path": "third-party/yocto-queue/index.js"
+    },
+    {
+      "name": "peek",
+      "kind": "method",
+      "signature": "method peek/0",
+      "startLine": 55,
+      "endLine": 64,
+      "path": "third-party/yocto-queue/index.js"
+    },
+    {
+      "name": "clear",
+      "kind": "method",
+      "signature": "method clear/0",
+      "startLine": 66,
+      "endLine": 70,
+      "path": "third-party/yocto-queue/index.js"
+    },
+    {
+      "name": "size",
+      "kind": "method",
+      "signature": "method size/0",
+      "startLine": 72,
+      "endLine": 74,
+      "path": "third-party/yocto-queue/index.js"
+    },
+    {
+      "name": "[Symbol.iterator]",
+      "kind": "method",
+      "signature": "method [Symbol.iterator]/0",
+      "startLine": 76,
+      "endLine": 83,
+      "path": "third-party/yocto-queue/index.js"
+    },
+    {
+      "name": "drain",
+      "kind": "method",
+      "signature": "method drain/0",
+      "startLine": 85,
+      "endLine": 89,
+      "path": "third-party/yocto-queue/index.js"
+    }
+  ],
+  "imports": [
+    {
+      "specifier": "./shared.js",
+      "kind": "import",
+      "startLine": 1,
+      "endLine": 1,
+      "path": "src/format.js"
+    },
+    {
+      "specifier": "../src/shared.js",
+      "kind": "import",
+      "startLine": 1,
+      "endLine": 1,
+      "path": "tests/shared.test.js"
+    },
+    {
+      "specifier": "../yocto-queue/index.js",
+      "kind": "import",
+      "startLine": 1,
+      "endLine": 1,
+      "path": "third-party/p-limit/index.js"
+    }
+  ],
+  "issues": [],
+  "skippedLargeFiles": [],
+  "omittedFiles": [
+    {
+      "path": ".gitignore",
+      "reason": "unsupported file type"
+    },
+    {
+      "path": "notes.md",
+      "reason": "unsupported file type"
+    },
+    {
+      "path": "third-party/ATTRIBUTION.md",
+      "reason": "unsupported file type"
+    },
+    {
+      "path": "third-party/p-limit/LICENSE",
+      "reason": "unsupported file type"
+    },
+    {
+      "path": "third-party/yocto-queue/LICENSE",
+      "reason": "unsupported file type"
+    }
+  ]
+}

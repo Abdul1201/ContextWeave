@@ -219,3 +219,7 @@ Public TypeScript declaration retrieval (2026-12-07) is tracked in the [frozen p
 Full-checkout parser verification is tracked in the [release verification plan](../../evidence/public-declarations/full-checkout-plan.md).
 
 The three-codebase retrieval and reuse evidence is tracked in the [frozen benchmark protocol](../../evidence/codex-sessions/three-codebase/protocol.md).
+
+## Retrieval mode verification
+
+Compile and dashboard accept `--mode retention` and `--mode aggressive` (default). Retention keeps the full available static expansion for selected task files or emits a budget conflict. Aggressive may prune optional whole files and reports omissions. Dogfooding at 8,000 tokens produced 71.74% savings in aggressive mode. The fixture's expanded p-limit result retained both expected files with 19.51% savings; its task-only comparison saved 45.77% and retained one of two. Savings and completeness depend on the workload and the static graph.

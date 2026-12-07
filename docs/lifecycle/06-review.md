@@ -95,3 +95,7 @@ Public TypeScript declaration retrieval (2026-12-07) is tracked in the [frozen p
 Full-checkout parser verification is tracked in the [release verification plan](../../evidence/public-declarations/full-checkout-plan.md).
 
 The three-codebase retrieval and reuse evidence is tracked in the [frozen benchmark protocol](../../evidence/codex-sessions/three-codebase/protocol.md).
+
+## Retrieval policy review
+
+Budget handling is a policy decision over one task selection and dependency graph. Retention gives developers an all-or-conflict contract for the computed expansion. Aggressive gives developers a bounded bundle with explicit omissions. Both preserve exact serialized accounting. Unresolved imports and excluded files remain visible and limit the scope of completeness.

@@ -83,3 +83,9 @@ Codex initialized this project from an empty workspace, recorded the lifecycle a
 - [Security notes](docs/security.md)
 - [Lifecycle](docs/lifecycle/01-understand.md)
 - [Evidence log](evidence/model-discipline-log.md)
+
+## Dogfooding retrieval modes
+
+Run `node dist/cli/index.js compile src --task compileContext --budget 8000 --mode aggressive --json` after building. On the submission sprint source, the bundle used 7,453 estimated tokens against 26,370 eligible baseline tokens, saving 18,917 (71.74%). At a flat input-token rate that is a 71.74% estimated input cost reduction. Retention reported a budget conflict because its full expansion needed 10,462 tokens. At 16,000, both modes emitted that 10,462-token bundle.
+
+Run `node dist/cli/index.js reuse src --json` for structural reuse evidence. The bounded result returned 249 structural candidates and one exact group, with 12,880 comparisons and truncation reported. Review the suggested pairs before reuse.
