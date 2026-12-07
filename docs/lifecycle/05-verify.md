@@ -60,6 +60,11 @@
 - The overview describes a 90-minute live build across five checkpoints, but neither source names the five checkpoints or gives the submission form fields. The invite-specific workshop date and time therefore remain unknown here; submission timing cannot be verified against that date.
 - Updated `docs/rubric-to-evidence.md` with a status table for the published submission artifacts and linked `evidence/README.md` as the local Evidence Pack index. The public-repository item remains pending a URL and explicit push authorization; the local tarball is verified but unpublished.
 
+## Local tarball revalidation — 2026-12-07
+- Created the actual `contextweave-0.1.0.tgz` with `node C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js pack --json --pack-destination <temp-pack-directory>` and installed it in a fresh consumer using `node <npm-cli.js> install <tarball>`.
+- The npm CLI reported version `11.21.3`; the PATH Node used by the installed `contextweave.cmd` was `v24.22.3`. The archive had 36 files and SHA-256 `bc0389d1135471a704da42408e88a1e3cc0a5b2ea9f2a5761d54c75fe8f6e00b`, contained CLI/MCP entrypoints, and excluded `src/` and `tests/`.
+- Consumer install added 12 packages with zero reported vulnerabilities. Installed `contextweave.cmd index D:\ContextWeave\examples\fixture` exited 0 and indexed seven source files. This is local tarball installation, not publication.
+
 ## Verification stability follow-up — 2026-12-07
 - The required default `npm test` initially had 57/58 passing because the three-case, repeated-sampling benchmark contract test exceeded Vitest's default 5-second timeout under 10 parallel workers. The same test passed alone in 2.1 seconds, confirming parallel worker contention.
 - Set a test-specific 15-second timeout for that repeat-heavy contract. The default `npm test` then passed all 10 files / 58 tests in 5.08 seconds; `npm run build` and `git diff --check` passed under the checksum-verified Node 22.23.5 runtime.

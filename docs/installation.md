@@ -63,6 +63,19 @@ The local tarball install, `index`, and `benchmark` commands were smoke-tested i
 
 On Node 22.23.5, `npm pack --pack-destination <temp>` created `contextweave-0.1.0.tgz` (SHA-256 `bc0389d1135471a704da42408e88a1e3cc0a5b2ea9f2a5761d54c75fe8f6e00b`). The 36-file archive contains both CLI and MCP runtime output, and excludes `src/` and `tests/`. A fresh consumer installed 12 packages with zero reported vulnerabilities; the installed CLI indexed the fixture (7 files) and emitted a 3-case benchmark with digest `d8dc40d08909903f1d9e4fd7ca7a86fc65fda38549683ecb8acd8b57fd4741ae`. A separate client smoke against the installed MCP entrypoint compiled the p-limit task with both required source files (1,465 tokens). This is local tarball evidence; the package is not published.
 
+### Revalidation on Node 24 — 2026-12-07
+
+Using the PATH `node` (`v24.22.3`) and npm CLI `11.21.3`, I repeated the local package boundary and consumer checks:
+
+```powershell
+$npmCli = 'C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js'
+node $npmCli pack --json --pack-destination <temp-pack-directory>
+node $npmCli install <path-to-contextweave-0.1.0.tgz>
+.\node_modules\.bin\contextweave.cmd index D:\ContextWeave\examples\fixture
+```
+
+The tarball was again 36 files with SHA-256 `bc0389d1135471a704da42408e88a1e3cc0a5b2ea9f2a5761d54c75fe8f6e00b`; it included `dist/cli/index.js` and `dist/mcp/index.js` and excluded `src/` and `tests/`. The fresh consumer installed 12 packages with zero reported vulnerabilities, and the installed command reported seven indexed source files. npm-pack and consumer-install evidence is local; this is not a registry publication.
+
 ## Run the local MCP server
 
 After `npm run build`, the read-only stdio server can be started with `npm run mcp`. It exposes `compile_context` and keeps stdout reserved for MCP JSON-RPC. For a Codex CLI user configuration, register the built entrypoint with:
