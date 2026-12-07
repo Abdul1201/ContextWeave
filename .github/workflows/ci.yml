@@ -26,3 +26,11 @@ jobs:
         run: npm test
       - name: Build ContextWeave
         run: npm run build
+      - name: Verify deterministic fixture benchmark
+        shell: bash
+        run: |
+          npm run benchmark
+          first="$(node -p "require('./benchmarks/results/contextweave-fixture.json').reproducibilitySha256")"
+          npm run benchmark
+          second="$(node -p "require('./benchmarks/results/contextweave-fixture.json').reproducibilitySha256")"
+          test "$first" = "$second"
