@@ -65,6 +65,12 @@
 - The npm CLI reported version `11.21.3`; the PATH Node used by the installed `contextweave.cmd` was `v24.22.3`. The archive had 36 files and SHA-256 `bc0389d1135471a704da42408e88a1e3cc0a5b2ea9f2a5761d54c75fe8f6e00b`, contained CLI/MCP entrypoints, and excluded `src/` and `tests/`.
 - Consumer install added 12 packages with zero reported vulnerabilities. Installed `contextweave.cmd index D:\ContextWeave\examples\fixture` exited 0 and indexed seven source files. This is local tarball installation, not publication.
 
+## Repeated benchmark reproduction — 2026-12-07
+- Ran `node dist/cli/index.js benchmark examples/fixture --tasks benchmarks/tasks.json --out <temp-report.json> --json` twice, using a distinct temp output path each time. Both exited 0 and reported three tasks, `cl100k_base`, and a 100,000-token budget.
+- Both `reproducibilitySha256` values were `d8dc40d08909903f1d9e4fd7ca7a86fc65fda38549683ecb8acd8b57fd4741ae`. The current `stablePayload` explicitly removes each measurement's `latency` before hashing; observed median timings varied between the two reports while stable token/selection data matched.
+- On the second report, required-path retention was baseline/task-only/expanded: `formatTitle` 3/3, 1/3, 3/3; `summarizeCategory` 1/1, 1/1, 1/1; `pLimit concurrency` 2/2, 1/2, 2/2. Expanded `pLimit` selected `third-party/yocto-queue/index.js`; task-only omitted it. These are file-selection results, not repair correctness.
+- Reports were written only to the OS temp directory; the checked-in benchmark JSON and its recorded latency samples were left unchanged.
+
 ## Verification stability follow-up — 2026-12-07
 - The required default `npm test` initially had 57/58 passing because the three-case, repeated-sampling benchmark contract test exceeded Vitest's default 5-second timeout under 10 parallel workers. The same test passed alone in 2.1 seconds, confirming parallel worker contention.
 - Set a test-specific 15-second timeout for that repeat-heavy contract. The default `npm test` then passed all 10 files / 58 tests in 5.08 seconds; `npm run build` and `git diff --check` passed under the checksum-verified Node 22.23.5 runtime.
