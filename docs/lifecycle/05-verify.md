@@ -46,6 +46,7 @@
 - The screenshot confirmed the filtered view; browser console had zero error entries. This is report selection evidence only and does not establish code-repair correctness.
 - Commands: `node dist/cli/index.js dashboard examples/fixture --task "formatTitle normalizeTitle" --budget 10000 --models examples/models.json --task-kind edit --reasoning-effort medium --output-tokens 1000 --benchmark benchmarks/results/contextweave-fixture.json --out D:\ContextWeave-report.html` (exit 0); localhost report served by a temporary Node HTTP process bound to `127.0.0.1`.
 - The report uses the committed stable benchmark digest `d8dc40d08909903f1d9e4fd7ca7a86fc65fda38549683ecb8acd8b57fd4741ae`. Local browser verification does not substitute for remote CI or a public release.
+- Post-update checks on Node `v24.22.3`: `& 'C:\Program Files\nodejs\npm.cmd' test` passed (11 files / 64 tests), the matching `npm.cmd run build` passed, and `git diff --check` passed. The unqualified `npm test` command was unavailable in this PowerShell session; the explicit installed `npm.cmd` path worked.
 
 ## Dashboard browser walkthrough results — 2026-12-07
 - Ran `node dist/cli/index.js dashboard examples/fixture --task 'formatTitle normalizeTitle' --budget 10000 --models examples/models.json --task-kind edit --reasoning-effort medium --output-tokens 1000 --benchmark benchmarks/results/contextweave-fixture.json --out <temp html>`; the CLI generated a 26,861-byte standalone report outside the fixture.
