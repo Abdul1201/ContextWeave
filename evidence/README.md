@@ -34,6 +34,6 @@ MCP protocol-level smoke and a real Codex CLI invocation are separate verificati
 
 ## Submission readiness
 
-- Local Git history, `AGENTS.md`, lifecycle records, the model log, benchmark, demo, and local runnable tarball are present.
-- No Git remote is configured. A public repository, remote CI run, and public release URL are not claimed. Pushing requires the user's repository URL and explicit authorization.
-- The published rubric is mapped, but the judge score, invite-specific workshop date, exact checkpoint names, and submission form fields are not known. No 100/100 prediction is made.
+- Public repository: [Abdul1201/ContextWeave](https://github.com/Abdul1201/ContextWeave), public `main` head `6f1911849a13a4825636f681c2e70fe244b877a7`. GitHub Actions run [47822923052](https://github.com/Abdul1201/ContextWeave/actions/runs/47822923052) for that revision completed successfully.
+- Runnable release: [`contextweave-0.1.0.tgz`](https://raw.githubusercontent.com/Abdul1201/ContextWeave/main/release/contextweave-0.1.0.tgz), SHA-256 `bc0389d1135471a704da42408e88a1e3cc0a5b2ea9f2a5761d54c75fe8f6e00b`. Fresh-consumer CLI/MCP checks are recorded in the installation and lifecycle docs. It is a GitHub-hosted tarball, not an npm registry publication.
+- The official [submission form](https://docs.google.com/forms/d/e/1FAIpQLScmhNGybHj5MBDIqfYy_u_bZWBR7xec9_VbiInaSVbRYESVjg/viewform) lists required email, name, Codex account email, workshop attendance date, project title, repository, Evidence Pack, and live/runnable release fields. The participant and workshop values were not supplied; the form has not been submitted. The invite-specific session date, slot, joining link, and exact five checkpoint names are unavailable. The judge score remains unverified; no 100/100 prediction is made.

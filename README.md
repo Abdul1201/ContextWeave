@@ -51,7 +51,13 @@ The package and installed executable are named `contextweave`. The current comma
 
 See the [two-minute judge demo](docs/demo.md) for the exact benchmark, dependency-closure, budget-conflict, and reproduction flow.
 
-The demo in `examples/fixture/` includes a reusable utility, an importing dependency, a test, and ignored/irrelevant files. Reuse matches are review candidates, not claims of equivalent behavior. The current full-repository demo compile for task `formatTitle normalizeTitle` counted 1821 input and 214 output tokens (88.25% reduction); these are local tokenizer estimates, not provider usage or the comparative benchmark. A 1-token budget run reports a conflict and emits no partial bundle. Unsupported, ignored, oversized, or secret-suspect files are listed as omissions; only supported source/context files enter the full-repository baseline.
+The demo in `examples/fixture/` includes a reusable utility, an importing dependency, a test, and ignored/irrelevant files. Reuse matches are review candidates, not claims of equivalent behavior. On package `contextweave@0.1.0`, the exact command below (also listed above) reports a full-eligible-repository baseline of **1,821** and selected bundle of **214** estimated tokens (**88.25% reduction**) using `cl100k_base`:
+
+```sh
+node dist/cli/index.js compile examples/fixture --task "formatTitle normalizeTitle" --budget 10000 --json
+```
+
+It selects `src/format.js` and `src/legacy.js` as task matches, `src/shared.js` as a dependency/task match, and `tests/shared.test.js` as a related test. These are local token estimates and file-retention evidence, not provider usage or repair correctness. With the same task at budget `400`, the serialized budget header changes the estimates to **1,820 → 213**; it is the same fixture and release. A 1-token budget reports a conflict and emits no partial bundle. Unsupported, ignored, oversized, or secret-suspect files are listed as omissions; only supported source/context files enter the full-repository baseline.
 
 ## Reproducible retrieval benchmark
 
@@ -67,7 +73,7 @@ The dashboard command writes one self-contained HTML report and starts no server
 
 ## How Codex contributed
 
-Codex initialized this project from an empty workspace, recorded the lifecycle and design decisions before implementation, checked npm package compatibility, built the parser/index/reuse CLI, and added Vitest tests. Challenge rules for the referenced GeeksforGeeks “1-Month Build Challenge” were not available in authoritative materials during this build; see [the rubric-to-evidence checklist](docs/rubric-to-evidence.md) for the current verification status. The session did not observe or independently verify a model/effort setting.
+Codex initialized this project from an empty workspace, recorded the lifecycle and design decisions before implementation, checked npm package compatibility, built the parser/index/reuse CLI, and added Vitest tests. The official [Build with Codex challenge page](https://www.geeksforgeeks.org/build-with-codex-access-code) publishes an eight-stage lifecycle expectation, a one-month-from-workshop deadline, three submission artifacts, and a 100-point rubric. The [overview](https://www.geeksforgeeks.org/build-with-codex/) describes a 90-minute live build across five checkpoints, but does not name them. The rubric and submission evidence are mapped in [the rubric-to-evidence checklist](docs/rubric-to-evidence.md); no judge score is claimed. This session did not observe or independently verify a model/effort setting.
 
 ## Project docs
 
