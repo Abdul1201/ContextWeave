@@ -20,3 +20,7 @@ Ky's documented custom JSON parser receives only body text. A developer parsing 
 ## Pre-run amendment
 
 Both first launches exited 1 before generation because the ChatGPT account rejected the requested `gpt-5.4` model. Both checkouts were clean afterward. The installed model catalog lists `gpt-6.2-sol`, so retry both arms once in fresh ephemeral sessions with this model and the same requested `medium` effort. Every other setting and the evaluator remain fixed. Interpret upstream regression results against the observed baseline failures. The focused baseline regression checks passed.
+
+## Output-only fallback amendment
+
+Both supported-model sessions completed, but host policy blocked A's source reads and B's file edit. Neither checkout changed. Preserve both transcripts. Run a separate pair with the same model and effort, the original retrieval bundles, a read-only sandbox, and this identical instruction replacing the file-edit instruction: “Return a unified diff only, for production files under source/. Do not use tools. Include enough context for git apply --recount.” Append the pinned contents of `source/core/Ky.ts` and `source/types/options.ts` to both prompts as a common editing surface. Count and disclose that shared input separately. Apply the emitted patch verbatim using `git apply --recount`. The fallback measures retrieved context added to a common editing surface, with no interactive editing or test feedback. Grade the patches with the frozen evaluator.
