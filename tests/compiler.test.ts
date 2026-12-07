@@ -35,6 +35,40 @@ async function makeRoot(): Promise<string> {
 }
 
 describe("compileContext", () => {
+  it("does not fan out from a matching test into other tests that share its entry point", async () => {
+    const root = await makeRoot();
+    await writeFile(path.join(root, "tests", "feature.test.js"),
+      'import { formatTitle } from "../src/format.js"; export function checkFormatting() { return formatTitle("X"); }');
+    const result = compileContext(await indexRepository(root), { task: "checkFormatting", budget: 20_000 });
+    expect(result.status).toBe("ready");
+    expect(result.selectedFiles.map(({ path: filePath }) => filePath)).toEqual(expect.arrayContaining([
+      "tests/feature.test.js", "src/format.js", "src/shared.js",
+    ]));
+    expect(result.omittedFiles).toContainEqual({
+      path: "tests/format.test.js", reason: "not selected by task retrieval",
+    });
+  });
+
+  it("fits optional dependencies to the serialized budget while preserving explicit dependency closure", async () => {
+    const root = await makeRoot();
+    await writeFile(path.join(root, "src", "shared.js"),
+      `export const normalizeTitle = () => "${" x".repeat(1200)}";`);
+    const index = await indexRepository(root);
+    const options = { task: "formatTitle", budget: 400 };
+    const optional = compileContext(index, options);
+    expect(optional.status).toBe("ready");
+    expect(optional.omittedFiles).toContainEqual({
+      path: "src/shared.js", reason: "omitted to fit token budget",
+    });
+    expect(optional.outputTokenEstimate).toBe(getEncoding("cl100k_base").encode(optional.bundle!, [], []).length);
+    expect(optional.outputTokenEstimate).toBeLessThanOrEqual(options.budget);
+    expect(optional.selectedFiles.map(({ path: filePath }) => filePath)).toContain("src/AGENTS.md");
+    const required = compileContext(index, { ...options, requiredPaths: ["src/format.js"] });
+    expect(required.status).toBe("budget_conflict");
+    expect(required.selectedFiles.map(({ path: filePath }) => filePath)).toContain("src/shared.js");
+    expect(required.bundle).toBeUndefined();
+  });
+
   it("includes whole task matches, local dependencies, relevant tests, applicable instructions, and project metadata", async () => {
     const root = await makeRoot();
     const index = await indexRepository(root);

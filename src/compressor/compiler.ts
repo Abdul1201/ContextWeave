@@ -291,16 +291,27 @@ export function compileContext(index: RepositoryIndex, options: CompileOptions):
   const unresolvedImports: UnresolvedContextImport[] = [];
   const unresolvedKeys = new Set<string>();
   const processed = new Set<string>();
+  const importsByPath = new Map<string, typeof index.imports>();
+  for (const item of index.imports) {
+    const imports = importsByPath.get(item.path) ?? [];
+    imports.push(item);
+    importsByPath.set(item.path, imports);
+  }
   function expandDependencies(initialPaths: string[]): void {
     const queue = [...initialPaths];
+    const queued = new Set(initialPaths);
     while (queue.length > 0) {
       const importer = queue.shift()!;
       if (processed.has(importer)) continue;
       processed.add(importer);
-      for (const item of index.imports.filter((candidate) => candidate.path === importer)) {
+      for (const item of importsByPath.get(importer) ?? []) {
         const resolution = resolveImport(importer, item.specifier, availablePaths);
         if (resolution.status === "local") {
-          if (addSelection(selection, resolution.path, "dependency")) queue.push(resolution.path);
+          addSelection(selection, resolution.path, "dependency");
+          if (!processed.has(resolution.path) && !queued.has(resolution.path)) {
+            queued.add(resolution.path);
+            queue.push(resolution.path);
+          }
         } else {
           const unresolved = unresolvedImport(importer, item.specifier, resolution);
           if (unresolved) {
@@ -314,16 +325,24 @@ export function compileContext(index: RepositoryIndex, options: CompileOptions):
       }
     }
   }
+  const serializeSelection = (paths: Iterable<string>) => serializeBundle(taskText, options.budget,
+    [...paths].map((filePath) => ({
+      path: filePath,
+      content: safeContent.get(filePath)!,
+      roles: [...selection.get(filePath)!.roles].sort(),
+    })));
+  let emittedBundle: string | undefined;
+  let emittedTokens: number | undefined;
   if (retrievalStrategy === "expanded") {
-    expandDependencies([...selection.keys()].filter((filePath) => availablePaths.has(filePath)));
-
-    const selectedSourcePaths = new Set([...selection.keys()].filter((filePath) => availablePaths.has(filePath)));
-    const importsByPath = new Map<string, typeof index.imports>();
-    for (const item of index.imports) {
-      const items = importsByPath.get(item.path) ?? [];
-      items.push(item);
-      importsByPath.set(item.path, items);
-    }
+    const seeds = [...selection.keys()].filter((filePath) => availablePaths.has(filePath));
+    expandDependencies(seeds.filter((filePath) => selection.get(filePath)!.roles.has("required")));
+    const mandatory = new Set(selection.keys());
+    expandDependencies(seeds.filter((filePath) => !isTestPath(filePath)));
+    // Dependencies reached only from matching tests do not justify reverse test discovery.
+    const selectedSourcePaths = new Set([...selection.keys()].filter(
+      (filePath) => availablePaths.has(filePath) && !isTestPath(filePath),
+    ));
+    expandDependencies(seeds);
     const relatedTestPaths: string[] = [];
     for (const filePath of index.files.filter(isTestPath)) {
       const imports = importsByPath.get(filePath) ?? [];
@@ -346,6 +365,41 @@ export function compileContext(index: RepositoryIndex, options: CompileOptions):
         }
       }
       if (index.contextByPath.has("README.md")) addSelection(selection, "README.md", "project_metadata");
+    }
+
+    // Keep the existing validation outcome for unsafe or invalid selected inputs.
+    if (missingRequiredFiles.length === 0 && [...selection.keys()].every((filePath) => safeContent.has(filePath))
+      && !index.issues.some((issue) => selection.has(issue.path))) {
+      emittedBundle = serializeSelection(selection.keys());
+      emittedTokens = countTokens(emittedBundle);
+      if (emittedTokens > options.budget) {
+        for (const [filePath, item] of selection) {
+          if (item.roles.has("instruction")) mandatory.add(filePath);
+        }
+        const optional = [...selection.keys()].filter((filePath) => !mandatory.has(filePath));
+        const minimum = serializeSelection(mandatory);
+        const minimumTokens = countTokens(minimum);
+        if (minimumTokens <= options.budget) {
+          emittedBundle = minimum;
+          emittedTokens = minimumTokens;
+          let retained = 0;
+          let upper = optional.length;
+          while (retained + 1 < upper) {
+            const middle = Math.floor((retained + upper) / 2);
+            const candidate = serializeSelection([...mandatory, ...optional.slice(0, middle)]);
+            const tokens = countTokens(candidate);
+            if (tokens <= options.budget) {
+              retained = middle;
+              emittedBundle = candidate;
+              emittedTokens = tokens;
+            } else upper = middle;
+          }
+          for (const filePath of optional.slice(retained)) {
+            selection.delete(filePath);
+            omittedFiles.push({ path: filePath, reason: "omitted to fit token budget" });
+          }
+        }
+      }
     }
   }
 
@@ -387,7 +441,8 @@ export function compileContext(index: RepositoryIndex, options: CompileOptions):
     selectedFiles,
     omittedFiles,
     missingRequiredFiles: missingRequiredFilesSorted,
-    unresolvedImports: unresolvedImports.sort((left, right) => left.fromPath.localeCompare(right.fromPath) || left.specifier.localeCompare(right.specifier)),
+    unresolvedImports: unresolvedImports.filter((item) => selectedPaths.has(item.fromPath))
+      .sort((left, right) => left.fromPath.localeCompare(right.fromPath) || left.specifier.localeCompare(right.specifier)),
     syntaxIssues: syntaxIssues.map(({ path: filePath, startLine, endLine, kind }) => ({ path: filePath, startLine, endLine, kind })),
     budgetConflict: null,
   };
@@ -405,13 +460,8 @@ export function compileContext(index: RepositoryIndex, options: CompileOptions):
     return { ...baseResult, status: "no_match" };
   }
 
-  const candidateFiles: BundleFile[] = selectedFiles.map((file) => ({
-    path: file.path,
-    content: safeContent.get(file.path)!,
-    roles: file.roles,
-  }));
-  const bundle = serializeBundle(taskText, options.budget, candidateFiles);
-  const outputTokenEstimate = countTokens(bundle);
+  const bundle = emittedBundle ?? serializeSelection(selectedPaths);
+  const outputTokenEstimate = emittedTokens ?? countTokens(bundle);
   if (outputTokenEstimate > options.budget) {
     return {
       ...baseResult,
