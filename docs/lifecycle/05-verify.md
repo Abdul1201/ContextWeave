@@ -39,6 +39,14 @@
 - `docs/installation.md` now separates checkout setup from local tarball validation and explicitly records that registry/global installation and other platforms remain unverified.
 - After lifecycle and installation-doc updates, the final Node 24 `npm test` passed (10 files / 58 tests), `npm run build` passed, `npm pack --dry-run` passed, and `git diff --check` passed.
 
+## Dashboard browser verification — 2026-12-07
+- Rebuilt the actual standalone dashboard from `examples/fixture` and the committed schema-v2 benchmark JSON, writing `D:\ContextWeave-report.html` outside the analyzed repository.
+- Served only that report at `http://127.0.0.1:8765/` and opened it in the Codex in-app browser. The rendered page showed ContextWeave overview, compile evidence, route recommendation, all nine benchmark measurements, AST symbols, and reuse evidence.
+- Entered `pLimit` in the labeled symbol/reuse filter. The rendered AST table narrowed to `pLimit` at `third-party/p-limit/index.js:3`; corresponding p-limit concurrency benchmark rows remained visible, including task-only omission of `third-party/yocto-queue/index.js` and expanded retrieval retaining both required paths.
+- The screenshot confirmed the filtered view; browser console had zero error entries. This is report selection evidence only and does not establish code-repair correctness.
+- Commands: `node dist/cli/index.js dashboard examples/fixture --task "formatTitle normalizeTitle" --budget 10000 --models examples/models.json --task-kind edit --reasoning-effort medium --output-tokens 1000 --benchmark benchmarks/results/contextweave-fixture.json --out D:\ContextWeave-report.html` (exit 0); localhost report served by a temporary Node HTTP process bound to `127.0.0.1`.
+- The report uses the committed stable benchmark digest `d8dc40d08909903f1d9e4fd7ca7a86fc65fda38549683ecb8acd8b57fd4741ae`. Local browser verification does not substitute for remote CI or a public release.
+
 ## Dashboard browser walkthrough results — 2026-12-07
 - Ran `node dist/cli/index.js dashboard examples/fixture --task 'formatTitle normalizeTitle' --budget 10000 --models examples/models.json --task-kind edit --reasoning-effort medium --output-tokens 1000 --benchmark benchmarks/results/contextweave-fixture.json --out <temp html>`; the CLI generated a 26,861-byte standalone report outside the fixture.
 - Opened the report in a fresh local Chrome window. The rendered page showed ContextWeave identity, 7 indexed files, 22 AST symbols, 3 reuse candidate groups, 231 structural comparisons, 88.25% token reduction, a 1,821-token eligible baseline, a 214-token selected bundle, and the local example route recommendation.
