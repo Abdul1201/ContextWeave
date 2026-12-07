@@ -1,0 +1,2289 @@
+{
+  "codeRevision": "fa1511b2c8112735a8b616c0e93c37c1869e6283",
+  "revision": "f9a9f3889752d033f06335868fc44877fca04953",
+  "releaseSha256": "bc0389d1135471a704da42408e88a1e3cc0a5b2ea9f2a5761d54c75fe8f6e00b",
+  "attribution": [
+    {
+      "phase": "header",
+      "tokens": 35,
+      "paths": []
+    },
+    {
+      "phase": "task matches",
+      "tokens": 3643,
+      "paths": [
+        "test/helpers/parse-body.ts",
+        "test/hooks.ts"
+      ]
+    },
+    {
+      "phase": "seed dependencies",
+      "tokens": 12402,
+      "paths": [
+        "source/index.ts",
+        "source/types/options.ts",
+        "test/helpers/create-http-test-server.ts",
+        "source/core/Ky.ts",
+        "source/core/constants.ts",
+        "source/types/ky.ts",
+        "source/utils/merge.ts",
+        "source/utils/types.ts",
+        "source/types/hooks.ts",
+        "source/types/ResponsePromise.ts",
+        "source/types/request.ts",
+        "source/types/response.ts",
+        "source/errors/HTTPError.ts",
+        "source/errors/TimeoutError.ts",
+        "source/types/common.ts",
+        "source/types/retry.ts",
+        "source/utils/normalize.ts",
+        "source/utils/timeout.ts",
+        "source/utils/delay.ts",
+        "source/utils/options.ts",
+        "source/utils/is.ts"
+      ]
+    },
+    {
+      "phase": "related tests",
+      "tokens": 17197,
+      "paths": [
+        "test/browser.ts",
+        "test/fetch.ts",
+        "test/headers.ts",
+        "test/helpers/index.ts",
+        "test/http-error.ts",
+        "test/main.ts",
+        "test/methods.ts",
+        "test/prefix-url.ts",
+        "test/retry.ts"
+      ]
+    },
+    {
+      "phase": "related-test dependencies",
+      "tokens": 426,
+      "paths": [
+        "test/helpers/with-page.ts",
+        "test/helpers/with-performance.ts"
+      ]
+    },
+    {
+      "phase": "instructions and metadata",
+      "tokens": 916,
+      "paths": [
+        "package.json"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "task": "parseJson",
+      "budget": 40000,
+      "compiler": "release",
+      "status": "ready",
+      "tokens": 34619,
+      "selectedCount": 35,
+      "selectedRelevant": [
+        "source/core/Ky.ts",
+        "source/types/options.ts"
+      ],
+      "emittedRelevant": [
+        "source/core/Ky.ts",
+        "source/types/options.ts"
+      ],
+      "budgetConflict": null,
+      "medianMs": 305.39160000000084,
+      "omittedReleaseDependencies": [],
+      "omittedLocalImports": [],
+      "omittedFiles": [
+        {
+          "path": ".editorconfig",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".git/",
+          "reason": "directory excluded by ContextWeave defaults"
+        },
+        {
+          "path": ".gitattributes",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/funding.yml",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/security.md",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/workflows/main.yml",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".gitignore",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".npmrc",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "license",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.ai",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.png",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.svg",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "readme.md",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "tsconfig.dist.json",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "tsconfig.json",
+          "reason": "unsupported file type"
+        }
+      ]
+    },
+    {
+      "task": "parseJson",
+      "budget": 40000,
+      "compiler": "candidate",
+      "status": "ready",
+      "tokens": 16991,
+      "selectedCount": 24,
+      "selectedRelevant": [
+        "source/core/Ky.ts",
+        "source/types/options.ts"
+      ],
+      "emittedRelevant": [
+        "source/core/Ky.ts",
+        "source/types/options.ts"
+      ],
+      "budgetConflict": null,
+      "medianMs": 218.4919,
+      "omittedReleaseDependencies": [
+        "test/helpers/with-page.ts",
+        "test/helpers/with-performance.ts"
+      ],
+      "omittedLocalImports": [],
+      "omittedFiles": [
+        {
+          "path": ".editorconfig",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".git/",
+          "reason": "directory excluded by ContextWeave defaults"
+        },
+        {
+          "path": ".gitattributes",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/funding.yml",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/security.md",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/workflows/main.yml",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".gitignore",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".npmrc",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "license",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.ai",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.png",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.svg",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "readme.md",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "test/browser.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/fetch.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/headers.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/helpers/index.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/helpers/with-page.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/helpers/with-performance.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/http-error.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/main.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/methods.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/prefix-url.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/retry.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "tsconfig.dist.json",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "tsconfig.json",
+          "reason": "unsupported file type"
+        }
+      ]
+    },
+    {
+      "task": "parseJson",
+      "budget": 16000,
+      "compiler": "release",
+      "status": "budget_conflict",
+      "tokens": 34619,
+      "selectedCount": 35,
+      "selectedRelevant": [
+        "source/core/Ky.ts",
+        "source/types/options.ts"
+      ],
+      "emittedRelevant": [],
+      "budgetConflict": {
+        "requiredTokens": 34619,
+        "overBy": 18619
+      },
+      "medianMs": 325.0560999999998,
+      "omittedReleaseDependencies": [],
+      "omittedLocalImports": [],
+      "omittedFiles": [
+        {
+          "path": ".editorconfig",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".git/",
+          "reason": "directory excluded by ContextWeave defaults"
+        },
+        {
+          "path": ".gitattributes",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/funding.yml",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/security.md",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/workflows/main.yml",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".gitignore",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".npmrc",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "license",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.ai",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.png",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.svg",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "readme.md",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "tsconfig.dist.json",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "tsconfig.json",
+          "reason": "unsupported file type"
+        }
+      ]
+    },
+    {
+      "task": "parseJson",
+      "budget": 16000,
+      "compiler": "candidate",
+      "status": "ready",
+      "tokens": 15898,
+      "selectedCount": 21,
+      "selectedRelevant": [
+        "source/core/Ky.ts",
+        "source/types/options.ts"
+      ],
+      "emittedRelevant": [
+        "source/core/Ky.ts",
+        "source/types/options.ts"
+      ],
+      "budgetConflict": null,
+      "medianMs": 502.33460000000014,
+      "omittedReleaseDependencies": [
+        "source/utils/is.ts",
+        "source/utils/options.ts",
+        "test/helpers/with-page.ts",
+        "test/helpers/with-performance.ts"
+      ],
+      "omittedLocalImports": [
+        {
+          "from": "source/core/Ky.ts",
+          "to": "source/utils/options.ts"
+        },
+        {
+          "from": "source/utils/merge.ts",
+          "to": "source/utils/is.ts"
+        }
+      ],
+      "omittedFiles": [
+        {
+          "path": ".editorconfig",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".git/",
+          "reason": "directory excluded by ContextWeave defaults"
+        },
+        {
+          "path": ".gitattributes",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/funding.yml",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/security.md",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/workflows/main.yml",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".gitignore",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".npmrc",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "license",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.ai",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.png",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.svg",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "package.json",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "readme.md",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "source/utils/is.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/utils/options.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/browser.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/fetch.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/headers.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/helpers/index.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/helpers/with-page.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/helpers/with-performance.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/http-error.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/main.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/methods.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/prefix-url.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/retry.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "tsconfig.dist.json",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "tsconfig.json",
+          "reason": "unsupported file type"
+        }
+      ]
+    },
+    {
+      "task": "parseJson",
+      "budget": 8000,
+      "compiler": "release",
+      "status": "budget_conflict",
+      "tokens": 34619,
+      "selectedCount": 35,
+      "selectedRelevant": [
+        "source/core/Ky.ts",
+        "source/types/options.ts"
+      ],
+      "emittedRelevant": [],
+      "budgetConflict": {
+        "requiredTokens": 34619,
+        "overBy": 26619
+      },
+      "medianMs": 297.89260000000104,
+      "omittedReleaseDependencies": [],
+      "omittedLocalImports": [],
+      "omittedFiles": [
+        {
+          "path": ".editorconfig",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".git/",
+          "reason": "directory excluded by ContextWeave defaults"
+        },
+        {
+          "path": ".gitattributes",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/funding.yml",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/security.md",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/workflows/main.yml",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".gitignore",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".npmrc",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "license",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.ai",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.png",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.svg",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "readme.md",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "tsconfig.dist.json",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "tsconfig.json",
+          "reason": "unsupported file type"
+        }
+      ]
+    },
+    {
+      "task": "parseJson",
+      "budget": 8000,
+      "compiler": "candidate",
+      "status": "ready",
+      "tokens": 7075,
+      "selectedCount": 5,
+      "selectedRelevant": [
+        "source/types/options.ts"
+      ],
+      "emittedRelevant": [
+        "source/types/options.ts"
+      ],
+      "budgetConflict": null,
+      "medianMs": 424.6676000000007,
+      "omittedReleaseDependencies": [
+        "source/core/constants.ts",
+        "source/core/Ky.ts",
+        "source/errors/HTTPError.ts",
+        "source/errors/TimeoutError.ts",
+        "source/types/common.ts",
+        "source/types/hooks.ts",
+        "source/types/ky.ts",
+        "source/types/request.ts",
+        "source/types/response.ts",
+        "source/types/ResponsePromise.ts",
+        "source/types/retry.ts",
+        "source/utils/delay.ts",
+        "source/utils/is.ts",
+        "source/utils/merge.ts",
+        "source/utils/normalize.ts",
+        "source/utils/options.ts",
+        "source/utils/timeout.ts",
+        "source/utils/types.ts",
+        "test/helpers/with-page.ts",
+        "test/helpers/with-performance.ts"
+      ],
+      "omittedLocalImports": [
+        {
+          "from": "source/index.ts",
+          "to": "source/core/Ky.ts"
+        },
+        {
+          "from": "source/index.ts",
+          "to": "source/core/constants.ts"
+        },
+        {
+          "from": "source/index.ts",
+          "to": "source/types/ky.ts"
+        },
+        {
+          "from": "source/index.ts",
+          "to": "source/utils/merge.ts"
+        },
+        {
+          "from": "source/index.ts",
+          "to": "source/utils/types.ts"
+        },
+        {
+          "from": "source/index.ts",
+          "to": "source/types/ky.ts"
+        },
+        {
+          "from": "source/index.ts",
+          "to": "source/types/hooks.ts"
+        },
+        {
+          "from": "source/index.ts",
+          "to": "source/types/ResponsePromise.ts"
+        },
+        {
+          "from": "source/index.ts",
+          "to": "source/types/request.ts"
+        },
+        {
+          "from": "source/index.ts",
+          "to": "source/types/response.ts"
+        },
+        {
+          "from": "source/index.ts",
+          "to": "source/errors/HTTPError.ts"
+        },
+        {
+          "from": "source/index.ts",
+          "to": "source/errors/TimeoutError.ts"
+        },
+        {
+          "from": "source/types/options.ts",
+          "to": "source/types/common.ts"
+        },
+        {
+          "from": "source/types/options.ts",
+          "to": "source/types/hooks.ts"
+        },
+        {
+          "from": "source/types/options.ts",
+          "to": "source/types/retry.ts"
+        },
+        {
+          "from": "source/types/options.ts",
+          "to": "source/types/retry.ts"
+        }
+      ],
+      "omittedFiles": [
+        {
+          "path": ".editorconfig",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".git/",
+          "reason": "directory excluded by ContextWeave defaults"
+        },
+        {
+          "path": ".gitattributes",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/funding.yml",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/security.md",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/workflows/main.yml",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".gitignore",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".npmrc",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "license",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.ai",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.png",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.svg",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "package.json",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "readme.md",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "source/core/constants.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/core/Ky.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/errors/HTTPError.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/errors/TimeoutError.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/types/common.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/types/hooks.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/types/ky.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/types/request.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/types/response.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/types/ResponsePromise.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/types/retry.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/utils/delay.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/utils/is.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/utils/merge.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/utils/normalize.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/utils/options.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/utils/timeout.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/utils/types.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/browser.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/fetch.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/headers.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/helpers/index.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/helpers/with-page.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/helpers/with-performance.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/http-error.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/main.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/methods.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/prefix-url.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/retry.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "tsconfig.dist.json",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "tsconfig.json",
+          "reason": "unsupported file type"
+        }
+      ]
+    },
+    {
+      "task": "parseJson",
+      "budget": 4000,
+      "compiler": "release",
+      "status": "budget_conflict",
+      "tokens": 34619,
+      "selectedCount": 35,
+      "selectedRelevant": [
+        "source/core/Ky.ts",
+        "source/types/options.ts"
+      ],
+      "emittedRelevant": [],
+      "budgetConflict": {
+        "requiredTokens": 34619,
+        "overBy": 30619
+      },
+      "medianMs": 295.15729999999894,
+      "omittedReleaseDependencies": [],
+      "omittedLocalImports": [],
+      "omittedFiles": [
+        {
+          "path": ".editorconfig",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".git/",
+          "reason": "directory excluded by ContextWeave defaults"
+        },
+        {
+          "path": ".gitattributes",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/funding.yml",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/security.md",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/workflows/main.yml",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".gitignore",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".npmrc",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "license",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.ai",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.png",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.svg",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "readme.md",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "tsconfig.dist.json",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "tsconfig.json",
+          "reason": "unsupported file type"
+        }
+      ]
+    },
+    {
+      "task": "parseJson",
+      "budget": 4000,
+      "compiler": "candidate",
+      "status": "ready",
+      "tokens": 3673,
+      "selectedCount": 2,
+      "selectedRelevant": [],
+      "emittedRelevant": [],
+      "budgetConflict": null,
+      "medianMs": 373.01980000000185,
+      "omittedReleaseDependencies": [
+        "source/core/constants.ts",
+        "source/core/Ky.ts",
+        "source/errors/HTTPError.ts",
+        "source/errors/TimeoutError.ts",
+        "source/index.ts",
+        "source/types/common.ts",
+        "source/types/hooks.ts",
+        "source/types/ky.ts",
+        "source/types/options.ts",
+        "source/types/request.ts",
+        "source/types/response.ts",
+        "source/types/ResponsePromise.ts",
+        "source/types/retry.ts",
+        "source/utils/delay.ts",
+        "source/utils/is.ts",
+        "source/utils/merge.ts",
+        "source/utils/normalize.ts",
+        "source/utils/options.ts",
+        "source/utils/timeout.ts",
+        "source/utils/types.ts",
+        "test/helpers/create-http-test-server.ts",
+        "test/helpers/with-page.ts",
+        "test/helpers/with-performance.ts"
+      ],
+      "omittedLocalImports": [
+        {
+          "from": "test/hooks.ts",
+          "to": "source/index.ts"
+        },
+        {
+          "from": "test/hooks.ts",
+          "to": "source/types/options.ts"
+        },
+        {
+          "from": "test/hooks.ts",
+          "to": "test/helpers/create-http-test-server.ts"
+        }
+      ],
+      "omittedFiles": [
+        {
+          "path": ".editorconfig",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".git/",
+          "reason": "directory excluded by ContextWeave defaults"
+        },
+        {
+          "path": ".gitattributes",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/funding.yml",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/security.md",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/workflows/main.yml",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".gitignore",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".npmrc",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "license",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.ai",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.png",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.svg",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "package.json",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "readme.md",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "source/core/constants.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/core/Ky.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/errors/HTTPError.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/errors/TimeoutError.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/index.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/types/common.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/types/hooks.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/types/ky.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/types/options.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/types/request.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/types/response.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/types/ResponsePromise.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/types/retry.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/utils/delay.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/utils/is.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/utils/merge.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/utils/normalize.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/utils/options.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/utils/timeout.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/utils/types.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/browser.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/fetch.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/headers.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/helpers/create-http-test-server.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/helpers/index.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/helpers/with-page.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/helpers/with-performance.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/http-error.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/main.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/methods.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/prefix-url.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/retry.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "tsconfig.dist.json",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "tsconfig.json",
+          "reason": "unsupported file type"
+        }
+      ]
+    },
+    {
+      "task": "normalizeRetryOptions",
+      "budget": 40000,
+      "compiler": "release",
+      "status": "ready",
+      "tokens": 34571,
+      "selectedCount": 34,
+      "selectedRelevant": [
+        "source/utils/normalize.ts",
+        "source/types/retry.ts"
+      ],
+      "emittedRelevant": [
+        "source/utils/normalize.ts",
+        "source/types/retry.ts"
+      ],
+      "budgetConflict": null,
+      "medianMs": 297.7220000000016,
+      "omittedReleaseDependencies": [],
+      "omittedLocalImports": [],
+      "omittedFiles": [
+        {
+          "path": ".editorconfig",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".git/",
+          "reason": "directory excluded by ContextWeave defaults"
+        },
+        {
+          "path": ".gitattributes",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/funding.yml",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/security.md",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/workflows/main.yml",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".gitignore",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".npmrc",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "license",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.ai",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.png",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.svg",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "readme.md",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "test/helpers/index.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "tsconfig.dist.json",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "tsconfig.json",
+          "reason": "unsupported file type"
+        }
+      ]
+    },
+    {
+      "task": "normalizeRetryOptions",
+      "budget": 40000,
+      "compiler": "candidate",
+      "status": "ready",
+      "tokens": 34571,
+      "selectedCount": 34,
+      "selectedRelevant": [
+        "source/utils/normalize.ts",
+        "source/types/retry.ts"
+      ],
+      "emittedRelevant": [
+        "source/utils/normalize.ts",
+        "source/types/retry.ts"
+      ],
+      "budgetConflict": null,
+      "medianMs": 306.3868999999977,
+      "omittedReleaseDependencies": [],
+      "omittedLocalImports": [],
+      "omittedFiles": [
+        {
+          "path": ".editorconfig",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".git/",
+          "reason": "directory excluded by ContextWeave defaults"
+        },
+        {
+          "path": ".gitattributes",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/funding.yml",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/security.md",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/workflows/main.yml",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".gitignore",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".npmrc",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "license",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.ai",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.png",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.svg",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "readme.md",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "test/helpers/index.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "tsconfig.dist.json",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "tsconfig.json",
+          "reason": "unsupported file type"
+        }
+      ]
+    },
+    {
+      "task": "normalizeRetryOptions",
+      "budget": 16000,
+      "compiler": "release",
+      "status": "budget_conflict",
+      "tokens": 34571,
+      "selectedCount": 34,
+      "selectedRelevant": [
+        "source/utils/normalize.ts",
+        "source/types/retry.ts"
+      ],
+      "emittedRelevant": [],
+      "budgetConflict": {
+        "requiredTokens": 34571,
+        "overBy": 18571
+      },
+      "medianMs": 294.9412000000011,
+      "omittedReleaseDependencies": [],
+      "omittedLocalImports": [],
+      "omittedFiles": [
+        {
+          "path": ".editorconfig",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".git/",
+          "reason": "directory excluded by ContextWeave defaults"
+        },
+        {
+          "path": ".gitattributes",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/funding.yml",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/security.md",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/workflows/main.yml",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".gitignore",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".npmrc",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "license",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.ai",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.png",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.svg",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "readme.md",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "test/helpers/index.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "tsconfig.dist.json",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "tsconfig.json",
+          "reason": "unsupported file type"
+        }
+      ]
+    },
+    {
+      "task": "normalizeRetryOptions",
+      "budget": 16000,
+      "compiler": "candidate",
+      "status": "ready",
+      "tokens": 15592,
+      "selectedCount": 21,
+      "selectedRelevant": [
+        "source/utils/normalize.ts",
+        "source/types/retry.ts"
+      ],
+      "emittedRelevant": [
+        "source/utils/normalize.ts",
+        "source/types/retry.ts"
+      ],
+      "budgetConflict": null,
+      "medianMs": 677.9854999999989,
+      "omittedReleaseDependencies": [
+        "test/helpers/create-http-test-server.ts",
+        "test/helpers/parse-body.ts",
+        "test/helpers/with-page.ts",
+        "test/helpers/with-performance.ts"
+      ],
+      "omittedLocalImports": [
+        {
+          "from": "test/browser.ts",
+          "to": "test/helpers/create-http-test-server.ts"
+        },
+        {
+          "from": "test/browser.ts",
+          "to": "test/helpers/parse-body.ts"
+        },
+        {
+          "from": "test/browser.ts",
+          "to": "test/helpers/with-page.ts"
+        }
+      ],
+      "omittedFiles": [
+        {
+          "path": ".editorconfig",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".git/",
+          "reason": "directory excluded by ContextWeave defaults"
+        },
+        {
+          "path": ".gitattributes",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/funding.yml",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/security.md",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/workflows/main.yml",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".gitignore",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".npmrc",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "license",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.ai",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.png",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.svg",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "package.json",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "readme.md",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "test/fetch.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/headers.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/helpers/create-http-test-server.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/helpers/index.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/helpers/parse-body.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/helpers/with-page.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/helpers/with-performance.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/hooks.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/http-error.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/main.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/methods.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/prefix-url.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/retry.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "tsconfig.dist.json",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "tsconfig.json",
+          "reason": "unsupported file type"
+        }
+      ]
+    },
+    {
+      "task": "normalizeRetryOptions",
+      "budget": 8000,
+      "compiler": "release",
+      "status": "budget_conflict",
+      "tokens": 34571,
+      "selectedCount": 34,
+      "selectedRelevant": [
+        "source/utils/normalize.ts",
+        "source/types/retry.ts"
+      ],
+      "emittedRelevant": [],
+      "budgetConflict": {
+        "requiredTokens": 34571,
+        "overBy": 26571
+      },
+      "medianMs": 291.7557000000015,
+      "omittedReleaseDependencies": [],
+      "omittedLocalImports": [],
+      "omittedFiles": [
+        {
+          "path": ".editorconfig",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".git/",
+          "reason": "directory excluded by ContextWeave defaults"
+        },
+        {
+          "path": ".gitattributes",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/funding.yml",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/security.md",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/workflows/main.yml",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".gitignore",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".npmrc",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "license",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.ai",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.png",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.svg",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "readme.md",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "test/helpers/index.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "tsconfig.dist.json",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "tsconfig.json",
+          "reason": "unsupported file type"
+        }
+      ]
+    },
+    {
+      "task": "normalizeRetryOptions",
+      "budget": 8000,
+      "compiler": "candidate",
+      "status": "ready",
+      "tokens": 6043,
+      "selectedCount": 8,
+      "selectedRelevant": [
+        "source/utils/normalize.ts",
+        "source/types/retry.ts"
+      ],
+      "emittedRelevant": [
+        "source/utils/normalize.ts",
+        "source/types/retry.ts"
+      ],
+      "budgetConflict": null,
+      "medianMs": 455.5709999999963,
+      "omittedReleaseDependencies": [
+        "source/core/Ky.ts",
+        "source/errors/HTTPError.ts",
+        "source/errors/TimeoutError.ts",
+        "source/types/ky.ts",
+        "source/types/response.ts",
+        "source/types/ResponsePromise.ts",
+        "source/utils/delay.ts",
+        "source/utils/is.ts",
+        "source/utils/merge.ts",
+        "source/utils/options.ts",
+        "source/utils/timeout.ts",
+        "source/utils/types.ts",
+        "test/helpers/create-http-test-server.ts",
+        "test/helpers/parse-body.ts",
+        "test/helpers/with-page.ts",
+        "test/helpers/with-performance.ts"
+      ],
+      "omittedLocalImports": [
+        {
+          "from": "source/index.ts",
+          "to": "source/core/Ky.ts"
+        },
+        {
+          "from": "source/index.ts",
+          "to": "source/types/ky.ts"
+        },
+        {
+          "from": "source/index.ts",
+          "to": "source/utils/merge.ts"
+        },
+        {
+          "from": "source/index.ts",
+          "to": "source/utils/types.ts"
+        },
+        {
+          "from": "source/index.ts",
+          "to": "source/types/ky.ts"
+        },
+        {
+          "from": "source/index.ts",
+          "to": "source/types/ResponsePromise.ts"
+        },
+        {
+          "from": "source/index.ts",
+          "to": "source/types/response.ts"
+        },
+        {
+          "from": "source/index.ts",
+          "to": "source/errors/HTTPError.ts"
+        },
+        {
+          "from": "source/index.ts",
+          "to": "source/errors/TimeoutError.ts"
+        }
+      ],
+      "omittedFiles": [
+        {
+          "path": ".editorconfig",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".git/",
+          "reason": "directory excluded by ContextWeave defaults"
+        },
+        {
+          "path": ".gitattributes",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/funding.yml",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/security.md",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/workflows/main.yml",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".gitignore",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".npmrc",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "license",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.ai",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.png",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.svg",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "package.json",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "readme.md",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "source/core/Ky.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/errors/HTTPError.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/errors/TimeoutError.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/types/ky.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/types/response.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/types/ResponsePromise.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/utils/delay.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/utils/is.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/utils/merge.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/utils/options.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/utils/timeout.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/utils/types.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/browser.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/fetch.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/headers.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/helpers/create-http-test-server.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/helpers/index.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/helpers/parse-body.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/helpers/with-page.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/helpers/with-performance.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/hooks.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/http-error.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/main.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/methods.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/prefix-url.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/retry.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "tsconfig.dist.json",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "tsconfig.json",
+          "reason": "unsupported file type"
+        }
+      ]
+    },
+    {
+      "task": "normalizeRetryOptions",
+      "budget": 4000,
+      "compiler": "release",
+      "status": "budget_conflict",
+      "tokens": 34571,
+      "selectedCount": 34,
+      "selectedRelevant": [
+        "source/utils/normalize.ts",
+        "source/types/retry.ts"
+      ],
+      "emittedRelevant": [],
+      "budgetConflict": {
+        "requiredTokens": 34571,
+        "overBy": 30571
+      },
+      "medianMs": 293.23619999999937,
+      "omittedReleaseDependencies": [],
+      "omittedLocalImports": [],
+      "omittedFiles": [
+        {
+          "path": ".editorconfig",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".git/",
+          "reason": "directory excluded by ContextWeave defaults"
+        },
+        {
+          "path": ".gitattributes",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/funding.yml",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/security.md",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/workflows/main.yml",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".gitignore",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".npmrc",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "license",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.ai",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.png",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.svg",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "readme.md",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "test/helpers/index.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "tsconfig.dist.json",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "tsconfig.json",
+          "reason": "unsupported file type"
+        }
+      ]
+    },
+    {
+      "task": "normalizeRetryOptions",
+      "budget": 4000,
+      "compiler": "candidate",
+      "status": "ready",
+      "tokens": 3888,
+      "selectedCount": 4,
+      "selectedRelevant": [
+        "source/utils/normalize.ts",
+        "source/types/retry.ts"
+      ],
+      "emittedRelevant": [
+        "source/utils/normalize.ts",
+        "source/types/retry.ts"
+      ],
+      "budgetConflict": null,
+      "medianMs": 431.0676999999996,
+      "omittedReleaseDependencies": [
+        "source/core/Ky.ts",
+        "source/errors/HTTPError.ts",
+        "source/errors/TimeoutError.ts",
+        "source/index.ts",
+        "source/types/common.ts",
+        "source/types/hooks.ts",
+        "source/types/ky.ts",
+        "source/types/request.ts",
+        "source/types/response.ts",
+        "source/types/ResponsePromise.ts",
+        "source/utils/delay.ts",
+        "source/utils/is.ts",
+        "source/utils/merge.ts",
+        "source/utils/options.ts",
+        "source/utils/timeout.ts",
+        "source/utils/types.ts",
+        "test/helpers/create-http-test-server.ts",
+        "test/helpers/parse-body.ts",
+        "test/helpers/with-page.ts",
+        "test/helpers/with-performance.ts"
+      ],
+      "omittedLocalImports": [
+        {
+          "from": "source/core/constants.ts",
+          "to": "source/types/request.ts"
+        },
+        {
+          "from": "source/types/options.ts",
+          "to": "source/types/common.ts"
+        },
+        {
+          "from": "source/types/options.ts",
+          "to": "source/types/hooks.ts"
+        }
+      ],
+      "omittedFiles": [
+        {
+          "path": ".editorconfig",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".git/",
+          "reason": "directory excluded by ContextWeave defaults"
+        },
+        {
+          "path": ".gitattributes",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/funding.yml",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/security.md",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".github/workflows/main.yml",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".gitignore",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": ".npmrc",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "license",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.ai",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.png",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "media/logo.svg",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "package.json",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "readme.md",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "source/core/Ky.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/errors/HTTPError.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/errors/TimeoutError.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/index.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/types/common.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/types/hooks.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/types/ky.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/types/request.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/types/response.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/types/ResponsePromise.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/utils/delay.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/utils/is.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/utils/merge.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/utils/options.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/utils/timeout.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "source/utils/types.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/browser.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/fetch.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/headers.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/helpers/create-http-test-server.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/helpers/index.ts",
+          "reason": "not selected by task retrieval"
+        },
+        {
+          "path": "test/helpers/parse-body.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/helpers/with-page.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/helpers/with-performance.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/hooks.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/http-error.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/main.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/methods.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/prefix-url.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "test/retry.ts",
+          "reason": "omitted to fit token budget"
+        },
+        {
+          "path": "tsconfig.dist.json",
+          "reason": "unsupported file type"
+        },
+        {
+          "path": "tsconfig.json",
+          "reason": "unsupported file type"
+        }
+      ]
+    }
+  ]
+}

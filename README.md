@@ -51,6 +51,8 @@ The package and installed executable are named `contextweave`. The current comma
 
 See the [two-minute judge demo](docs/demo.md) for the exact benchmark, dependency-closure, budget-conflict, and reproduction flow.
 
+On the current checkout, expanded compilation can omit optional dependency files, related tests, and metadata to meet the budget. Check `omittedFiles` before using the bundle. Explicit `--required` source paths and their local dependency closure stay together. If mandatory context exceeds the cap, compilation reports a conflict. See the [Ky retrieval follow-up](evidence/ky-study/follow-up.md) for the comparison with the v0.1.0 tarball.
+
 The demo in `examples/fixture/` includes a reusable utility, an importing dependency, a test, and ignored/irrelevant files. Reuse matches are review candidates, not claims of equivalent behavior. On package `contextweave@0.1.0`, the exact command below (also listed above) reports a full-eligible-repository baseline of **1,821** and selected bundle of **214** estimated tokens (**88.25% reduction**) using `cl100k_base`:
 
 ```sh
