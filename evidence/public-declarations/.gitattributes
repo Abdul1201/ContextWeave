@@ -1,0 +1,2 @@
+# Preserve unified-diff context prefixes in the saved first response.
+rerun.patch -whitespace -text

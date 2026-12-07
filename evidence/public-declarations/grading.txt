@@ -1,0 +1,106 @@
+apply --check: 0; apply: 0
+acceptance passed
+acceptance exit: 0
+regression passed
+focused regression exit: 0
+npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+npm warn deprecated @humanwhocodes/config-array@0.13.0: Use @eslint/config-array instead
+npm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
+npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated @humanwhocodes/object-schema@2.0.3: Use @eslint/object-schema instead
+npm warn deprecated eslint@8.57.1: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 621 packages in 1m
+npm install exit: 0
+
+> p-map@7.0.8 test
+> xo && ava && tsd
+
+
+  √ test › pMapIterable - no unhandled rejection when an in-flight `next()` rejects after an error (217ms)
+  √ multiple-pmapskips-performance › multiple pMapSkips - algorithmic complexity (223ms)
+  √ test › pMapIterable - a source `return()` that rejects does not affect the consumer
+  √ test › a source `return()` that rejects does not affect the `pMap` rejection
+  √ test › handles empty iterable
+  √ test › asyncIterator - handles empty iterable
+  √ test › pMapIterable - iterable that rejects with undefined
+  √ test › pMapIterable - empty
+  √ test › invalid mapper
+  √ test › already aborted signal
+  √ test › pMapIterable - iterable that throws
+  √ test › pMapSkip
+  √ test › pMapIterable - closes a sync source iterator when `return()` is called
+  √ test › all pMapSkips
+  √ test › pMapIterable - mapper that throws
+  √ test › pMapIterable - a source blocked in `next()` does not block the consumer from stopping
+  √ test › multiple pMapSkips
+  √ test › pMapIterable - pMapSkip
+  √ test › pMapIterable - does not close the source iterator before it is exhausted
+  √ test › pMapIterable - does not call `return()` on an exhausted source iterator
+  √ test › does not close the source iterator when it completes
+  √ test › prefers the async iterator when the input has both, like `for await`
+  √ test › enforce number in options.concurrency
+  √ test › asyncIterator - enforce number in options.concurrency
+  √ test › pMapIterable - drops pending earlier input when a later mapper throws
+  √ test › aggregates rejected input elements when stopOnError is false
+  √ test › does not call `next()` on an exhausted sync source iterator
+  √ test › pMapIterable - closes the source iterator when the consumer breaks
+  √ test › closes the source iterator when a mapper rejects
+  √ test › pMapIterable - closes the source iterator when the consumer throws
+  √ test › pMapIterable - closes the source iterator when the mapper throws
+  √ test › does not call `next()` on an exhausted source iterator
+  √ test › asyncIterator - does not call `next()` on an exhausted source iterator with stopOnError: false
+  √ test › pMapIterable - index in mapper (out-of-order-settling promises)
+  √ test › closes the source iterator when aborted
+  √ test › asyncIterator - pMapSkip
+  √ test › pMapIterable - does not call `next()` on an exhausted source iterator
+  √ test › pMapIterable - does not call `next()` on an exhausted source iterator when mappers skip
+  √ test › pMapIterable - stops pulling input after `return()` is called
+  √ test › pMapIterable - does not call the mapper for promise input that settles after the consumer breaks
+  √ test › pMapIterable - stops pulling input after the consumer breaks
+  √ test › pMapIterable - in-flight mappers still settle after the consumer breaks
+  √ test › pMapIterable - does not call the mapper for input that arrives after the consumer breaks
+  √ test › pMapIterable - does not call the mapper for input that arrives after `return()` is called
+  √ test › pMapIterable - does not call the mapper for input that arrives after a mapper throws
+  √ test › pMapIterable - stops pulling input after the consumer throws
+  √ test › asyncIterator - all pMapSkips
+  √ test › abort by AbortController (113ms)
+  √ test › no unhandled rejected promises from mapper throws - infinite concurrency (115ms)
+  √ test › no unhandled rejected promises from mapper throws - concurrency 1 (115ms)
+  √ test › pMapIterable - stop on error (112ms)
+  √ test › asyncIterator - multiple pMapSkips (154ms)
+  √ test › async with concurrency: 2 (out of order time sequence) (236ms)
+  √ test › asyncIterator - async with concurrency: 2 (out of order time sequence) (249ms)
+  √ test › async with concurrency: 2 (problematic time sequence) (252ms)
+  √ test › catches exception from source iterator - after a mapper resolved with stopOnError: false (276ms)
+  √ test › asyncIterator - catches exception from source iterator with stopOnError: false (276ms)
+  √ test › async with concurrency: 2 (random time sequence) (306ms)
+  √ test › main (335ms)
+  √ test › pMapIterable (322ms)
+  √ test › catches exception from source iterator - 1st item (326ms)
+  √ test › asyncIterator - async with concurrency: 2 (problematic time sequence) (333ms)
+  √ test › pMapIterable - async input, backpressure > concurrency (338ms)
+  √ test › asyncIterator - main (350ms)
+  √ test › asyncIterator - async with concurrency: 2 (random time sequence) (369ms)
+  √ test › pMapIterable - concurrency: 2 (375ms)
+  √ test › catches exception from source iterator - 2nd item (423ms)
+  √ test › catches exception from source iterator - 2nd item after 1st item mapper throw (423ms)
+  √ test › asyncIterator - get the correct exception after stop-on-error (510ms)
+  √ test › incorrect input type (511ms)
+  √ test › immediately rejects when stopOnError is true (628ms)
+  √ test › all mappers should run when concurrency is infinite, even after stop-on-error happened (626ms)
+  √ test › pMapIterable - index in mapper (639ms)
+  √ test › concurrency: 1 (653ms)
+  √ test › pMapIterable - concurrency: 1 (639ms)
+  √ test › asyncIterator - all mappers should run when concurrency is infinite, even after stop-on-error happened (660ms)
+  √ test › asyncIterator - immediately rejects when stopOnError is true (694ms)
+  √ test › asyncIterator - concurrency: 1 (727ms)
+  √ test › pMapIterable - backpressure (1s)
+  √ test › aggregate errors when stopOnError is false (1.3s)
+  √ test › asyncIterator - aggregate errors when stopOnError is false (1.6s)
+  √ test › concurrency: 4 (3.1s)
+  √ test › asyncIterator - concurrency: 4 (3.6s)
+  ─
+
+  83 tests passed
+npm test exit: 0

@@ -1,0 +1,105 @@
+{
+  "product": "ContextWeave",
+  "command": "compile",
+  "task": "pMapIterable",
+  "budget": 16000,
+  "encoding": "cl100k_base",
+  "inputTokenEstimate": 5261,
+  "outputTokenEstimate": 4075,
+  "reductionPercentage": 22.54,
+  "selectedFiles": [
+    {
+      "path": "index.d.ts",
+      "roles": [
+        "public_declaration"
+      ],
+      "matchedTerms": [],
+      "relevanceScore": 0,
+      "declarationFor": [
+        {
+          "entry": "index.js",
+          "metadata": "package.json",
+          "field": "exports.types"
+        }
+      ]
+    },
+    {
+      "path": "index.js",
+      "roles": [
+        "task_match"
+      ],
+      "matchedTerms": [
+        "pmapiterable"
+      ],
+      "relevanceScore": 5
+    },
+    {
+      "path": "package.json",
+      "roles": [
+        "project_metadata"
+      ],
+      "matchedTerms": [],
+      "relevanceScore": 0
+    }
+  ],
+  "omittedFiles": [
+    {
+      "path": ".editorconfig",
+      "reason": "unsupported file type"
+    },
+    {
+      "path": ".git/",
+      "reason": "directory excluded by ContextWeave defaults"
+    },
+    {
+      "path": ".gitattributes",
+      "reason": "unsupported file type"
+    },
+    {
+      "path": ".github/security.md",
+      "reason": "unsupported file type"
+    },
+    {
+      "path": ".github/workflows/main.yml",
+      "reason": "unsupported file type"
+    },
+    {
+      "path": ".gitignore",
+      "reason": "unsupported file type"
+    },
+    {
+      "path": ".npmrc",
+      "reason": "unsupported file type"
+    },
+    {
+      "path": "assert-in-range.js",
+      "reason": "not selected by task retrieval"
+    },
+    {
+      "path": "index.test-d.ts",
+      "reason": "not selected by task retrieval"
+    },
+    {
+      "path": "license",
+      "reason": "unsupported file type"
+    },
+    {
+      "path": "readme.md",
+      "reason": "unsupported file type"
+    },
+    {
+      "path": "test-multiple-pmapskips-performance.js",
+      "reason": "not selected by task retrieval"
+    },
+    {
+      "path": "test.js",
+      "reason": "file excluded by .gitignore"
+    }
+  ],
+  "omittedDependencies": [],
+  "missingRequiredFiles": [],
+  "unresolvedImports": [],
+  "syntaxIssues": [],
+  "budgetConflict": null,
+  "status": "ready"
+}

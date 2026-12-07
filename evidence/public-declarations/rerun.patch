@@ -1,0 +1,37 @@
+diff --git a/index.d.ts b/index.d.ts
+--- a/index.d.ts
++++ b/index.d.ts
+@@ -53,6 +53,11 @@
+ 	Default: `options.concurrency`
+ 	*/
+ 	readonly backpressure?: number;
++
++	/**
++	If the signal is already aborted when iteration starts, iteration rejects with the signal's reason.
++	*/
++	readonly signal?: AbortSignal | undefined;
+ };
+ 
+ type MaybePromise<T> = T | Promise<T>;
+diff --git a/index.js b/index.js
+--- a/index.js
++++ b/index.js
+@@ -189,6 +189,7 @@ export function pMapIterable(
+ 	{
+ 		concurrency = Number.POSITIVE_INFINITY,
+ 		backpressure = concurrency,
++		signal,
+ 	} = {},
+ ) {
+ 	if (iterable[Symbol.iterator] === undefined && iterable[Symbol.asyncIterator] === undefined) {
+@@ -209,6 +210,10 @@
+ 
+ 	return {
+ 		async * [Symbol.asyncIterator]() {
++			if (signal?.aborted) {
++				throw signal.reason;
++			}
++
+ 			const iterator = iterable[Symbol.asyncIterator] === undefined ? iterable[Symbol.iterator]() : iterable[Symbol.asyncIterator]();
+ 
+ 			const promises = [];
