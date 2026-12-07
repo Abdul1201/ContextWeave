@@ -85,3 +85,15 @@ describe("renderDashboard", () => {
     expect(html).toContain("&lt;/script&gt;&lt;script&gt;alert(&quot;task&quot;)&lt;/script&gt;");
   });
 });
+
+it("distinguishes a budget conflict from an emitted bundle", () => {
+  const ready = renderDashboard(sample);
+  expect(ready).toContain("Selected bundle</span> 320 tokens");
+  expect(ready).not.toContain("No bundle emitted");
+  const conflict = renderDashboard({
+    ...sample, compilation: { ...sample.compilation, status: "budget_conflict", outputTokenEstimate: 4200 },
+  });
+  expect(conflict).toContain("Candidate size</span> 4,200 tokens");
+  expect(conflict).toContain("No bundle emitted. CLI exit code 3.");
+  expect(conflict).not.toContain("Selected bundle");
+});

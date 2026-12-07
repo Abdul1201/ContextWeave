@@ -116,6 +116,7 @@ export function renderDashboard(data: DashboardData): string {
   const selectedModel = data.route.modelId
     ? `${data.route.modelId}${data.route.provider ? ` (${data.route.provider})` : ""}`
     : "No model selected";
+  const conflict = data.compilation.status === "budget_conflict";
   const outputTokens = data.compilation.outputTokenEstimate === null ? "Unavailable" : number(data.compilation.outputTokenEstimate);
   const reduction = data.compilation.reductionPercentage === null ? "n/a" : `${data.compilation.reductionPercentage.toFixed(2)}%`;
 
@@ -179,7 +180,7 @@ export function renderDashboard(data: DashboardData): string {
       <h2 id="compile-heading">Context compilation</h2>
       <div class="context">
         <div><p><span class="muted">Task</span></p><p>${escapeHtml(data.task)}</p><p><span class="muted">Budget</span> ${number(data.budget)} tokens</p></div>
-        <div><p><span class="muted">Mode</span> ${escapeHtml(data.compilation.mode ?? "aggressive")}</p><p>Retention keeps the full static expansion or reports a budget conflict. Aggressive can omit optional files to fit the budget.</p><p><span class="muted">Status</span></p><p><span class="status">${escapeHtml(data.compilation.status)}</span></p><p><span class="muted">Eligible baseline</span> ${number(data.compilation.inputTokenEstimate)} tokens</p><p><span class="muted">Selected bundle</span> ${outputTokens} tokens</p></div>
+        <div><p><span class="muted">Mode</span> ${escapeHtml(data.compilation.mode ?? "aggressive")}</p><p>Retention keeps the full static expansion or reports a budget conflict. Aggressive can omit optional files to fit the budget.</p><p><span class="muted">Status</span></p><p><span class="status">${escapeHtml(data.compilation.status)}</span></p><p><span class="muted">Eligible baseline</span> ${number(data.compilation.inputTokenEstimate)} tokens</p><p><span class="muted">${conflict ? "Candidate size" : "Selected bundle"}</span> ${outputTokens} tokens</p>${conflict ? "<p>No bundle emitted. CLI exit code 3.</p>" : ""}</div>
       </div>
       <div class="table-wrap"><table><caption>Selected files and evidence roles; source contents are not included.</caption><thead><tr><th scope="col">Path</th><th scope="col">Role</th></tr></thead><tbody>${selectedRows || "<tr><td colspan=\"2\" class=\"muted\">No selected files.</td></tr>"}</tbody></table></div>
       ${dependencyRows ? `<div class="table-wrap"><table><caption>Omitted local dependencies</caption><thead><tr><th scope="col">Selected importer</th><th scope="col">Omitted path</th><th scope="col">Reason</th></tr></thead><tbody>${dependencyRows}</tbody></table></div>` : ""}
