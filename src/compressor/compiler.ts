@@ -39,6 +39,7 @@ export interface UnresolvedContextImport {
 export interface CompileResult {
   product: "ContextWeave";
   command: "compile";
+  indexStatus: RepositoryIndex["indexStatus"];
   status: "ready" | "no_match" | "budget_conflict" | "missing_required" | "sensitive_context" | "invalid_source";
   task: string;
   budget: number;
@@ -247,6 +248,7 @@ export function compileContext(index: RepositoryIndex, options: CompileOptions):
     return {
       product: "ContextWeave",
       command: "compile",
+      indexStatus: index.indexStatus,
       status: "sensitive_context",
       task: taskText,
       budget: options.budget,
@@ -474,6 +476,7 @@ export function compileContext(index: RepositoryIndex, options: CompileOptions):
   const baseResult = {
     product: "ContextWeave" as const,
     command: "compile" as const,
+    indexStatus: index.indexStatus,
     task: taskText,
     budget: options.budget,
     encoding: TOKEN_ENCODING,

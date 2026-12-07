@@ -214,3 +214,24 @@ describe("ContextWeave CLI", () => {
     expect(await readFile(existingPath, "utf8")).toBe("keep this report\n");
   });
 });
+
+it("marks size-limited context incomplete and names the skipped file", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "contextweave-size-"));
+  roots.push(root);
+  await writeFile(path.join(root, "answer.js"), "export function answer() { return 42; }");
+  await writeFile(path.join(root, "large.js"), "//".padEnd(1_000_001, "x"));
+  const args = ["compile", root, "--task", "answer", "--budget", "1000"];
+  const json = capture();
+  expect(await runCli([...args, "--json"], json.output)).toBe(0);
+  expect(JSON.parse(json.stdout[0]!)).toMatchObject({
+    status: "ready",
+    indexStatus: "incomplete",
+    omittedFiles: expect.arrayContaining([{
+      path: "large.js", reason: "source file exceeds the 1 MB indexing limit",
+    }]),
+  });
+  const text = capture();
+  expect(await runCli(args, text.output)).toBe(0);
+  expect(text.stderr.join("\n")).toContain("index incomplete");
+  expect(text.stderr.join("\n")).toContain("large.js: source file exceeds the 1 MB indexing limit");
+});

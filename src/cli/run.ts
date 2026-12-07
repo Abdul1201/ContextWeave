@@ -177,6 +177,13 @@ export async function runCli(args: string[], output: Output = defaultOutput): Pr
     try {
       const index = await indexRepository(parsed.root);
       const result = compileContext(index, parsed.options);
+      if (!parsed.json && index.indexStatus === "incomplete") {
+        output.stderr("ContextWeave index incomplete: files exceeded the indexing limit.");
+        const oversizedPaths = new Set(index.skippedLargeFiles);
+        for (const { path: filePath, reason } of index.fileExclusions) {
+          if (oversizedPaths.has(filePath)) output.stderr(`  omitted ${escapeTerminalControls(filePath)}: ${reason}`);
+        }
+      }
       if (parsed.json) output.stdout(JSON.stringify(result, null, 2));
       else if (result.status === "ready" && result.bundle) {
         output.stderr(`ContextWeave compile ready: input≈${result.inputTokenEstimate}, output=${result.outputTokenEstimate}, reduction=${result.reductionPercentage ?? "n/a"}% (${result.encoding}).`);
@@ -217,6 +224,7 @@ export async function runCli(args: string[], output: Output = defaultOutput): Pr
         product: "ContextWeave",
         command,
         root: index.root,
+        indexStatus: index.indexStatus,
         files: index.files,
          symbols: index.symbols.map(({ normalizedAst: _normalizedAst, astFeatures: _astFeatures, parameterCount: _parameterCount, ...symbol }) => symbol),
         imports: index.imports,
@@ -227,6 +235,9 @@ export async function runCli(args: string[], output: Output = defaultOutput): Pr
       if (json) output.stdout(JSON.stringify(visibleIndex, null, 2));
       else {
         output.stdout(`ContextWeave indexed ${index.files.length} source files.`);
+        if (index.indexStatus === "incomplete") {
+          output.stderr("ContextWeave index incomplete: files exceeded the indexing limit.");
+        }
         for (const symbol of visibleIndex.symbols) {
           output.stdout(`  ${symbol.path}:${symbol.startLine}  ${symbol.signature}`);
         }

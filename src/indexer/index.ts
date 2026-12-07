@@ -61,6 +61,7 @@ export interface FileExclusion {
 
 export interface RepositoryIndex {
   root: string;
+  indexStatus: "complete" | "incomplete";
   files: string[];
   contextFiles: string[];
   /** Source text is retained in memory for local compilation and excluded from CLI serialization. */
@@ -258,5 +259,8 @@ export async function indexRepository(rootPath: string, limitOverrides: Reposito
   issues.sort((left, right) => left.path.localeCompare(right.path) || left.startLine - right.startLine);
   skippedLargeFiles.sort();
   fileExclusions.sort((left, right) => left.path.localeCompare(right.path) || left.reason.localeCompare(right.reason));
-  return { root, files, contextFiles, sourceByPath, contextByPath, symbols, imports, issues, skippedLargeFiles, fileExclusions };
+  return {
+    root, indexStatus: skippedLargeFiles.length ? "incomplete" : "complete",
+    files, contextFiles, sourceByPath, contextByPath, symbols, imports, issues, skippedLargeFiles, fileExclusions,
+  };
 }

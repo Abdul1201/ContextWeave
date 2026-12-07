@@ -55,3 +55,14 @@ describe("parseSource", () => {
     expect(() => parseSource("src/file.py", "pass")).toThrow("Unsupported source extension");
   });
 });
+
+it("preserves Unicode text and line provenance beyond the native default buffer", () => {
+  const source = `// ${"🙂".repeat(16384)}\r\nimport item from "./élan.js";\r\nexport function readItem() { return item; }\r\n`;
+  const parsed = parseSource("large.js", source);
+
+  expect(parsed.issues).toEqual([]);
+  expect(parsed.imports).toEqual([{ kind: "import", specifier: "./élan.js", startLine: 2, endLine: 2 }]);
+  expect(parsed.symbols).toEqual([
+    expect.objectContaining({ name: "readItem", startLine: 3, endLine: 3 }),
+  ]);
+});

@@ -198,7 +198,8 @@ function pushIssues(node: Parser.SyntaxNode, output: ParseIssue[]): void {
 export function parseSource(filePath: string, source: string): ParseResult {
   const parser = new Parser();
   parser.setLanguage(grammarForPath(filePath) as never);
-  const tree = parser.parse(source);
+  // The native UTF-16 input buffer needs room for the source and its terminator.
+  const tree = parser.parse(source, undefined, { bufferSize: source.length + 1 });
   const symbols: ParsedSymbol[] = [];
   const imports: ParsedImport[] = [];
   const issues: ParseIssue[] = [];

@@ -215,3 +215,5 @@
 - `npm pack --dry-run --json` listed 36 package files and excluded the repository `release/` directory. No source fix was needed because the full suite and release checks passed.
 
 Public TypeScript declaration retrieval (2026-12-07) is tracked in the [frozen protocol](../../evidence/public-declarations/protocol.md).
+
+Full-checkout parser verification is tracked in the [release verification plan](../../evidence/public-declarations/full-checkout-plan.md).

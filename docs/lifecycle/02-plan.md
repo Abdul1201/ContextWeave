@@ -47,3 +47,5 @@
 - Benchmark security remediation: add regression tests first; implement terminal-control escaping and capped, Set-based report array validation; rerun full tests/build, benchmark reproduction, demo, package smoke, and diff security review.
 
 Public TypeScript declaration retrieval (2026-12-07) is tracked in the [frozen protocol](../../evidence/public-declarations/protocol.md).
+
+Full-checkout parser verification is tracked in the [release verification plan](../../evidence/public-declarations/full-checkout-plan.md).
