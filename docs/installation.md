@@ -1,0 +1,75 @@
+# ContextWeave installation
+
+## Requirements
+
+- Node.js 22.12 or newer and npm.
+- The checked-in lockfile and the pinned native Tree-sitter packages are used by `npm ci`.
+
+Clean lockfile installs, tests, and builds passed on Windows x64 with Node 22.23.5 and 24.23.0. Other operating systems and architectures are not yet verified.
+
+## Work from a checkout
+
+From the repository root:
+
+```powershell
+npm ci
+npm test
+npm run build
+node dist/cli/index.js --help
+node dist/cli/index.js benchmark examples/fixture --tasks benchmarks/tasks.json --json
+```
+
+The `package.json` allow-list authorizes install scripts only for the pinned esbuild and Tree-sitter packages needed to build native/runtime assets.
+
+## Validate a local package tarball
+
+ContextWeave is not published to npm. To smoke-test a packed release locally, first build the project and create a tarball:
+
+```powershell
+npm run build
+npm pack --pack-destination $env:TEMP\contextweave-pack
+```
+
+In a fresh consumer directory, create a `package.json` like this before installing. npm 11 uses the explicit allow-list for the pinned native dependencies:
+
+```json
+{
+  "name": "contextweave-consumer-smoke",
+  "version": "1.0.0",
+  "private": true,
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "tree-sitter@0.21.1": true,
+    "tree-sitter-javascript@0.21.4": true,
+    "tree-sitter-typescript@0.21.2": true
+  }
+}
+```
+
+Then invoke the installed executable against a repository path:
+
+```powershell
+npm install "$env:TEMP\contextweave-pack\contextweave-0.1.0.tgz"
+$repositoryPath = 'C:\path\to\repository'
+.\node_modules\.bin\contextweave.cmd index $repositoryPath --json
+$taskManifest = 'C:\path\to\tasks.json'
+$reportPath = Join-Path $env:TEMP 'contextweave-benchmark.json'
+.\node_modules\.bin\contextweave.cmd benchmark $repositoryPath --tasks $taskManifest --out $reportPath --json
+```
+
+The local tarball install, `index`, and `benchmark` commands were smoke-tested in a fresh temporary consumer on Windows x64. The benchmark smoke used the checked-in task manifest and wrote its report outside the analyzed fixture. Registry publication, global installation, and remote consumer environments remain unverified.
+
+### Latest local tarball evidence
+
+On Node 22.23.5, `npm pack --pack-destination <temp>` created `contextweave-0.1.0.tgz` (SHA-256 `bc0389d1135471a704da42408e88a1e3cc0a5b2ea9f2a5761d54c75fe8f6e00b`). The 36-file archive contains both CLI and MCP runtime output, and excludes `src/` and `tests/`. A fresh consumer installed 12 packages with zero reported vulnerabilities; the installed CLI indexed the fixture (7 files) and emitted a 3-case benchmark with digest `d8dc40d08909903f1d9e4fd7ca7a86fc65fda38549683ecb8acd8b57fd4741ae`. A separate client smoke against the installed MCP entrypoint compiled the p-limit task with both required source files (1,465 tokens). This is local tarball evidence; the package is not published.
+
+## Run the local MCP server
+
+After `npm run build`, the read-only stdio server can be started with `npm run mcp`. It exposes `compile_context` and keeps stdout reserved for MCP JSON-RPC. For a Codex CLI user configuration, register the built entrypoint with:
+
+```powershell
+codex mcp add contextweave -- node 'D:\path\to\ContextWeave\dist\mcp\index.js'
+codex mcp list
+```
+
+Restart the Codex host if its current session does not reload MCP configuration. The tool accepts an explicitly authorized local repository path, task, positive token budget, and optional required paths. It uses the same bounded indexer as the CLI and does not execute source files or call a model provider. The protocol smoke is automated; real Codex invocation status is recorded separately in the lifecycle verification notes.
