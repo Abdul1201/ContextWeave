@@ -42,3 +42,5 @@
 - 2026-12-07 22:46 +05:30 | Verify | Public declaration retrieval | High recommended for metadata resolution and budget accounting; model and effective effort unobserved | Red regression then 70 passing tests; build, Ky, fixture benchmark and installed CLI/MCP verified; post-fix trial requested medium.
 
 - 2026-12-07 22:55 +05:30 | Verify and Ship | Full-checkout parser fix and local rc.2 handoff | High recommended for native input diagnosis and provenance; model and effort unobserved | Threshold and red test reproduced; 72 tests and build passed; installed CLI/MCP and benchmark parity verified.
+
+- 2026-12-07 22:57 +05:30 | Document and Ship | Link the RC2 judge handoff from the tagged Evidence Pack | Low/Fast recommended for documentation, High recommended for artifact parity; model and effort unobserved | Local tarball SHA-256, package version and source ancestry verified.

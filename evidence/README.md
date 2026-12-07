@@ -2,6 +2,11 @@
 
 Prepared 2026-12-07 for the one-month Build with Codex challenge. This index links the project's stage records and reproducible artifacts. The public source repository is [Abdul1201/ContextWeave](https://github.com/Abdul1201/ContextWeave); challenge-form submission and any judge score are unverified.
 
+## Release handoff for v0.1.1-rc.2
+
+The installed RC2 CLI and MCP indexed the complete p-map v7.0.8 checkout and emitted the same three-file bundle at 4,075 estimated tokens under a 16,000-token ceiling. Start with the [RC2 judge handoff](public-declarations/rc2-handoff.md) for the install commands, full-checkout comparison, and earlier scoped Codex patch evidence. The Ky walkthrough below remains available as a separate study.
+
+
 ## Start here in two minutes
 
 1. **0:00–0:25** — A developer needs enough context to change Ky's custom JSON parser without carrying the whole repository. Start with the documented requirement and the two affected production files. [Developer need and test](ky-study/README.md#developer-need-and-acceptance)
