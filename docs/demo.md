@@ -44,3 +44,5 @@ The 8,000-token run emits 7,075 tokens and exposes the missing local import from
 - **What reuse did it find?** Exact and structural Tree-sitter candidate pairs with source locations and scores.
 - **What context fit the budget?** The compiler reports actual serialized tokens, selected file roles, missing required paths, and omissions.
 - **Can a judge reproduce it?** Yes, from the lockfile and fixture task manifest; repeated benchmark output carries a stable content digest.
+
+For the separately versioned local declaration-retrieval candidate, see the [rc.2 judge handoff](../evidence/public-declarations/rc2-handoff.md).

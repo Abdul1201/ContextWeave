@@ -1,0 +1,22 @@
+{
+  "declarationProvenance": null,
+  "operations": [
+    {
+      "diagnostic": "ContextWeave: index requires one repository path. Run contextweave --help.",
+      "command": "contextweave index <checkout> --json",
+      "exitCode": 2
+    },
+    {
+      "diagnostic": "ContextWeave: Invalid argument",
+      "command": "contextweave compile <checkout> --task pMapIterable --budget 16000 --json",
+      "exitCode": 1
+    }
+  ],
+  "version": "0.1.1-rc.1",
+  "selectedFiles": null,
+  "revision": "bc8380d3097926eb89c9dc96a94bf0d4ddc4bc03",
+  "node": "v24.22.3",
+  "omissions": null,
+  "indexStatus": "failed",
+  "outputTokenEstimate": null
+}

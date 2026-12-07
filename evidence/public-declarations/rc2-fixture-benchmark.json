@@ -1,0 +1,878 @@
+{
+  "product": "ContextWeave",
+  "schemaVersion": 2,
+  "fixture": "examples/fixture",
+  "encoding": "cl100k_base",
+  "tokenBudget": 100000,
+  "cases": [
+    {
+      "id": "format-title",
+      "task": "formatTitle",
+      "requiredPaths": [
+        "src/format.js",
+        "src/shared.js",
+        "tests/shared.test.js"
+      ],
+      "measurements": [
+        {
+          "strategy": "repository_baseline",
+          "status": "ready",
+          "inputTokens": 1829,
+          "outputTokens": 1829,
+          "reductionPercentage": 0,
+          "selectedFiles": [
+            {
+              "path": "src/format.js",
+              "roles": [
+                "eligible repository context"
+              ],
+              "matchedTerms": [],
+              "relevanceScore": 0
+            },
+            {
+              "path": "src/legacy.js",
+              "roles": [
+                "eligible repository context"
+              ],
+              "matchedTerms": [],
+              "relevanceScore": 0
+            },
+            {
+              "path": "src/reporting.js",
+              "roles": [
+                "eligible repository context"
+              ],
+              "matchedTerms": [],
+              "relevanceScore": 0
+            },
+            {
+              "path": "src/shared.js",
+              "roles": [
+                "eligible repository context"
+              ],
+              "matchedTerms": [],
+              "relevanceScore": 0
+            },
+            {
+              "path": "tests/shared.test.js",
+              "roles": [
+                "eligible repository context"
+              ],
+              "matchedTerms": [],
+              "relevanceScore": 0
+            },
+            {
+              "path": "third-party/p-limit/index.js",
+              "roles": [
+                "eligible repository context"
+              ],
+              "matchedTerms": [],
+              "relevanceScore": 0
+            },
+            {
+              "path": "third-party/yocto-queue/index.js",
+              "roles": [
+                "eligible repository context"
+              ],
+              "matchedTerms": [],
+              "relevanceScore": 0
+            }
+          ],
+          "omittedFiles": [
+            {
+              "path": ".gitignore",
+              "reason": "unsupported file type"
+            },
+            {
+              "path": "notes.md",
+              "reason": "unsupported file type"
+            },
+            {
+              "path": "third-party/ATTRIBUTION.md",
+              "reason": "unsupported file type"
+            },
+            {
+              "path": "third-party/p-limit/LICENSE",
+              "reason": "unsupported file type"
+            },
+            {
+              "path": "third-party/yocto-queue/LICENSE",
+              "reason": "unsupported file type"
+            }
+          ],
+          "requiredContext": {
+            "requiredPaths": [
+              "src/format.js",
+              "src/shared.js",
+              "tests/shared.test.js"
+            ],
+            "retainedPaths": [
+              "src/format.js",
+              "src/shared.js",
+              "tests/shared.test.js"
+            ],
+            "missingPaths": [],
+            "retentionPercentage": 100
+          },
+          "latency": {
+            "sampleCount": 5,
+            "medianMs": 11.94,
+            "minMs": 10.56,
+            "maxMs": 16.65
+          },
+          "bundleSha256": "0c31dc5f2e5004e58ac94ca430a6b395f62d975bd33266e61c20130c313377b8"
+        },
+        {
+          "strategy": "task_only",
+          "status": "ready",
+          "inputTokens": 1829,
+          "outputTokens": 78,
+          "reductionPercentage": 95.74,
+          "selectedFiles": [
+            {
+              "path": "src/format.js",
+              "roles": [
+                "task_match"
+              ],
+              "matchedTerms": [
+                "formattitle"
+              ],
+              "relevanceScore": 5
+            }
+          ],
+          "omittedFiles": [
+            {
+              "path": ".gitignore",
+              "reason": "unsupported file type"
+            },
+            {
+              "path": "notes.md",
+              "reason": "unsupported file type"
+            },
+            {
+              "path": "src/legacy.js",
+              "reason": "not selected by task retrieval"
+            },
+            {
+              "path": "src/reporting.js",
+              "reason": "not selected by task retrieval"
+            },
+            {
+              "path": "src/shared.js",
+              "reason": "not selected by task retrieval"
+            },
+            {
+              "path": "tests/shared.test.js",
+              "reason": "not selected by task retrieval"
+            },
+            {
+              "path": "third-party/ATTRIBUTION.md",
+              "reason": "unsupported file type"
+            },
+            {
+              "path": "third-party/p-limit/index.js",
+              "reason": "not selected by task retrieval"
+            },
+            {
+              "path": "third-party/p-limit/LICENSE",
+              "reason": "unsupported file type"
+            },
+            {
+              "path": "third-party/yocto-queue/index.js",
+              "reason": "not selected by task retrieval"
+            },
+            {
+              "path": "third-party/yocto-queue/LICENSE",
+              "reason": "unsupported file type"
+            }
+          ],
+          "requiredContext": {
+            "requiredPaths": [
+              "src/format.js",
+              "src/shared.js",
+              "tests/shared.test.js"
+            ],
+            "retainedPaths": [
+              "src/format.js"
+            ],
+            "missingPaths": [
+              "src/shared.js",
+              "tests/shared.test.js"
+            ],
+            "retentionPercentage": 33.33
+          },
+          "latency": {
+            "sampleCount": 5,
+            "medianMs": 6.9,
+            "minMs": 6.01,
+            "maxMs": 10.99
+          },
+          "bundleSha256": "383aec85f7fc6e941fd0b84a0af8ff2acce23635fc7458839b3ce0d98d736f47"
+        },
+        {
+          "strategy": "expanded",
+          "status": "ready",
+          "inputTokens": 1829,
+          "outputTokens": 166,
+          "reductionPercentage": 90.92,
+          "selectedFiles": [
+            {
+              "path": "src/format.js",
+              "roles": [
+                "task_match"
+              ],
+              "matchedTerms": [
+                "formattitle"
+              ],
+              "relevanceScore": 5
+            },
+            {
+              "path": "src/shared.js",
+              "roles": [
+                "dependency"
+              ],
+              "matchedTerms": [],
+              "relevanceScore": 0
+            },
+            {
+              "path": "tests/shared.test.js",
+              "roles": [
+                "related_test"
+              ],
+              "matchedTerms": [],
+              "relevanceScore": 0
+            }
+          ],
+          "omittedFiles": [
+            {
+              "path": ".gitignore",
+              "reason": "unsupported file type"
+            },
+            {
+              "path": "notes.md",
+              "reason": "unsupported file type"
+            },
+            {
+              "path": "src/legacy.js",
+              "reason": "not selected by task retrieval"
+            },
+            {
+              "path": "src/reporting.js",
+              "reason": "not selected by task retrieval"
+            },
+            {
+              "path": "third-party/ATTRIBUTION.md",
+              "reason": "unsupported file type"
+            },
+            {
+              "path": "third-party/p-limit/index.js",
+              "reason": "not selected by task retrieval"
+            },
+            {
+              "path": "third-party/p-limit/LICENSE",
+              "reason": "unsupported file type"
+            },
+            {
+              "path": "third-party/yocto-queue/index.js",
+              "reason": "not selected by task retrieval"
+            },
+            {
+              "path": "third-party/yocto-queue/LICENSE",
+              "reason": "unsupported file type"
+            }
+          ],
+          "requiredContext": {
+            "requiredPaths": [
+              "src/format.js",
+              "src/shared.js",
+              "tests/shared.test.js"
+            ],
+            "retainedPaths": [
+              "src/format.js",
+              "src/shared.js",
+              "tests/shared.test.js"
+            ],
+            "missingPaths": [],
+            "retentionPercentage": 100
+          },
+          "latency": {
+            "sampleCount": 5,
+            "medianMs": 5.68,
+            "minMs": 5.28,
+            "maxMs": 6.5
+          },
+          "bundleSha256": "d6a897470f5f958d7abee05dfd51d064994de7b7ac38d6fcc3bf5ce24f01ae68"
+        }
+      ]
+    },
+    {
+      "id": "report-category",
+      "task": "summarizeCategory",
+      "requiredPaths": [
+        "src/reporting.js"
+      ],
+      "measurements": [
+        {
+          "strategy": "repository_baseline",
+          "status": "ready",
+          "inputTokens": 1831,
+          "outputTokens": 1831,
+          "reductionPercentage": 0,
+          "selectedFiles": [
+            {
+              "path": "src/format.js",
+              "roles": [
+                "eligible repository context"
+              ],
+              "matchedTerms": [],
+              "relevanceScore": 0
+            },
+            {
+              "path": "src/legacy.js",
+              "roles": [
+                "eligible repository context"
+              ],
+              "matchedTerms": [],
+              "relevanceScore": 0
+            },
+            {
+              "path": "src/reporting.js",
+              "roles": [
+                "eligible repository context"
+              ],
+              "matchedTerms": [],
+              "relevanceScore": 0
+            },
+            {
+              "path": "src/shared.js",
+              "roles": [
+                "eligible repository context"
+              ],
+              "matchedTerms": [],
+              "relevanceScore": 0
+            },
+            {
+              "path": "tests/shared.test.js",
+              "roles": [
+                "eligible repository context"
+              ],
+              "matchedTerms": [],
+              "relevanceScore": 0
+            },
+            {
+              "path": "third-party/p-limit/index.js",
+              "roles": [
+                "eligible repository context"
+              ],
+              "matchedTerms": [],
+              "relevanceScore": 0
+            },
+            {
+              "path": "third-party/yocto-queue/index.js",
+              "roles": [
+                "eligible repository context"
+              ],
+              "matchedTerms": [],
+              "relevanceScore": 0
+            }
+          ],
+          "omittedFiles": [
+            {
+              "path": ".gitignore",
+              "reason": "unsupported file type"
+            },
+            {
+              "path": "notes.md",
+              "reason": "unsupported file type"
+            },
+            {
+              "path": "third-party/ATTRIBUTION.md",
+              "reason": "unsupported file type"
+            },
+            {
+              "path": "third-party/p-limit/LICENSE",
+              "reason": "unsupported file type"
+            },
+            {
+              "path": "third-party/yocto-queue/LICENSE",
+              "reason": "unsupported file type"
+            }
+          ],
+          "requiredContext": {
+            "requiredPaths": [
+              "src/reporting.js"
+            ],
+            "retainedPaths": [
+              "src/reporting.js"
+            ],
+            "missingPaths": [],
+            "retentionPercentage": 100
+          },
+          "latency": {
+            "sampleCount": 5,
+            "medianMs": 9.62,
+            "minMs": 9.4,
+            "maxMs": 10.78
+          },
+          "bundleSha256": "b101f2c6eb2820128f38d9fcfbf324e2e267714808ad72b5660eebfbc592c177"
+        },
+        {
+          "strategy": "task_only",
+          "status": "ready",
+          "inputTokens": 1831,
+          "outputTokens": 210,
+          "reductionPercentage": 88.53,
+          "selectedFiles": [
+            {
+              "path": "src/reporting.js",
+              "roles": [
+                "task_match"
+              ],
+              "matchedTerms": [
+                "summarizecategory"
+              ],
+              "relevanceScore": 5
+            }
+          ],
+          "omittedFiles": [
+            {
+              "path": ".gitignore",
+              "reason": "unsupported file type"
+            },
+            {
+              "path": "notes.md",
+              "reason": "unsupported file type"
+            },
+            {
+              "path": "src/format.js",
+              "reason": "not selected by task retrieval"
+            },
+            {
+              "path": "src/legacy.js",
+              "reason": "not selected by task retrieval"
+            },
+            {
+              "path": "src/shared.js",
+              "reason": "not selected by task retrieval"
+            },
+            {
+              "path": "tests/shared.test.js",
+              "reason": "not selected by task retrieval"
+            },
+            {
+              "path": "third-party/ATTRIBUTION.md",
+              "reason": "unsupported file type"
+            },
+            {
+              "path": "third-party/p-limit/index.js",
+              "reason": "not selected by task retrieval"
+            },
+            {
+              "path": "third-party/p-limit/LICENSE",
+              "reason": "unsupported file type"
+            },
+            {
+              "path": "third-party/yocto-queue/index.js",
+              "reason": "not selected by task retrieval"
+            },
+            {
+              "path": "third-party/yocto-queue/LICENSE",
+              "reason": "unsupported file type"
+            }
+          ],
+          "requiredContext": {
+            "requiredPaths": [
+              "src/reporting.js"
+            ],
+            "retainedPaths": [
+              "src/reporting.js"
+            ],
+            "missingPaths": [],
+            "retentionPercentage": 100
+          },
+          "latency": {
+            "sampleCount": 5,
+            "medianMs": 6.06,
+            "minMs": 5.61,
+            "maxMs": 6.98
+          },
+          "bundleSha256": "bb6fbc2a955101d33745f4c469e2619b8eb4ecf801eb6910ed87697c5937d229"
+        },
+        {
+          "strategy": "expanded",
+          "status": "ready",
+          "inputTokens": 1831,
+          "outputTokens": 210,
+          "reductionPercentage": 88.53,
+          "selectedFiles": [
+            {
+              "path": "src/reporting.js",
+              "roles": [
+                "task_match"
+              ],
+              "matchedTerms": [
+                "summarizecategory"
+              ],
+              "relevanceScore": 5
+            }
+          ],
+          "omittedFiles": [
+            {
+              "path": ".gitignore",
+              "reason": "unsupported file type"
+            },
+            {
+              "path": "notes.md",
+              "reason": "unsupported file type"
+            },
+            {
+              "path": "src/format.js",
+              "reason": "not selected by task retrieval"
+            },
+            {
+              "path": "src/legacy.js",
+              "reason": "not selected by task retrieval"
+            },
+            {
+              "path": "src/shared.js",
+              "reason": "not selected by task retrieval"
+            },
+            {
+              "path": "tests/shared.test.js",
+              "reason": "not selected by task retrieval"
+            },
+            {
+              "path": "third-party/ATTRIBUTION.md",
+              "reason": "unsupported file type"
+            },
+            {
+              "path": "third-party/p-limit/index.js",
+              "reason": "not selected by task retrieval"
+            },
+            {
+              "path": "third-party/p-limit/LICENSE",
+              "reason": "unsupported file type"
+            },
+            {
+              "path": "third-party/yocto-queue/index.js",
+              "reason": "not selected by task retrieval"
+            },
+            {
+              "path": "third-party/yocto-queue/LICENSE",
+              "reason": "unsupported file type"
+            }
+          ],
+          "requiredContext": {
+            "requiredPaths": [
+              "src/reporting.js"
+            ],
+            "retainedPaths": [
+              "src/reporting.js"
+            ],
+            "missingPaths": [],
+            "retentionPercentage": 100
+          },
+          "latency": {
+            "sampleCount": 5,
+            "medianMs": 6.07,
+            "minMs": 5.48,
+            "maxMs": 6.73
+          },
+          "bundleSha256": "bb6fbc2a955101d33745f4c469e2619b8eb4ecf801eb6910ed87697c5937d229"
+        }
+      ]
+    },
+    {
+      "id": "p-limit-real-world",
+      "task": "pLimit concurrency",
+      "requiredPaths": [
+        "third-party/p-limit/index.js",
+        "third-party/yocto-queue/index.js"
+      ],
+      "measurements": [
+        {
+          "strategy": "repository_baseline",
+          "status": "ready",
+          "inputTokens": 1830,
+          "outputTokens": 1830,
+          "reductionPercentage": 0,
+          "selectedFiles": [
+            {
+              "path": "src/format.js",
+              "roles": [
+                "eligible repository context"
+              ],
+              "matchedTerms": [],
+              "relevanceScore": 0
+            },
+            {
+              "path": "src/legacy.js",
+              "roles": [
+                "eligible repository context"
+              ],
+              "matchedTerms": [],
+              "relevanceScore": 0
+            },
+            {
+              "path": "src/reporting.js",
+              "roles": [
+                "eligible repository context"
+              ],
+              "matchedTerms": [],
+              "relevanceScore": 0
+            },
+            {
+              "path": "src/shared.js",
+              "roles": [
+                "eligible repository context"
+              ],
+              "matchedTerms": [],
+              "relevanceScore": 0
+            },
+            {
+              "path": "tests/shared.test.js",
+              "roles": [
+                "eligible repository context"
+              ],
+              "matchedTerms": [],
+              "relevanceScore": 0
+            },
+            {
+              "path": "third-party/p-limit/index.js",
+              "roles": [
+                "eligible repository context"
+              ],
+              "matchedTerms": [],
+              "relevanceScore": 0
+            },
+            {
+              "path": "third-party/yocto-queue/index.js",
+              "roles": [
+                "eligible repository context"
+              ],
+              "matchedTerms": [],
+              "relevanceScore": 0
+            }
+          ],
+          "omittedFiles": [
+            {
+              "path": ".gitignore",
+              "reason": "unsupported file type"
+            },
+            {
+              "path": "notes.md",
+              "reason": "unsupported file type"
+            },
+            {
+              "path": "third-party/ATTRIBUTION.md",
+              "reason": "unsupported file type"
+            },
+            {
+              "path": "third-party/p-limit/LICENSE",
+              "reason": "unsupported file type"
+            },
+            {
+              "path": "third-party/yocto-queue/LICENSE",
+              "reason": "unsupported file type"
+            }
+          ],
+          "requiredContext": {
+            "requiredPaths": [
+              "third-party/p-limit/index.js",
+              "third-party/yocto-queue/index.js"
+            ],
+            "retainedPaths": [
+              "third-party/p-limit/index.js",
+              "third-party/yocto-queue/index.js"
+            ],
+            "missingPaths": [],
+            "retentionPercentage": 100
+          },
+          "latency": {
+            "sampleCount": 5,
+            "medianMs": 10.16,
+            "minMs": 9.97,
+            "maxMs": 14.7
+          },
+          "bundleSha256": "dd21ab9aa078e94206c67cc9bb6476ead251c456ac2ea5adb52d1ce2a533e5dd"
+        },
+        {
+          "strategy": "task_only",
+          "status": "ready",
+          "inputTokens": 1830,
+          "outputTokens": 990,
+          "reductionPercentage": 45.9,
+          "selectedFiles": [
+            {
+              "path": "third-party/p-limit/index.js",
+              "roles": [
+                "task_match"
+              ],
+              "matchedTerms": [
+                "concurrency",
+                "plimit"
+              ],
+              "relevanceScore": 5
+            }
+          ],
+          "omittedFiles": [
+            {
+              "path": ".gitignore",
+              "reason": "unsupported file type"
+            },
+            {
+              "path": "notes.md",
+              "reason": "unsupported file type"
+            },
+            {
+              "path": "src/format.js",
+              "reason": "not selected by task retrieval"
+            },
+            {
+              "path": "src/legacy.js",
+              "reason": "not selected by task retrieval"
+            },
+            {
+              "path": "src/reporting.js",
+              "reason": "not selected by task retrieval"
+            },
+            {
+              "path": "src/shared.js",
+              "reason": "not selected by task retrieval"
+            },
+            {
+              "path": "tests/shared.test.js",
+              "reason": "not selected by task retrieval"
+            },
+            {
+              "path": "third-party/ATTRIBUTION.md",
+              "reason": "unsupported file type"
+            },
+            {
+              "path": "third-party/p-limit/LICENSE",
+              "reason": "unsupported file type"
+            },
+            {
+              "path": "third-party/yocto-queue/index.js",
+              "reason": "not selected by task retrieval"
+            },
+            {
+              "path": "third-party/yocto-queue/LICENSE",
+              "reason": "unsupported file type"
+            }
+          ],
+          "requiredContext": {
+            "requiredPaths": [
+              "third-party/p-limit/index.js",
+              "third-party/yocto-queue/index.js"
+            ],
+            "retainedPaths": [
+              "third-party/p-limit/index.js"
+            ],
+            "missingPaths": [
+              "third-party/yocto-queue/index.js"
+            ],
+            "retentionPercentage": 50
+          },
+          "latency": {
+            "sampleCount": 5,
+            "medianMs": 10.05,
+            "minMs": 8.19,
+            "maxMs": 15.36
+          },
+          "bundleSha256": "89c62f950c0f3bc291a7ebf9b364c389c7c2799ad59b5a547043b581c1927577"
+        },
+        {
+          "strategy": "expanded",
+          "status": "ready",
+          "inputTokens": 1830,
+          "outputTokens": 1470,
+          "reductionPercentage": 19.67,
+          "selectedFiles": [
+            {
+              "path": "third-party/p-limit/index.js",
+              "roles": [
+                "task_match"
+              ],
+              "matchedTerms": [
+                "concurrency",
+                "plimit"
+              ],
+              "relevanceScore": 5
+            },
+            {
+              "path": "third-party/yocto-queue/index.js",
+              "roles": [
+                "dependency"
+              ],
+              "matchedTerms": [],
+              "relevanceScore": 0
+            }
+          ],
+          "omittedFiles": [
+            {
+              "path": ".gitignore",
+              "reason": "unsupported file type"
+            },
+            {
+              "path": "notes.md",
+              "reason": "unsupported file type"
+            },
+            {
+              "path": "src/format.js",
+              "reason": "not selected by task retrieval"
+            },
+            {
+              "path": "src/legacy.js",
+              "reason": "not selected by task retrieval"
+            },
+            {
+              "path": "src/reporting.js",
+              "reason": "not selected by task retrieval"
+            },
+            {
+              "path": "src/shared.js",
+              "reason": "not selected by task retrieval"
+            },
+            {
+              "path": "tests/shared.test.js",
+              "reason": "not selected by task retrieval"
+            },
+            {
+              "path": "third-party/ATTRIBUTION.md",
+              "reason": "unsupported file type"
+            },
+            {
+              "path": "third-party/p-limit/LICENSE",
+              "reason": "unsupported file type"
+            },
+            {
+              "path": "third-party/yocto-queue/LICENSE",
+              "reason": "unsupported file type"
+            }
+          ],
+          "requiredContext": {
+            "requiredPaths": [
+              "third-party/p-limit/index.js",
+              "third-party/yocto-queue/index.js"
+            ],
+            "retainedPaths": [
+              "third-party/p-limit/index.js",
+              "third-party/yocto-queue/index.js"
+            ],
+            "missingPaths": [],
+            "retentionPercentage": 100
+          },
+          "latency": {
+            "sampleCount": 5,
+            "medianMs": 9.03,
+            "minMs": 8.75,
+            "maxMs": 9.29
+          },
+          "bundleSha256": "df1dfeb5e503072065ee0051705283db982400acaaef8ba4cf3b8302ee01f634"
+        }
+      ]
+    }
+  ],
+  "reproducibilitySha256": "5a71fafa73b80b0b39c076efab07c8cb3c9f246fa15aa41af5502aa33770468e"
+}
