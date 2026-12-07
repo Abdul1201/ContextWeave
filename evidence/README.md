@@ -2,6 +2,25 @@
 
 Prepared 2026-12-07 for the one-month Build with Codex challenge. This index links the project's stage records and reproducible artifacts. The public source repository is [Abdul1201/ContextWeave](https://github.com/Abdul1201/ContextWeave); challenge-form submission and any judge score are unverified.
 
+## Start here in two minutes
+
+1. **0:00–0:25** — A developer needs enough context to change Ky's custom JSON parser without carrying the whole repository. Start with the documented requirement and the two affected production files. [Developer need and test](ky-study/README.md#developer-need-and-acceptance)
+2. **0:25–0:50** — See the recorded `compile_context` call, the import path it followed, and the separate coding trials. Both patches passed after equal access to the files needed for editing. [MCP request and provenance](ky-study/README.md#retrieval-and-provenance)
+3. **0:50–1:20** — On Ky v1.7.5 `parseJson`, v0.1.0 conflicted at 16,000 tokens. The candidate emitted 15,898 estimated tokens with both evaluated files. At 40,000, it reduced the bundle from 34,619 to 16,991 tokens (50.9%). At 8,000, it emitted 7,075 tokens with one evaluated file and reported 14 omitted local import edges. [Full retrieval matrix](ky-study/follow-up.md#measured-trade-off)
+4. **1:20–2:00** — Install the prerelease tarball, show the 16,000-token result, then show the omitted import at 8,000. [Installed demo commands](../docs/demo.md#candidate-demo-using-the-installed-cli) · [GitHub prerelease](https://github.com/Abdul1201/ContextWeave/releases/tag/v0.1.1-rc.1)
+
+## Rubric and primary evidence
+
+The weights below are from the [official challenge rubric](https://www.geeksforgeeks.org/build-with-codex-access-code).
+
+| Criterion | Weight | Primary evidence |
+|---|---:|---|
+| Lifecycle Coverage and Depth | 30 | [Follow-up protocol](ky-study/follow-up-protocol.md) links the bounded task to a selection decision, four budgets and an independent second task. [Release handoff](ky-study/local-release.md) records the implementation revision and verification pipeline. |
+| Codex Capability Use and Fit | 25 | [Ky coding comparison](ky-study/README.md) links the real MCP request, retrieved paths, two Codex patches, and grading results. It records the blocked editing attempt and output-only fallback. |
+| Model and Reasoning-Effort Discipline | 20 | [Frozen protocol](ky-study/protocol.md) records why the coding task used medium effort and routine documentation suited lower effort. [Attempt history](ky-study/README.md#model-settings-and-attempts) distinguishes requests from runtime evidence. |
+| Working Result and Engineering Craft | 15 | [Packaged verification](ky-study/local-release.md#artifact-and-verification) records the tested source revision, installed CLI/MCP parity, fixture digest, and the dashboard's omitted import. [Release-branch Actions](https://github.com/Abdul1201/ContextWeave/actions?query=branch%3Arelease%2Fv0.1.1-rc.1) shows the revision each run tested. |
+| Problem Worth Solving and Originality | 10 | [Ky evidence](ky-study/README.md#external-comparison) compares task-only retrieval and pinned Repomix packing on the same snapshot. The coding trial measures a separate outcome under equal fallback access. |
+
 ## Eight lifecycle stages
 
 | Stage | Evidence |
@@ -23,7 +42,7 @@ Prepared 2026-12-07 for the one-month Build with Codex challenge. This index lin
 
 - [Ky coding comparison](ky-study/README.md) with the frozen protocol, Codex transcripts, saved patches and grading commands that require no model call
 - [Ky retrieval follow-up](ky-study/follow-up.md) with a release-to-candidate comparison at four budgets, exact selection attribution, and reproduction instructions
-- [Local 0.1.1-rc.1 handoff](ky-study/local-release.md) with checksum, installed CLI and MCP parity, dashboard verification, and submission copy
+- [0.1.1-rc.1 judge handoff](ky-study/local-release.md) with checksum, installed CLI and MCP parity, dashboard verification, and submission copy
 
 - [Two-minute demo and judge questions](../docs/demo.md)
 - [Benchmark method, strategy results, task manifests, and stable content digest](../docs/benchmarks.md) and [`benchmarks/results/contextweave-fixture.json`](../benchmarks/results/contextweave-fixture.json)
@@ -38,6 +57,6 @@ MCP protocol-level smoke and a real Codex CLI invocation are separate verificati
 
 ## Submission readiness
 
-- Public repository: [Abdul1201/ContextWeave](https://github.com/Abdul1201/ContextWeave). The judge-facing handoff is published in commit [`57f1e1c`](https://github.com/Abdul1201/ContextWeave/commit/57f1e1cb6698a35171b1d19d1f0c61542cdb543c); its GitHub Actions run [47829213715](https://github.com/Abdul1201/ContextWeave/actions/runs/47829213715) completed successfully.
-- Runnable release: [`contextweave-0.1.0.tgz`](https://raw.githubusercontent.com/Abdul1201/ContextWeave/main/release/contextweave-0.1.0.tgz), SHA-256 `bc0389d1135471a704da42408e88a1e3cc0a5b2ea9f2a5761d54c75fe8f6e00b`. Fresh-consumer CLI/MCP checks are recorded in the installation and lifecycle docs. It is a GitHub-hosted tarball, not an npm registry publication.
+- Public repository [Abdul1201/ContextWeave](https://github.com/Abdul1201/ContextWeave) and [release-pinned Evidence Pack](https://github.com/Abdul1201/ContextWeave/blob/v0.1.1-rc.1/evidence/README.md).
+- Runnable prerelease [tarball](https://github.com/Abdul1201/ContextWeave/releases/download/v0.1.1-rc.1/contextweave-0.1.1-rc.1.tgz) and [checksums](https://github.com/Abdul1201/ContextWeave/releases/download/v0.1.1-rc.1/SHA256SUMS). See the [handoff](ky-study/local-release.md) for the package source and installed verification.
 - The official [submission form](https://docs.google.com/forms/d/e/1FAIpQLScmhNGybHj5MBDIqfYy_u_bZWBR7xec9_VbiInaSVbRYESVjg/viewform) lists required email, name, Codex account email, workshop attendance date, project title, repository, Evidence Pack, and live/runnable release fields. The participant and workshop values were not supplied; the form has not been submitted. The invite-specific session date, slot, joining link, and exact five checkpoint names are unavailable. The judge score remains unverified; no 100/100 prediction is made.

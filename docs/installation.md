@@ -78,7 +78,7 @@ The tarball was again 36 files with SHA-256 `bc0389d1135471a704da42408e88a1e3cc0
 
 ## Local release candidate
 
-The candidate is `contextweave@0.1.1-rc.1`. Give a fresh consumer the `allowScripts` configuration shown above, then install the actual candidate tarball and invoke the installed Windows shim:
+The candidate is `contextweave@0.1.1-rc.1`. Download the [GitHub Release tarball](https://github.com/Abdul1201/ContextWeave/releases/download/v0.1.1-rc.1/contextweave-0.1.1-rc.1.tgz) and [SHA256SUMS](https://github.com/Abdul1201/ContextWeave/releases/download/v0.1.1-rc.1/SHA256SUMS). Compare the downloaded file's SHA-256 with the checksum before installing. Give a fresh consumer the `allowScripts` configuration shown above, then install the tarball and invoke the installed Windows shim:
 
 ```powershell
 npm install $candidateTarball

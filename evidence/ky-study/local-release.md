@@ -1,6 +1,8 @@
-# ContextWeave 0.1.1-rc.1 local release handoff
+# ContextWeave 0.1.1-rc.1 judge handoff
 
 Built from `244932758eaa350a5e9dadc672d3dd98a2cd1669` on local branch `release/v0.1.1-rc.1`. The branch contains tested compiler commit `fa1511b2c8112735a8b616c0e93c37c1869e6283` and benchmark evidence commit `054c02edbd7b3e6ab8a597e1b4cc89a3c45f83e5`. Verification used Windows x64, Node `v24.22.3`, npm `11.21.3`, and Ky v1.7.5 pinned to `f9a9f3889752d033f06335868fc44877fca04953`.
+
+Use the [GitHub prerelease](https://github.com/Abdul1201/ContextWeave/releases/tag/v0.1.1-rc.1), [runnable tarball](https://github.com/Abdul1201/ContextWeave/releases/download/v0.1.1-rc.1/contextweave-0.1.1-rc.1.tgz), and [SHA256SUMS](https://github.com/Abdul1201/ContextWeave/releases/download/v0.1.1-rc.1/SHA256SUMS). The release notes record the handoff commit and link its CI separately from package source verification.
 
 ## Artifact and verification
 
@@ -31,9 +33,6 @@ node evidence/ky-study/verify-package.mjs $consumerDirectory $kyCheckout
 
 See the [full two-task, four-budget matrix](follow-up.md) and [original coding study](README.md).
 
-## Publication checklist
+## Submission links
 
-- Existing runnable URL in the submission form and public docs: [v0.1.0 tarball](https://raw.githubusercontent.com/Abdul1201/ContextWeave/main/release/contextweave-0.1.0.tgz). After approval, add the candidate to the same repository directory and replace the form's runnable URL with `https://raw.githubusercontent.com/Abdul1201/ContextWeave/main/release/contextweave-0.1.1-rc.1.tgz`.
-- Add the candidate's entry to the [public checksum manifest](https://raw.githubusercontent.com/Abdul1201/ContextWeave/main/release/SHA256SUMS), retaining the v0.1.0 entry.
-- Refresh the release references at the [repository README](https://github.com/Abdul1201/ContextWeave/blob/main/README.md), [installation guide](https://github.com/Abdul1201/ContextWeave/blob/main/docs/installation.md), [demo guide](https://github.com/Abdul1201/ContextWeave/blob/main/docs/demo.md), [rubric checklist](https://github.com/Abdul1201/ContextWeave/blob/main/docs/rubric-to-evidence.md) and [Evidence Pack](https://github.com/Abdul1201/ContextWeave/blob/main/evidence/README.md). The repository and Evidence Pack form URLs themselves can stay the same.
-- The planned [candidate handoff URL](https://github.com/Abdul1201/ContextWeave/blob/main/evidence/ky-study/local-release.md) and [matrix URL](https://github.com/Abdul1201/ContextWeave/blob/main/evidence/ky-study/follow-up.md) require publication before sharing.
+Use the [public repository](https://github.com/Abdul1201/ContextWeave), [release-pinned Evidence Pack](https://github.com/Abdul1201/ContextWeave/blob/v0.1.1-rc.1/evidence/README.md), and the direct prerelease tarball above in the organizer's form. The earlier v0.1.0 artifact remains available as the comparison baseline.
