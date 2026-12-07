@@ -35,9 +35,9 @@ The public rubric totals 100 points. It is a judging framework, not a score pred
 
 | Published requirement | Current evidence | Status |
 |---|---|---|
-| Public GitHub repository with commit history and `AGENTS.md` | Local Git history and [`AGENTS.md`](../AGENTS.md) are present; no Git remote is configured | Incomplete pending repository URL and explicit push authorization |
+| Public GitHub repository with commit history and `AGENTS.md` | [Public repository](https://github.com/Abdul1201/ContextWeave), published `main` commit `23d45af9b65714b58c7fef74900bdfb69baadc01`, and [`AGENTS.md`](../AGENTS.md) | Public repo and pushed history verified; challenge-form submission itself is unverified |
 | Codex Evidence Pack of lifecycle stages and models used | [`evidence/README.md`](../evidence/README.md), lifecycle records, and [`model-discipline-log.md`](../evidence/model-discipline-log.md) | Prepared locally; observed model/effort is recorded only when observable |
-| Live URL or runnable release | Local `contextweave-0.1.0.tgz` install and CLI/MCP smoke are documented in [`installation.md`](installation.md) | Local runnable tarball verified; no public release or URL |
+| Live URL or runnable release | Public source repository and local `contextweave-0.1.0.tgz` install/CLI/MCP smoke documented in [`installation.md`](installation.md) | Local runnable tarball verified; no hosted dashboard or npm publication |
 
 ## Remaining gaps
 

@@ -10,7 +10,7 @@
 ## Status
 README, architecture, security, installation guide, benchmark methodology/results, dashboard guide, rubric-to-evidence checklist, and repeatable fixture demo are present. Structural reuse documentation now covers exact and structural candidate scores, compatibility, bounded search, and truncation. The official public judging criteria are documented in the checklist; benchmark figures are small-fixture token-volume results only, and no judge score is predicted.
 
-`evidence/README.md` is the local Codex Evidence Pack index for all eight lifecycle stages, model-discipline records, benchmark and MCP verification, the defensive review, and local package proof. It clearly marks the missing public repository/remote release as unsubmitted and keeps unobserved model details unobserved.
+`evidence/README.md` is the Codex Evidence Pack index for all eight lifecycle stages, model-discipline records, benchmark and MCP verification, the defensive review, and local package proof. The public repository is available at `https://github.com/Abdul1201/ContextWeave`; challenge-form submission and npm publication remain unverified. Unobserved model details remain unobserved.
 
 Compiler documentation now describes CLI syntax, retrieval behavior, tokenizer accounting, omission/conflict statuses, and security limitations. The fixture demo runs index, exact and structural reuse, successful compile, and budget conflict paths. The docs distinguish those demo results from the three-strategy retrieval benchmark.
 

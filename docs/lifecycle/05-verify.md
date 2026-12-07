@@ -20,6 +20,12 @@
 - Licensed fixture RED failed required-context retention before the p-limit and yocto-queue source files existed; GREEN passed after adding the pinned MIT source, local import adaptation, and benchmark assertions.
 - Full `npm test` passed: 10 files / 58 tests. `npm run build` passed.
 - `npm run benchmark` passed twice with the same stable reproducibility digest: `d8dc40d08909903f1d9e4fd7ca7a86fc65fda38549683ecb8acd8b57fd4741ae`. Latency samples are intentionally excluded from that digest.
+
+## Remote CI verification — 2026-12-07
+- Public repository: [`Abdul1201/ContextWeave`](https://github.com/Abdul1201/ContextWeave), default branch `main`, published commit `23d45af9b65714b58c7fef74900bdfb69baadc01`.
+- GitHub Actions push run [47810738784](https://github.com/Abdul1201/ContextWeave/actions/runs/47810738784) completed with conclusion `success`.
+- `Verify on Node 22` and `Verify on Node 24` both completed successfully. In each job, dependency installation, `npm test`, and `npm run build` steps concluded successfully.
+- GitHub plugin commit, workflow-run, and job results were inspected. The local `main` HEAD and `git ls-remote origin refs/heads/main` both matched the published SHA. This verifies GitHub Actions CI; it is separate from local tarball installation and does not imply npm publication or challenge-form submission.
 - `scripts/demo.ps1` showed three strategies for all three tasks, then completed successful compilation and the expected budget-conflict path. `npm pack --dry-run` passed for `contextweave@0.1.0`.
 - For the licensed task, task-only retained 1/2 required files (987 tokens); expanded followed the local static import and retained 2/2 (1465 tokens). No upstream code was executed.
 - Current median timing values and omission counts are documented in `docs/benchmarks.md`; timing is local to this small fixture.

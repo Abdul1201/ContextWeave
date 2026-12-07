@@ -11,14 +11,14 @@
 - Release packaging and public publication are out of scope until explicitly requested.
 
 ## Status
-The latest working tree passes 64 Vitest tests and the TypeScript build under Node 22.23.5 and Node 24.23.0 after clean installs. The current `contextweave-0.1.0.tgz` passed a fresh consumer CLI and packaged-MCP smoke. Benchmark/demo checks and a 42-file zero-finding Codex Security diff review pass. CI has no remote because this checkout has no Git remote; no push or publication was performed.
+The latest working tree passes 64 Vitest tests and the TypeScript build under Node 22.23.5 and Node 24.23.0 after clean installs. The local `contextweave-0.1.0.tgz` passed a fresh consumer CLI and packaged-MCP smoke. Benchmark/demo checks and a 42-file zero-finding Codex Security diff review pass. The public repository is [`Abdul1201/ContextWeave`](https://github.com/Abdul1201/ContextWeave); its `main` branch points to `23d45af9b65714b58c7fef74900bdfb69baadc01`.
 
 The compiler milestone satisfies local runtime exit criteria. The success path emits a bundle; the budget-conflict path exits 3 without emitting one. Structural reuse is covered by parser/reuse/CLI/dashboard tests and the demo shows exact and structural candidates. The benchmark has a deterministic offline runner, repeated latency, required-context retention, and a pinned, attributed MIT source sample. Its small fixtures do not establish production performance or answer quality. Routing is a local recommendation only. Dashboard is a standalone report with no server; MCP exposes a read-only compile tool.
 
-The dashboard browser walkthrough now verifies the actual standalone report and symbol-filter interaction using the fixture benchmark. The report was written outside the fixture and does not reference external scripts or stylesheets; remote CI and registry publication remain unverified.
+The dashboard browser walkthrough verifies the actual standalone report and symbol-filter interaction using the fixture benchmark. The report was written outside the fixture and does not reference external scripts or stylesheets. GitHub Actions run [47810738784](https://github.com/Abdul1201/ContextWeave/actions/runs/47810738784) for the published main commit completed successfully on Node 22 and Node 24; each job passed dependency installation, tests, and build. Registry publication remains unverified and was not performed.
 
 The 2026-12-07 working-tree diff security scan reviewed 21 changed files and found no reportable candidates. Its source-review limitations are recorded in `06-review.md` and the generated report.
 
-The latest dashboard report was regenerated from the current fixture and benchmark and verified in a localhost browser, including the `pLimit` symbol filter. No Git remote is configured; GitHub Actions checks, public repository submission, and publishing remain external/unverified.
+The latest dashboard report was regenerated from the current fixture and benchmark and verified in a localhost browser, including the `pLimit` symbol filter. The public GitHub repository and successful CI run are verified; challenge-form submission and any hosted dashboard URL remain unverified.
 
-The official submission checklist and local Evidence Pack index are now linked from `docs/rubric-to-evidence.md`. Public repository submission still requires the destination URL and explicit push authorization; the local tarball has not been published.
+The official submission checklist and Evidence Pack index are linked from `docs/rubric-to-evidence.md`. The public repository now contains the source, history, `AGENTS.md`, and evidence pack. No challenge form was submitted, no dashboard was hosted, and the locally verified tarball was not published to npm.

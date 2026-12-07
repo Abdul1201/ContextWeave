@@ -1,6 +1,6 @@
 # ContextWeave Codex Evidence Pack
 
-Prepared 2026-12-07 for the one-month Build with Codex challenge. This is the local index to the project's stage records and reproducible artifacts; it does not claim a judge score or public submission.
+Prepared 2026-12-07 for the one-month Build with Codex challenge. This index links the project's stage records and reproducible artifacts. The public source repository is [Abdul1201/ContextWeave](https://github.com/Abdul1201/ContextWeave); challenge-form submission and any judge score are unverified.
 
 ## Eight lifecycle stages
 
