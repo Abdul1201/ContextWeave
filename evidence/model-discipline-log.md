@@ -52,3 +52,5 @@
 - 2026-12-07 23:04 +05:30 | Stage 8 | LOW | CI and regression gate | Model/effort unobserved | 73 tests, build, demo and whitespace check passed. Two fixture runs matched digest 5a71fafa73b80b0b39c076efab07c8cb3c9f246fa15aa41af5502aa33770468e. Production npm audit reported zero vulnerabilities. Remote RC3 CI unverified.
 
 - 2026-12-07 23:04 +05:30 | All stages | LOW | Submission audit | Model/effort unobserved | All eight lifecycle stages and required local evidence present. Local RC3 prepared; public submission links still point to verified RC2.
+
+- 2026-12-07 23:06 +05:30 | Ship | HIGH | RC3 artifact and tagged reproduction | Model/effort unobserved | Verified package version, expected SHA-256 and source ancestry; pinned the Evidence Pack demo.
