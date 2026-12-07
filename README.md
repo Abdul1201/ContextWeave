@@ -9,7 +9,14 @@ ContextWeave is a local-first context compiler for JavaScript and TypeScript rep
 - Node.js 22.12 or newer (clean installs, tests, and builds verified with Node 22.23.5 and 24.23.0 on Windows x64).
 - npm. On the supplied Windows workspace, invoke it as `C:\Program Files\nodejs\npm.cmd` because npm is not on `PATH`.
 
-See the [installation guide](docs/installation.md) for checkout setup and a local tarball smoke test. ContextWeave has not been published to npm.
+See the [installation guide](docs/installation.md) for checkout setup and the [public runnable tarball](https://raw.githubusercontent.com/Abdul1201/ContextWeave/main/release/contextweave-0.1.0.tgz). ContextWeave has not been published to the npm registry.
+
+Install the versioned tarball directly from the public repository:
+
+```powershell
+& 'C:\Program Files\nodejs\npm.cmd' install https://raw.githubusercontent.com/Abdul1201/ContextWeave/main/release/contextweave-0.1.0.tgz
+node_modules\.bin\contextweave.cmd index C:\path\to\repository --json
+```
 
 ## Install and run from a checkout
 

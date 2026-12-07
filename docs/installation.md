@@ -76,6 +76,17 @@ node $npmCli install <path-to-contextweave-0.1.0.tgz>
 
 The tarball was again 36 files with SHA-256 `bc0389d1135471a704da42408e88a1e3cc0a5b2ea9f2a5761d54c75fe8f6e00b`; it included `dist/cli/index.js` and `dist/mcp/index.js` and excluded `src/` and `tests/`. The fresh consumer installed 12 packages with zero reported vulnerabilities, and the installed command reported seven indexed source files. npm-pack and consumer-install evidence is local; this is not a registry publication.
 
+## Public runnable tarball
+
+The verified `contextweave-0.1.0.tgz` is also available at the versioned repository path [`release/contextweave-0.1.0.tgz`](https://raw.githubusercontent.com/Abdul1201/ContextWeave/main/release/contextweave-0.1.0.tgz), with its digest in [`release/SHA256SUMS`](https://raw.githubusercontent.com/Abdul1201/ContextWeave/main/release/SHA256SUMS). Install and run it with Node.js 22.12 or newer:
+
+```powershell
+& 'C:\Program Files\nodejs\npm.cmd' install https://raw.githubusercontent.com/Abdul1201/ContextWeave/main/release/contextweave-0.1.0.tgz
+node_modules\.bin\contextweave.cmd index C:\path\to\repository --json
+```
+
+This is a public GitHub-hosted tarball, not an npm registry publication. The direct URL is verified against the fresh-consumer smoke after the artifact commit is pushed.
+
 ## Run the local MCP server
 
 After `npm run build`, the read-only stdio server can be started with `npm run mcp`. It exposes `compile_context` and keeps stdout reserved for MCP JSON-RPC. For a Codex CLI user configuration, register the built entrypoint with:

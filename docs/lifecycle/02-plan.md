@@ -13,7 +13,7 @@
 ## Work plan
 - Challenge evidence audit: use the official GfG pages for the public 100-point criteria and one-month timeline; keep unnamed checkpoint details and private invite scheduling unverified; never map a different contest's rubric onto this one.
 - MCP adapter: install the pinned official TypeScript SDK, add a read-only stdio compile tool and protocol client smoke, preserve indexer bounds, and document Codex host configuration plus actual host verification status.
-- Judge handoff: maintain the rubric evidence table, a two-minute demo script, and a clean-install sequence backed by actual local package evidence.
+- Judge handoff: maintain the rubric evidence table, a two-minute demo script, and a clean-install sequence backed by actual package evidence; provide a versioned public GitHub-hosted tarball when npm registry publication is unavailable.
 - Licensed benchmark fixture: verify upstream source/license at pinned commits; add source and notices with a documented local-import adaptation; add required-path coverage for target and dependency; reproduce benchmark and update dashboard/demo/docs/evidence without making quality or production claims.
 - Runtime compatibility verification: obtain Node 22 from the official distribution and verify its checksum; run lockfile install, tests, and build with explicit Node 22 and 24 executables; restore the workspace dependency tree for Node 24 and record untested external environments.
 - Packed CLI verification: pack the existing build to a temporary directory; install it in a new consumer with only necessary native-script approvals; invoke the installed executable on the fixture; document verified commands and remaining publishing/CI gaps.

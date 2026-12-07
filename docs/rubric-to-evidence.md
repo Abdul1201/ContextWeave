@@ -2,7 +2,7 @@
 
 ## Challenge materials status
 
-As checked on 2026-12-07, the official [Build with Codex page](https://www.geeksforgeeks.org/build-with-codex/) describes an invite-only program for working tech professionals, a 90-minute live build across five checkpoints, and a one-month contest. Its [access and challenge page](https://www.geeksforgeeks.org/build-with-codex-access-code) publishes a 100-point rubric, required submission artifacts, and a one-month-from-workshop deadline. The invite-specific session date, slot, and joining link remain private. The exact five checkpoint names and submission form fields are not published. The separate [OpenAI Build Week rules](https://openai.devpost.com/rules) describe a different event and are not treated as this contest's rubric.
+As checked on 2026-12-07, the official [Build with Codex page](https://www.geeksforgeeks.org/build-with-codex/) describes an invite-only program for working tech professionals, a 90-minute live build across five checkpoints, and a one-month contest. Its [access and challenge page](https://www.geeksforgeeks.org/build-with-codex-access-code) publishes a 100-point rubric, required submission artifacts, and a one-month-from-workshop deadline. The linked [submission form](https://docs.google.com/forms/d/e/1FAIpQLScmhNGybHj5MBDIqfYy_u_bZWBR7xec9_VbiInaSVbRYESVjg/viewform) publicly lists required email, name, Codex account email, workshop attendance date, project title, repository, evidence pack, and live/runnable release fields. The invite-specific session date, slot, joining link, and exact five checkpoint names remain unavailable. The separate [OpenAI Build Week rules](https://openai.devpost.com/rules) describe a different event and are not treated as this contest's rubric.
 
 ## Evidence from the supplied ContextWeave master prompt
 
@@ -35,13 +35,13 @@ The public rubric totals 100 points. It is a judging framework, not a score pred
 
 | Published requirement | Current evidence | Status |
 |---|---|---|
-| Public GitHub repository with commit history and `AGENTS.md` | [Public repository](https://github.com/Abdul1201/ContextWeave), published `main` commit `23d45af9b65714b58c7fef74900bdfb69baadc01`, and [`AGENTS.md`](../AGENTS.md) | Public repo and pushed history verified; challenge-form submission itself is unverified |
+| Public GitHub repository with commit history and `AGENTS.md` | [Public repository](https://github.com/Abdul1201/ContextWeave), commit history, and [`AGENTS.md`](../AGENTS.md) | Public repo and pushed history verified; challenge-form submission itself is unverified |
 | Codex Evidence Pack of lifecycle stages and models used | [`evidence/README.md`](../evidence/README.md), lifecycle records, and [`model-discipline-log.md`](../evidence/model-discipline-log.md) | Prepared locally; observed model/effort is recorded only when observable |
-| Live URL or runnable release | Public source repository and local `contextweave-0.1.0.tgz` install/CLI/MCP smoke documented in [`installation.md`](installation.md) | Local runnable tarball verified; no hosted dashboard or npm publication |
+| Live URL or runnable release | [Public GitHub-hosted tarball](https://raw.githubusercontent.com/Abdul1201/ContextWeave/main/release/contextweave-0.1.0.tgz), install instructions in [`installation.md`](installation.md), and fresh-consumer CLI/MCP smoke | Versioned runnable tarball publicly downloadable; no hosted dashboard or npm registry publication |
 
 ## Remaining gaps
 
-- The exact five checkpoint names and submission form fields remain unpublished. The public deadline is one month from the workshop date; the invite gives a session slot and link.
+- The official form is visible but has not been submitted. It requires participant and workshop details that must come from the user; the public deadline is one month from the workshop date, while the invite-specific session date, slot, and link remain unavailable.
 - Automated MCP protocol smoke and a real Codex CLI MCP call are recorded as separate results in `docs/lifecycle/05-verify.md`.
-- CI has not been observed on the remote provider, and registry/global installs remain unverified. Local clean installs and a local tarball consumer were tested on Windows x64 only.
+- GitHub Actions CI has passed on Node 22 and 24. npm registry publication and global installs remain unverified. Local clean installs and the GitHub-hosted tarball consumer were tested on Windows x64 only.
 - The scorecard is public, but ContextWeave has not been evaluated by the judges. Do not claim 100/100.

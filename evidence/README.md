@@ -24,6 +24,7 @@ Prepared 2026-12-07 for the one-month Build with Codex challenge. This index lin
 - [Two-minute demo and judge questions](../docs/demo.md)
 - [Benchmark method, strategy results, task manifests, and stable content digest](../docs/benchmarks.md) and [`benchmarks/results/contextweave-fixture.json`](../benchmarks/results/contextweave-fixture.json)
 - [Clean install, local tarball checksum/package contents, consumer CLI, and MCP package smoke](../docs/installation.md)
+- [Versioned public runnable tarball](../release/contextweave-0.1.0.tgz) and [`SHA256SUMS`](../release/SHA256SUMS)
 - [Rubric mapping and official submission checklist](../docs/rubric-to-evidence.md)
 - [Security review and known limitations](../docs/security.md) and [lifecycle review](../docs/lifecycle/06-review.md)
 

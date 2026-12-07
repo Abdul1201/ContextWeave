@@ -218,3 +218,9 @@ Provide a local CLI that can explain where reusable JavaScript/TypeScript code l
 - Accept only bounded repository path, task, budget, and required-path arguments. Let the bounded indexer resolve and enforce in-root traversal; do not execute repository files. Return compile status, file/provenance/token evidence, and the bundle only as a caller-requested MCP result. Never log arguments or context.
 - Use the SDK client to initialize, list, invoke, and close a spawned server process. Assert stdout contains protocol frames only and malformed arguments are rejected.
 - Document the public challenge's five scoring categories and points, cite the source pages, provide a two-minute demo, and separate protocol verification from real host verification.
+
+## Public runnable package artifact
+- Keep npm distribution contents restricted by the existing `package.json` `files` allow-list (`dist`, `README.md`, `LICENSE`).
+- Preserve the verified `npm pack` tarball and SHA-256 manifest under a versioned repository `release/` path so judges can install the exact package without npm registry publication.
+- Document direct HTTPS installation from `raw.githubusercontent.com`, the Node requirement, and checksum; verify the public URL from a fresh consumer after push.
+- Do not upload via a browser flow that requires expanding extension access to local files. Keep the package tarball out of the npm package payload and record the registry-auth limitation separately.
