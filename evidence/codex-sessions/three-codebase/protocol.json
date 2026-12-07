@@ -1,0 +1,5 @@
+[
+  {"name":"ContextWeave","revision":"125b0f3bbfdc18ceb60011a02c305315d4006f9d","scope":"src","task":"parseSource","requiredPaths":["parser/ast.ts"],"reusePair":["parser/ast.ts::pushImports","parser/ast.ts::pushIssues"],"rationale":"Both are recursive AST visitors with different extraction logic."},
+  {"name":"Ky","revision":"f9a9f3889752d033f06335868fc44877fca04953","scope":".","task":"parseJson","requiredPaths":["source/core/Ky.ts","source/types/options.ts"],"reusePair":["source/errors/HTTPError.ts::HTTPError","source/errors/TimeoutError.ts::TimeoutError"],"rationale":"Both error types preserve request provenance and format request context."},
+  {"name":"p-map","revision":"bc8380d3097926eb89c9dc96a94bf0d4ddc4bc03","scope":".","task":"pMapIterable","requiredPaths":["index.js","index.d.ts"],"reusePair":["index.js::pMap","index.js::pMapIterable"],"rationale":"Both entry points implement concurrent mapping and validate mapper and concurrency."}
+]
