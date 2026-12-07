@@ -186,6 +186,7 @@
 - The challenge form remains unsubmitted for the user to complete.
 
 ## Judge-path runtime verification — 2026-12-07
+- Follow-up at 19:47 IST: reran the demo and independently checked both the JSON response and PowerShell's native exit status. The earlier submission reproduction entry recorded exit code 1 in error. The CLI returned 3 and emitted no bundle. The judge demo guide now reflects that behavior.
 - On revision `0d33a7c2a77d3167d299dd2b1a9d9c63edc81cf0` with Node `v24.22.3`, ran `scripts/demo.ps1` end to end. Index, reuse, benchmark, both successful compile paths, and the budget-conflict check all completed successfully.
 - The CLI reports `budget_conflict`, returns no bundle, and sets PowerShell `$LASTEXITCODE` to 3. A prior tool result displayed 1 for the same nonzero process; a direct PowerShell probe showed that the tool normalizes nonzero exit values. The demo's expected exit code 3 is correct; no source or script fix was needed.
 - The demo benchmark content digest remained `d8dc40d08909903f1d9e4fd7ca7a86fc65fda38549683ecb8acd8b57fd4741ae`. Its generated JSON was restored from the exact pre-run bytes; SHA-256 before and after was `AFB1D8959C32E4A1D91C7A5E5AC9241B3B38DFD3F84C83A026583B41E32D2E14`.

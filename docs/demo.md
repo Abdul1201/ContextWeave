@@ -12,7 +12,7 @@
 
 **1:25–1:40 — Dashboard.** Run the dashboard command from the README with the benchmark report and an output path outside the fixture. Open the report to compare strategy totals and filter the symbol list.
 
-**1:40–1:50 — Budget conflict.** Run `node dist/cli/index.js compile examples/fixture --task formatTitle --budget 1 --json`. The CLI reports `budget_conflict`, includes the required token count and overage, and emits no bundle rather than silently pruning required source. The current CLI exits with code 1 for this conflict.
+**1:40–1:50 — Budget conflict.** Run `node dist/cli/index.js compile examples/fixture --task formatTitle --budget 1 --json`. The CLI reports `budget_conflict` with the required token count and overage, emits no bundle, and exits with code 3. In PowerShell, check `$LASTEXITCODE` immediately after the command.
 
 **1:50–2:00 — Reproduction.** Run `npm run benchmark` twice. The report's stable digest should remain `d8dc40d08909903f1d9e4fd7ca7a86fc65fda38549683ecb8acd8b57fd4741ae`; the digest excludes variable latency samples.
 
