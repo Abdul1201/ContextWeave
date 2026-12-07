@@ -23,6 +23,7 @@ Prepared 2026-12-07 for the one-month Build with Codex challenge. This index lin
 
 - [Ky coding comparison](ky-study/README.md) with the frozen protocol, Codex transcripts, saved patches and grading commands that require no model call
 - [Ky retrieval follow-up](ky-study/follow-up.md) with a release-to-candidate comparison at four budgets, exact selection attribution, and reproduction instructions
+- [Local 0.1.1-rc.1 handoff](ky-study/local-release.md) with checksum, installed CLI and MCP parity, dashboard verification, and submission copy
 
 - [Two-minute demo and judge questions](../docs/demo.md)
 - [Benchmark method, strategy results, task manifests, and stable content digest](../docs/benchmarks.md) and [`benchmarks/results/contextweave-fixture.json`](../benchmarks/results/contextweave-fixture.json)

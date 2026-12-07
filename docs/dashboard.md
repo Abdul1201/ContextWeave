@@ -18,6 +18,7 @@ The report combines Tree-sitter symbol metadata, exact and structural reuse evid
 - Index size and AST declaration count.
 - Exact and structural reuse candidate declarations with score, source locations, search completeness, and the independent-review reminder.
 - Compile status, eligible-context baseline, selected bundle token estimate, reduction, and selected paths/roles.
+- Omitted local dependencies, with the selected importer, omitted path, and reason for each observed edge.
 - Route recommendation or no-route explanation for the compiled context plus output reserve.
 - A labeled search field that filters symbol and reuse rows.
 
