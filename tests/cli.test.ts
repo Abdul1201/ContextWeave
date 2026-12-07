@@ -1,4 +1,4 @@
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -17,6 +17,14 @@ function capture() {
 }
 
 describe("ContextWeave CLI", () => {
+  it("documents the benchmark command in CLI help", async () => {
+    const io = capture();
+    const code = await runCli(["--help"], io.output);
+
+    expect(code).toBe(0);
+    expect(io.stdout[0]).toContain("contextweave benchmark <repository> --tasks <manifest.json>");
+  });
+
   it("prints machine-readable index output with ContextWeave identity", async () => {
     const root = await mkdtemp(path.join(os.tmpdir(), "contextweave-cli-"));
     roots.push(root);
@@ -29,6 +37,8 @@ describe("ContextWeave CLI", () => {
     expect(code).toBe(0);
     expect(result).toMatchObject({ product: "ContextWeave", command: "index" });
     expect(result.symbols[0]).toMatchObject({ name: "answer", path: "index.ts" });
+    expect(JSON.stringify(result)).not.toContain("astFeatures");
+    expect(JSON.stringify(result)).not.toContain("parameterCount");
     expect(io.stderr).toEqual([]);
   });
 
@@ -46,6 +56,24 @@ describe("ContextWeave CLI", () => {
     expect(io.stdout.join("\n")).toContain("Review behavior independently");
     expect(invalidCode).toBe(2);
     expect(io.stderr[0]).toContain("ContextWeave");
+  });
+
+  it("returns ranked reuse evidence and explicit search completeness in JSON", async () => {
+    const root = await mkdtemp(path.join(os.tmpdir(), "contextweave-cli-"));
+    roots.push(root);
+    await writeFile(path.join(root, "one.js"), "export function add(a, b) { return a + b; }");
+    await writeFile(path.join(root, "two.js"), "export function sum(a, b) { return a + b + 1; }");
+    const io = capture();
+
+    const code = await runCli(["reuse", root, "--json"], io.output);
+    const result = JSON.parse(io.stdout[0]);
+
+    expect(code).toBe(0);
+    expect(result.analysis).toMatchObject({ comparisonsPerformed: 1, truncated: false });
+    expect(result.candidates[0]).toMatchObject({ matchType: "structural", signatureCompatibility: "compatible" });
+    expect(result.candidates[0].score).toBeGreaterThan(0);
+    expect(JSON.stringify(result)).not.toContain("astFeatures");
+    expect(JSON.stringify(result)).not.toContain("normalizedAst");
   });
 
   it("compiles JSON context through the shared CLI workflow", async () => {
@@ -92,5 +120,97 @@ describe("ContextWeave CLI", () => {
     expect(io.stderr[0]).toContain("unknown route option");
     expect(missingCode).toBe(2);
     expect(missingIo.stderr[0]).toContain("--task-kind");
+  });
+
+  it("runs the benchmark command, prints JSON, writes an external report, and preserves required-path misses", async () => {
+    const repository = await mkdtemp(path.join(os.tmpdir(), "contextweave-benchmark-repo-"));
+    const inputDir = await mkdtemp(path.join(os.tmpdir(), "contextweave-benchmark-input-"));
+    const outputDir = await mkdtemp(path.join(os.tmpdir(), "contextweave-benchmark-output-"));
+    roots.push(repository, inputDir, outputDir);
+    await writeFile(path.join(repository, "index.js"), "export function answer() { return 42; }\n");
+    const manifestPath = path.join(inputDir, "tasks.json");
+    await writeFile(manifestPath, JSON.stringify({
+      fixture: "cli-fixture",
+      cases: [{ id: "answer-case", task: "answer", requiredPaths: ["index.js", "missing.js"] }],
+    }));
+    const reportPath = path.join(outputDir, "report.json");
+    const io = capture();
+
+    const code = await runCli(["benchmark", repository, "--tasks", manifestPath, "--out", reportPath, "--json"], io.output);
+    const report = JSON.parse(io.stdout[0]!);
+    const written = JSON.parse(await readFile(reportPath, "utf8"));
+
+    expect(code).toBe(0);
+    expect(report).toEqual(written);
+    expect(report).toMatchObject({ product: "ContextWeave", schemaVersion: 2, fixture: "cli-fixture" });
+    expect(report.cases[0].measurements[2].requiredContext.missingPaths).toEqual(["missing.js"]);
+    expect(io.stderr).toEqual([]);
+  });
+
+  it("visibly escapes terminal controls from human-readable benchmark manifests", async () => {
+    const repository = await mkdtemp(path.join(os.tmpdir(), "contextweave-benchmark-repo-"));
+    const inputDir = await mkdtemp(path.join(os.tmpdir(), "contextweave-benchmark-input-"));
+    roots.push(repository, inputDir);
+    await writeFile(path.join(repository, "index.js"), "export function answer() { return 42; }\n");
+    const manifestPath = path.join(inputDir, "tasks.json");
+    await writeFile(manifestPath, JSON.stringify({
+      fixture: "cli-fixture",
+      cases: [{ id: "case\u001b[2J", task: "answer\nmalicious", requiredPaths: ["missing\u001b[31m.js"] }],
+    }));
+    const io = capture();
+
+    const code = await runCli(["benchmark", repository, "--tasks", manifestPath], io.output);
+    const combined = io.stdout.join("\n");
+
+    expect(code).toBe(0);
+    expect(combined).not.toContain("\u001b");
+    expect(combined).toContain("case\\u{1B}[2J");
+    expect(combined).toContain("answer\\u{A}malicious");
+    expect(combined).toContain("missing\\u{1B}[31m.js");
+  });
+
+  it("rejects invalid benchmark manifests and malformed command arguments", async () => {
+    const repository = await mkdtemp(path.join(os.tmpdir(), "contextweave-benchmark-repo-"));
+    const inputDir = await mkdtemp(path.join(os.tmpdir(), "contextweave-benchmark-input-"));
+    roots.push(repository, inputDir);
+    await writeFile(path.join(repository, "index.js"), "export function answer() { return 42; }\n");
+    const manifestPath = path.join(inputDir, "tasks.json");
+    await writeFile(manifestPath, JSON.stringify({ fixture: "cli-fixture", cases: [{ id: "bad", task: 7, requiredPaths: [] }] }));
+
+    const invalidManifestIo = capture();
+    const invalidManifestCode = await runCli(["benchmark", repository, "--tasks", manifestPath], invalidManifestIo.output);
+    const missingManifestIo = capture();
+    const missingManifestCode = await runCli(["benchmark", repository], missingManifestIo.output);
+    const duplicateFlagIo = capture();
+    const duplicateFlagCode = await runCli(["benchmark", repository, "--tasks", manifestPath, "--tasks", manifestPath], duplicateFlagIo.output);
+
+    expect(invalidManifestCode).toBe(1);
+    expect(invalidManifestIo.stderr[0]).toContain("invalid benchmark task manifest");
+    expect(missingManifestCode).toBe(2);
+    expect(missingManifestIo.stderr[0]).toContain("--tasks");
+    expect(duplicateFlagCode).toBe(2);
+    expect(duplicateFlagIo.stderr[0]).toContain("may only be provided once");
+  });
+
+  it("refuses benchmark output inside the repository and does not overwrite external files", async () => {
+    const repository = await mkdtemp(path.join(os.tmpdir(), "contextweave-benchmark-repo-"));
+    const inputDir = await mkdtemp(path.join(os.tmpdir(), "contextweave-benchmark-input-"));
+    const outputDir = await mkdtemp(path.join(os.tmpdir(), "contextweave-benchmark-output-"));
+    roots.push(repository, inputDir, outputDir);
+    await writeFile(path.join(repository, "index.js"), "export function answer() { return 42; }\n");
+    const manifestPath = path.join(inputDir, "tasks.json");
+    await writeFile(manifestPath, JSON.stringify({ fixture: "cli-fixture", cases: [{ id: "answer", task: "answer", requiredPaths: [] }] }));
+
+    const insideIo = capture();
+    const insideCode = await runCli(["benchmark", repository, "--tasks", manifestPath, "--out", path.join(repository, "report.json")], insideIo.output);
+    const existingPath = path.join(outputDir, "report.json");
+    await writeFile(existingPath, "keep this report\n");
+    const overwriteIo = capture();
+    const overwriteCode = await runCli(["benchmark", repository, "--tasks", manifestPath, "--out", existingPath], overwriteIo.output);
+
+    expect(insideCode).toBe(1);
+    expect(insideIo.stderr[0]).toContain("outside the analyzed repository");
+    expect(overwriteCode).toBe(1);
+    expect(await readFile(existingPath, "utf8")).toBe("keep this report\n");
   });
 });

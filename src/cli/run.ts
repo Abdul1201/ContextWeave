@@ -1,10 +1,11 @@
-import { readFile, realpath, writeFile } from "node:fs/promises";
+import { readFile, realpath, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { indexRepository } from "../indexer/index.js";
-import { findReuseCandidates } from "../reuse/match.js";
+import { analyzeReuseCandidates } from "../reuse/match.js";
+import { isRetrievalBenchmarkReport, runRetrievalBenchmark, type RetrievalBenchmarkCase } from "../benchmark/benchmark.js";
 import { compileContext } from "../compressor/compiler.js";
 import { recommendModel, type ModelProfile, type RouteRequest } from "../router/advisor.js";
-import { renderDashboard } from "../dashboard/render.js";
+import { renderDashboard, type DashboardBenchmarkReport } from "../dashboard/render.js";
 
 interface Output {
   stdout: (value: string, appendNewline?: boolean) => void;
@@ -17,14 +18,16 @@ Usage:
   contextweave index <repository> [--json]
   contextweave reuse <repository> [--json]
   contextweave compile <repository> --task <text> --budget <tokens> [--required <path>] [--json]
+  contextweave benchmark <repository> --tasks <manifest.json> [--out <report.json>] [--json]
   contextweave route --models <catalog.json> --task-kind <kind> --reasoning-effort <effort> --context-tokens <n> --output-tokens <n> [--json]
-  contextweave dashboard <repository> --task <text> --budget <tokens> --models <catalog.json> --task-kind <kind> --reasoning-effort <effort> --output-tokens <n> --out <report.html>
+  contextweave dashboard <repository> --task <text> --budget <tokens> --models <catalog.json> --task-kind <kind> --reasoning-effort <effort> --output-tokens <n> --out <report.html> [--benchmark <results.json>]
   contextweave --help
 
 Commands:
   index   Parse JS/TS files and list symbols, imports, and source locations.
-  reuse   Find exact normalized AST matches to review as reuse candidates.
+  reuse   Rank exact and structurally similar AST candidates with bounded search.
   compile Compile task-focused, dependency-aware context within a token budget.
+  benchmark Compare repository-baseline, task-only, and expanded context retrieval.
   route   Recommend a model from a local catalog; does not call a provider.
   dashboard Generate a standalone evidence report outside the analyzed repository.
 
@@ -42,6 +45,45 @@ export async function runCli(args: string[], output: Output = defaultOutput): Pr
   }
 
   const [command, ...rest] = args;
+  if (command === "benchmark") {
+    const parsed = parseBenchmarkArguments(rest);
+    if ("error" in parsed) {
+      output.stderr(`ContextWeave: ${parsed.error}`);
+      return 2;
+    }
+    try {
+      const manifest = await readBenchmarkManifest(parsed.tasksPath);
+      const index = await indexRepository(parsed.root);
+      const report = runRetrievalBenchmark(index, manifest.cases, manifest.fixture);
+      if (parsed.outputPath) {
+        await writeArtifactOutsideRepository(index.root, parsed.outputPath, `${JSON.stringify(report, null, 2)}\n`, "Benchmark");
+      }
+      if (parsed.json) {
+        output.stdout(JSON.stringify(report, null, 2));
+      } else {
+        output.stdout(`ContextWeave benchmark completed ${report.cases.length} case(s) with digest ${report.reproducibilitySha256}.`);
+        if (parsed.outputPath) output.stdout(`Report written to ${path.basename(path.resolve(parsed.outputPath))}.`);
+        for (const benchmarkCase of report.cases) {
+          output.stdout(`  ${escapeTerminalControls(benchmarkCase.id)} (${escapeTerminalControls(benchmarkCase.task)})`);
+          for (const measurement of benchmarkCase.measurements) {
+            const retained = measurement.requiredContext.retentionPercentage === null
+              ? "n/a"
+              : `${measurement.requiredContext.retentionPercentage}%`;
+            output.stdout(`    ${measurement.strategy}: ${measurement.outputTokens ?? "unavailable"} tokens, ${retained} required context, ${measurement.latency.medianMs} ms median`);
+            for (const missingPath of measurement.requiredContext.missingPaths) {
+              output.stdout(`      missing required context: ${escapeTerminalControls(missingPath)}`);
+            }
+          }
+        }
+      }
+      return 0;
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Unexpected benchmark error";
+      output.stderr(`ContextWeave: ${message}`);
+      return 1;
+    }
+  }
+
   if (command === "dashboard") {
     const parsed = parseDashboardArguments(rest);
     if ("error" in parsed) {
@@ -52,6 +94,7 @@ export async function runCli(args: string[], output: Output = defaultOutput): Pr
       const index = await indexRepository(parsed.root);
       const compilation = compileContext(index, { task: parsed.task, budget: parsed.budget });
       const models = await readModelCatalog(parsed.modelsPath);
+      const benchmark = parsed.benchmarkPath ? await readBenchmarkReport(parsed.benchmarkPath) : undefined;
       const route: { status: string; explanation: string; selectedModel?: { id: string; provider: string } } = compilation.outputTokenEstimate === null
         ? { status: "not_evaluated", explanation: `No route recommendation because compilation status is ${compilation.status}.` }
         : recommendModel({
@@ -60,16 +103,21 @@ export async function runCli(args: string[], output: Output = defaultOutput): Pr
           contextTokens: compilation.outputTokenEstimate,
           reservedOutputTokens: parsed.request.reservedOutputTokens,
         }, models);
+      const reuseAnalysis = analyzeReuseCandidates(index);
       const html = renderDashboard({
         repositoryName: path.basename(index.root),
         task: compilation.task,
         budget: compilation.budget,
         indexedFileCount: index.files.length,
         symbols: index.symbols.map(({ name, kind, signature, path: filePath, startLine }) => ({ name, kind, signature, path: filePath, startLine })),
-        reuseCandidates: findReuseCandidates(index).map((candidate) => ({
+        reuseCandidates: reuseAnalysis.candidates.map((candidate) => ({
+          matchType: candidate.matchType,
+          score: candidate.score,
           explanation: candidate.explanation,
           symbols: candidate.symbols.map(({ name, signature, path: filePath, startLine }) => ({ name, signature, path: filePath, startLine })),
         })),
+        reuseSearch: { comparisonsPerformed: reuseAnalysis.comparisonsPerformed, truncated: reuseAnalysis.truncated },
+        ...(benchmark ? { benchmark } : {}),
         compilation: {
           status: compilation.status,
           inputTokenEstimate: compilation.inputTokenEstimate,
@@ -84,17 +132,7 @@ export async function runCli(args: string[], output: Output = defaultOutput): Pr
           explanation: route.explanation,
         },
       });
-      const rootPath = await realpath(index.root);
-      const requestedOutput = path.resolve(parsed.outputPath);
-      const outputParent = await realpath(path.dirname(requestedOutput));
-      const resolvedOutput = path.join(outputParent, path.basename(requestedOutput));
-      const relativeOutput = path.relative(rootPath, resolvedOutput);
-      const outputIsInsideRoot = relativeOutput === "" ||
-        (relativeOutput !== ".." && !relativeOutput.startsWith(`..${path.sep}`) && !path.isAbsolute(relativeOutput));
-      if (outputIsInsideRoot) {
-        throw new Error("Dashboard output must be outside the analyzed repository");
-      }
-      await writeFile(resolvedOutput, html, { encoding: "utf8", flag: "wx" });
+      const resolvedOutput = await writeArtifactOutsideRepository(index.root, parsed.outputPath, html, "Dashboard");
       output.stdout(`ContextWeave dashboard wrote ${path.basename(resolvedOutput)}. Open the standalone report locally.`);
       return 0;
     } catch (error) {
@@ -176,7 +214,7 @@ export async function runCli(args: string[], output: Output = defaultOutput): Pr
         command,
         root: index.root,
         files: index.files,
-        symbols: index.symbols.map(({ normalizedAst: _normalizedAst, ...symbol }) => symbol),
+         symbols: index.symbols.map(({ normalizedAst: _normalizedAst, astFeatures: _astFeatures, parameterCount: _parameterCount, ...symbol }) => symbol),
         imports: index.imports,
         issues: index.issues,
         skippedLargeFiles: index.skippedLargeFiles,
@@ -202,17 +240,19 @@ export async function runCli(args: string[], output: Output = defaultOutput): Pr
       return 0;
     }
 
-    const candidates = findReuseCandidates(index);
-    const result = { product: "ContextWeave", command, root: index.root, candidates };
+    const analysis = analyzeReuseCandidates(index);
+    const { candidates, comparisonsPerformed, truncated } = analysis;
+    const result = { product: "ContextWeave", command, root: index.root, analysis: { comparisonsPerformed, truncated }, candidates };
     if (json) output.stdout(JSON.stringify(result, null, 2));
     else {
-      output.stdout(`ContextWeave found ${candidates.length} exact reuse candidate group(s).`);
+      output.stdout(`ContextWeave found ${candidates.length} exact or structural reuse candidate(s) after ${comparisonsPerformed} comparisons${truncated ? " (search truncated)" : ""}.`);
       for (const candidate of candidates) {
-        output.stdout(`  ${candidate.explanation}`);
+        output.stdout(`  ${candidate.matchType} match (${Math.round(candidate.score * 100)}%, ${candidate.signatureCompatibility} signature): ${candidate.explanation}`);
         for (const symbol of candidate.symbols) {
           output.stdout(`    ${symbol.path}:${symbol.startLine}  ${symbol.signature}`);
         }
       }
+      if (truncated) output.stdout("  Search was truncated by a configured result or comparison bound; results may be incomplete.");
     }
     return 0;
   } catch (error) {
@@ -230,6 +270,114 @@ async function readModelCatalog(modelsPath: string): Promise<ModelProfile[]> {
   return (catalogValue as { models: ModelProfile[] }).models;
 }
 
+interface BenchmarkManifest {
+  fixture: string;
+  cases: RetrievalBenchmarkCase[];
+}
+
+const MAX_BENCHMARK_MANIFEST_BYTES = 1_000_000;
+const MAX_BENCHMARK_CASES = 25;
+const MAX_BENCHMARK_PATHS_PER_CASE = 1_000;
+
+function escapeTerminalControls(value: string): string {
+  let safe = "";
+  for (const character of value) {
+    const codePoint = character.codePointAt(0)!;
+    if (codePoint <= 0x1f || (codePoint >= 0x7f && codePoint <= 0x9f)) {
+      safe += `\\u{${codePoint.toString(16).toUpperCase()}}`;
+    } else {
+      safe += character;
+    }
+  }
+  return safe;
+}
+
+async function readBenchmarkManifest(manifestPath: string): Promise<BenchmarkManifest> {
+  const info = await stat(manifestPath);
+  if (!info.isFile() || info.size > MAX_BENCHMARK_MANIFEST_BYTES) {
+    throw new Error("Benchmark task manifest must be a regular file no larger than 1 MB");
+  }
+
+  let value: unknown;
+  try {
+    value = JSON.parse(await readFile(manifestPath, "utf8"));
+  } catch {
+    throw new Error("invalid benchmark task manifest: JSON could not be parsed");
+  }
+  if (!isRecord(value) || !isBoundedString(value.fixture, 1, 256) || !Array.isArray(value.cases)
+    || value.cases.length === 0 || value.cases.length > MAX_BENCHMARK_CASES) {
+    throw new Error("invalid benchmark task manifest: expected a fixture label and 1–25 cases");
+  }
+
+  const cases: RetrievalBenchmarkCase[] = [];
+  for (const item of value.cases) {
+    if (!isRecord(item) || !isBoundedString(item.id, 1, 128) || !isBoundedString(item.task, 1, 10_000)
+      || !Array.isArray(item.requiredPaths) || item.requiredPaths.length > MAX_BENCHMARK_PATHS_PER_CASE
+      || item.requiredPaths.some((filePath) => !isBoundedString(filePath, 1, 2_048))) {
+      throw new Error("invalid benchmark task manifest: case ids, tasks, and required paths must be bounded non-empty strings");
+    }
+    cases.push({ id: item.id, task: item.task, requiredPaths: item.requiredPaths });
+  }
+  return { fixture: value.fixture, cases };
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isBoundedString(value: unknown, minimumLength: number, maximumLength: number): value is string {
+  return typeof value === "string" && value.trim().length >= minimumLength && value.length <= maximumLength;
+}
+
+async function writeArtifactOutsideRepository(root: string, requestedOutput: string, content: string, artifactName: string): Promise<string> {
+  const rootPath = await realpath(root);
+  const requestedPath = path.resolve(requestedOutput);
+  const outputParent = await realpath(path.dirname(requestedPath));
+  const resolvedOutput = path.join(outputParent, path.basename(requestedPath));
+  const relativeOutput = path.relative(rootPath, resolvedOutput);
+  const outputIsInsideRoot = relativeOutput === "" ||
+    (relativeOutput !== ".." && !relativeOutput.startsWith(`..${path.sep}`) && !path.isAbsolute(relativeOutput));
+  if (outputIsInsideRoot) throw new Error(`${artifactName} output must be outside the analyzed repository`);
+  await writeFile(resolvedOutput, content, { encoding: "utf8", flag: "wx" });
+  return resolvedOutput;
+}
+
+function parseBenchmarkArguments(args: string[]):
+  | { root: string; tasksPath: string; outputPath?: string; json: boolean }
+  | { error: string } {
+  let root: string | undefined;
+  let tasksPath: string | undefined;
+  let outputPath: string | undefined;
+  let json = false;
+  for (let index = 0; index < args.length; index += 1) {
+    const argument = args[index]!;
+    if (argument === "--json") {
+      if (json) return { error: "--json may only be provided once" };
+      json = true;
+      continue;
+    }
+    if (argument === "--tasks" || argument === "--out") {
+      const value = args[index + 1];
+      if (!value || value.startsWith("--")) return { error: `${argument} requires a value` };
+      if (argument === "--tasks") {
+        if (tasksPath) return { error: "--tasks may only be provided once" };
+        tasksPath = value;
+      } else {
+        if (outputPath) return { error: "--out may only be provided once" };
+        outputPath = value;
+      }
+      index += 1;
+      continue;
+    }
+    if (argument.startsWith("--")) return { error: `unknown benchmark option "${argument}"` };
+    if (root) return { error: "benchmark accepts one repository path" };
+    root = argument;
+  }
+  if (!root) return { error: "benchmark requires one repository path" };
+  if (!tasksPath) return { error: "benchmark requires --tasks <manifest.json>" };
+  return { root, tasksPath, ...(outputPath ? { outputPath } : {}), json };
+}
+
 function parseDashboardArguments(args: string[]): {
   root: string;
   task: string;
@@ -237,10 +385,11 @@ function parseDashboardArguments(args: string[]): {
   modelsPath: string;
   request: RouteRequest;
   outputPath: string;
+  benchmarkPath?: string;
 } | { error: string } {
   const root = args[0];
   if (!root || root.startsWith("--")) return { error: "dashboard requires a repository path" };
-  const valueFlags = new Set(["--task", "--budget", "--models", "--task-kind", "--reasoning-effort", "--output-tokens", "--out"]);
+  const valueFlags = new Set(["--task", "--budget", "--models", "--task-kind", "--reasoning-effort", "--output-tokens", "--out", "--benchmark"]);
   const values = new Map<string, string>();
   for (let index = 1; index < args.length; index += 1) {
     const flag = args[index]!;
@@ -251,7 +400,7 @@ function parseDashboardArguments(args: string[]): {
     values.set(flag, value);
     index += 1;
   }
-  const missing = [...valueFlags].filter((flag) => !values.has(flag));
+  const missing = [...valueFlags].filter((flag) => flag !== "--benchmark" && !values.has(flag));
   if (missing.length > 0) return { error: `dashboard requires ${missing.join(", ")}` };
   const budget = Number(values.get("--budget"));
   const outputTokens = Number(values.get("--output-tokens"));
@@ -270,7 +419,16 @@ function parseDashboardArguments(args: string[]): {
       reservedOutputTokens: outputTokens,
     },
     outputPath: values.get("--out")!,
+    ...(values.has("--benchmark") ? { benchmarkPath: values.get("--benchmark")! } : {}),
   };
+}
+
+async function readBenchmarkReport(reportPath: string): Promise<DashboardBenchmarkReport> {
+  const info = await stat(reportPath);
+  if (!info.isFile() || info.size > 2_000_000) throw new Error("Benchmark report must be a regular file no larger than 2 MB");
+  const parsed: unknown = JSON.parse(await readFile(reportPath, "utf8"));
+  if (!isRetrievalBenchmarkReport(parsed)) throw new Error("Benchmark report has an invalid ContextWeave schema");
+  return parsed;
 }
 
 function parseRouteArguments(args: string[]): { modelsPath: string; request: RouteRequest; json: boolean } | { error: string } {

@@ -1,6 +1,62 @@
 # 05 — Verify
 
 ## Required checks
+- Challenge audit: link the official primary source, distinguish the public five unnamed checkpoints from the local lifecycle, record the published 100-point rubric, and keep private invite details and ContextWeave's actual score unverified.
+- Dashboard browser walkthrough: run the actual CLI against the fixture and current benchmark JSON with output outside the fixture; open the HTML locally and inspect key sections, search interaction, escaping, and network/source-content boundaries.
+- Structural reuse checks: focused Vitest RED/GREEN for Tree-sitter feature normalization/operator retention, compatible arity, ranking, comparison/result limits, CLI/dashboard score evidence, and no internal metadata serialization; then full `npm test` and `npm run build`.
+- Benchmark evidence checks: verify all three strategies' required-path retention and omissions, fixed repeated latency samples, stable digest across runs, dashboard validation/rendering/escaping, and demo strategy output; then run `npm test`, `npm run build`, benchmark twice, demo, and package dry-run.
+- CLI benchmark checks: exercise `contextweave benchmark` JSON and report-file paths, bounded manifest validation, required-context miss reporting, output-root refusal, and overwrite refusal; then run the full suite/build and benchmark reproduction flow.
+- Licensed fixture checks: verify copied source/license notices against pinned upstream commits, test local import dependency closure and required-path retention, regenerate and compare stable report digest, and run the complete verification suite.
+- Release package checks: install the actual tarball in a clean temporary consumer and invoke its installed `contextweave` binary; `npm pack --dry-run` alone is insufficient.
+
+## Structural reuse results — 2026-12-07
+- RED confirmed missing parser features/arity and absent reuse analysis; existing exact-match tests remained green.
+- Focused tests passed: 5 files / 24 tests (`tests/parser.test.ts`, `tests/reuse.test.ts`, `tests/cli.test.ts`, `tests/dashboard.test.ts`, `tests/dashboard-cli.test.ts`).
+- Full `npm test` passed: 10 files / 53 tests. `npm run build` passed after the implementation.
+- `scripts/demo.ps1` passed, including exact and structural reuse candidates, successful compile, and expected budget conflict. `npm pack --dry-run` passed and packaged `contextweave@0.1.0` with its CLI.
+
+## Benchmark evidence results — 2026-12-07
+- RED tests confirmed the missing required-path case contract and baseline compiler mode; then the focused benchmark/dashboard suite passed (3 files / 13 tests).
+- Licensed fixture RED failed required-context retention before the p-limit and yocto-queue source files existed; GREEN passed after adding the pinned MIT source, local import adaptation, and benchmark assertions.
+- Full `npm test` passed: 10 files / 58 tests. `npm run build` passed.
+- `npm run benchmark` passed twice with the same stable reproducibility digest: `d8dc40d08909903f1d9e4fd7ca7a86fc65fda38549683ecb8acd8b57fd4741ae`. Latency samples are intentionally excluded from that digest.
+- `scripts/demo.ps1` showed three strategies for all three tasks, then completed successful compilation and the expected budget-conflict path. `npm pack --dry-run` passed for `contextweave@0.1.0`.
+- For the licensed task, task-only retained 1/2 required files (987 tokens); expanded followed the local static import and retained 2/2 (1465 tokens). No upstream code was executed.
+- Current median timing values and omission counts are documented in `docs/benchmarks.md`; timing is local to this small fixture.
+- Final `git diff --check` passed after the lifecycle and evidence updates.
+
+## Runtime compatibility results — 2026-12-07
+- Node 22.23.5 Windows x64 archive matched official SHA-256 `4a191082e9706866830379d577d2cc8a50c776fcd9436a8d061b063ed0d9a0e3`; extracted only under the user temp directory.
+- Under Node 22.23.5: clean `npm ci` passed (50 packages, zero reported vulnerabilities), `npm test` passed (10 files / 58 tests), and `npm run build` passed.
+- Under Node 24.22.3: clean `npm ci` passed (50 packages, zero reported vulnerabilities), `npm test` passed (10 files / 58 tests), and `npm run build` passed. This restored the workspace dependency tree for its default runtime.
+- The official release is [Node.js 22.23.5 LTS](https://nodejs.org/en/blog/release/v22.23.5); remote CI remains unobserved.
+
+## Packed CLI installation results — 2026-12-07
+- `npm pack` created `contextweave-0.1.0.tgz` in a temporary directory; installed it in a fresh consumer with only the pinned native scripts allow-listed.
+- The generated `contextweave.cmd` shim successfully ran `index <fixture> --json`; output identified `ContextWeave`, command `index`, and seven indexed files.
+- The consumer test used local files under the OS temp directory and left `package.json`, `package-lock.json`, and tracked workspace files unchanged.
+- Repeated the tarball install after updating README/install guidance: package `contextweave@0.1.0` installed 9 packages and the command again returned `ContextWeave`, `index`, seven files.
+- `docs/installation.md` now separates checkout setup from local tarball validation and explicitly records that registry/global installation and other platforms remain unverified.
+- After lifecycle and installation-doc updates, the final Node 24 `npm test` passed (10 files / 58 tests), `npm run build` passed, `npm pack --dry-run` passed, and `git diff --check` passed.
+
+## Dashboard browser walkthrough results — 2026-12-07
+- Ran `node dist/cli/index.js dashboard examples/fixture --task 'formatTitle normalizeTitle' --budget 10000 --models examples/models.json --task-kind edit --reasoning-effort medium --output-tokens 1000 --benchmark benchmarks/results/contextweave-fixture.json --out <temp html>`; the CLI generated a 26,861-byte standalone report outside the fixture.
+- Opened the report in a fresh local Chrome window. The rendered page showed ContextWeave identity, 7 indexed files, 22 AST symbols, 3 reuse candidate groups, 231 structural comparisons, 88.25% token reduction, a 1,821-token eligible baseline, a 214-token selected bundle, and the local example route recommendation.
+- The benchmark panel showed the checked-in fixture digest and baseline, task-only, and expanded rows. The symbol filter narrowed the AST table to `formatTitle`; the matching reuse evidence remained visible.
+- The report visibly labels that selected file paths and evidence roles are shown without source contents. A static artifact check found no external script, stylesheet, or fetch reference. This walkthrough did not inspect browser network tooling or exercise a malicious-input browser case; those boundaries remain covered by unit/CLI contracts or unverified as noted elsewhere.
+
+## Verification stability follow-up — 2026-12-07
+- The required default `npm test` initially had 57/58 passing because the three-case, repeated-sampling benchmark contract test exceeded Vitest's default 5-second timeout under 10 parallel workers. The same test passed alone in 2.1 seconds, confirming parallel worker contention.
+- Set a test-specific 15-second timeout for that repeat-heavy contract. The default `npm test` then passed all 10 files / 58 tests in 5.08 seconds; `npm run build` and `git diff --check` passed under the checksum-verified Node 22.23.5 runtime.
+
+## CLI benchmark command results — 2026-12-07
+- Focused CLI tests passed (10 tests), covering help, schema-v2 JSON, external report output, required-context miss reporting, invalid manifest fields, missing/duplicate options, output-root refusal, and overwrite refusal.
+- The built CLI emitted ContextWeave schema-v2 evidence for all three tasks; expanded retrieval had no required-path misses.
+- `npm run benchmark` ran twice through the CLI with the stable digest `d8dc40d08909903f1d9e4fd7ca7a86fc65fda38549683ecb8acd8b57fd4741ae`. The report still includes variable timing samples and required-path misses for task-only retrieval.
+- The packed `contextweave@0.1.0` tarball installed in a clean temporary consumer under Node 26.14.0; its `contextweave.cmd benchmark` emitted the three-case report and wrote it outside the analyzed fixture.
+- Official Node 24.23.0 Windows x64 archive checksum matched `7f8cb5585b380e593928948c25f94dedea987f5f5a8d51fbbf3b2a1511cc8772`. Clean installs (50 packages, zero vulnerabilities), tests (10 files / 62 tests), and builds passed on Node 24.23.0 and Node 22.23.5.
+- The latest timing medians are documented in `docs/benchmarks.md`; latency varies and remains excluded from the stable digest.
+- The candidate-only compatibility API refuses truncated results and directs callers to the completeness-reporting analysis API.
 - `npm test` — Vitest unit and CLI contract tests.
 - `npm run build` — TypeScript production build and declaration checks.
 - Check package name, `contextweave` bin, README commands, CLI banners, and evidence logs for consistent ContextWeave identity.
@@ -45,7 +101,7 @@
 - Unit tests confirm index/reuse/compile/route evidence renders, malicious task/symbol strings are escaped, and raw source sentinel text is absent.
 - CLI tests confirm report creation outside the analyzed root, refusal inside the root, refusal to overwrite, and malformed model catalog rejection.
 - The generated report has no remote dependencies; the dashboard command does not start a server.
-- MCP currently has a design plan only; no protocol tests or runtime support are claimed.
+- At this historical dashboard checkpoint, MCP had a design plan only. The later MCP milestone results below supersede that status.
 
 ## Dashboard verification plan
 - Verify the HTML contains accessible sections and safely escaped metadata, with no source body, serialized context bundle, or remote resources.
@@ -65,3 +121,23 @@
 - `npm pack --dry-run --json` passed for `contextweave@0.1.0` with the `contextweave` binary target.
 - `npm run benchmark` passed twice; both generated files had SHA-256 `B92F6055550AB5BCBBBD46380F05F0D0EB7882BBF650EFCA6AD5CE084D81A454`.
 - `git diff --check` passed. A scoped Codex Security diff scan reviewed all 9 changed files against `b222708` and completed with zero findings.
+
+## Ranked structural reuse verification plan
+- Confirm exact matches retain existing source evidence and score semantics.
+- Use Tree-sitter fixtures with renamed identifiers, changed operators/literals, incompatible arities, and unrelated structures to verify normalization, signature gating, and ranking.
+- Verify search-limit truncation is deterministic and explicitly reported.
+- Verify CLI JSON/text and dashboard display scores and source paths without serializing internal AST feature vectors.
+- Run `npm test`, `npm run build`, demo, package dry run, and a focused security diff scan.
+
+## Current sprint continuation verification — 2026-12-07
+- `npm run benchmark` followed by the benchmark invoked in `scripts/demo.ps1` produced the same `reproducibilitySha256`: `d8dc40d08909903f1d9e4fd7ca7a86fc65fda38549683ecb8acd8b57fd4741ae`. The report digest excludes variable timing fields.
+- `scripts/demo.ps1` exited 0 and showed all nine strategy measurements across three tasks, the indexed p-limit import `../yocto-queue/index.js`, the selected queue file with role `dependency`, required-context retention/omissions, and the no-bundle budget-conflict result. The p-limit case was 1,820 baseline tokens / 2 of 2 required paths; 987 task-only / 1 of 2; 1,465 expanded / 2 of 2. This is file-retention evidence, not repair correctness.
+- `npm ci`, `npm test`, and `npm run build` passed under Node 22.23.5 and Node 24.23.0; each test run passed 11 files / 64 tests, and each clean install reported zero vulnerabilities. `git diff --check` passed.
+- Protocol smoke passed using the official SDK client against the compiled server in `tests/mcp.test.ts`; packaged-server smoke separately connected to the server installed from the tarball and returned the p-limit and yocto-queue paths at 1,465 tokens.
+- `codex mcp list` showed the registered `contextweave` server. An initial headless tool call with `approval_policy="never"` was denied by the approval gate. A later `codex exec --sandbox read-only --ephemeral --json --config 'mcp_servers.contextweave.tools.compile_context.approval_mode="approve"' ...` completed successfully and returned both required files (1,465 tokens). These are distinct host and protocol results.
+- Local tarball: `contextweave-0.1.0.tgz`, Node 22.23.5, SHA-256 `bc0389d1135471a704da42408e88a1e3cc0a5b2ea9f2a5761d54c75fe8f6e00b`; 36 packaged files include CLI/MCP output and exclude `src/` and `tests/`. Fresh consumer install added 12 packages with zero vulnerabilities. Exact usage and results are in `docs/installation.md`.
+- Official GfG access/challenge page was rechecked and lists the five public 100-point criteria, required submission artifacts, and a one-month-from-workshop deadline. Exact checkpoint names and invite-specific details remain unpublished/private; no ContextWeave score is claimed.
+- No Git remote exists, so GitHub CI status is unavailable. The completed Codex Security diff review and observed model/effort follow below.
+- The earlier dashboard walkthrough succeeded. This continuation's browser attempt to reopen the existing `file:` report was blocked by browser policy, so there is no new visual walkthrough result.
+- Codex Security diff scan `ce425770-37d9-479e-a589-5921e2fad31f` completed over 42/42 changed files with zero findings; scan model/effort were observable as `gpt-6-luna` / `high`. Snapshot digest: `codex-security-snapshot/v1:sha256:3bf3aa4dadc57c6a4c35502ba99224a11c6a665dc7e66f9e8500919f6cb15e25`. Daybreak access was `not_granted`; the local scan still completed. Limits are listed in `06-review.md`.
+- Scoped MCP commit `ce1fa3b` (`feat(mcp): add read-only context compilation server`) includes only the adapter, protocol test, SDK dependencies, and MCP/install documentation. The remainder of the benchmark/reuse work remains uncommitted because its CLI hunks are interleaved.

@@ -8,12 +8,15 @@ const sample: DashboardData = {
   indexedFileCount: 2,
   symbols: [{ name: "normalizeTitle", kind: "function", signature: "function normalizeTitle/1", path: "src/shared.js", startLine: 1 }],
   reuseCandidates: [{
+    matchType: "structural",
+    score: 0.82,
     explanation: "Matching normalized AST; review behavior independently.",
     symbols: [
       { name: "normalizeTitle", signature: "function normalizeTitle/1", path: "src/one.js", startLine: 1 },
       { name: "normalizeTitle", signature: "function normalizeTitle/1", path: "src/two.js", startLine: 3 },
     ],
   }],
+  reuseSearch: { comparisonsPerformed: 3, truncated: false },
   compilation: {
     status: "ready",
     inputTokenEstimate: 1000,
@@ -32,11 +35,42 @@ describe("renderDashboard", () => {
     expect(html).toContain("<span>Indexed files</span><strong>2</strong>");
     expect(html).toContain("normalizeTitle");
     expect(html).toContain("review behavior independently");
+    expect(html).toContain("No benchmark report supplied");
+    expect(html).toContain("Structural comparisons");
+    expect(html).toContain("82%");
+    expect(html).toContain("Structural");
     expect(html).toContain("1,000");
     expect(html).toContain("reasoning-large");
     expect(html).toContain("Filter symbols and reuse evidence");
     expect(html).not.toContain("DO_NOT_RENDER_SOURCE_BODY");
     expect(html).not.toContain("Compiled context bundle");
+  });
+
+  it("renders supplied benchmark retention, latency, and omission evidence safely", () => {
+    const html = renderDashboard({
+      ...sample,
+      benchmark: {
+        fixture: "fixture <local>",
+        encoding: "cl100k_base",
+        reproducibilitySha256: "a".repeat(64),
+        cases: [{
+          id: "task",
+          task: "formatTitle <safe>",
+          requiredPaths: ["src/shared.js"],
+          measurements: [
+            { strategy: "task_only", status: "ready", inputTokens: 50, outputTokens: 20, latency: { medianMs: 0.5, minMs: 0.4, maxMs: 0.6, sampleCount: 5 }, requiredContext: { retentionPercentage: 0, retainedPaths: [], missingPaths: ["src/shared.js"] }, omittedFiles: [{ path: "src/shared.js", reason: "not selected <safe>" }] },
+          ],
+        }],
+      },
+    });
+
+    expect(html).toContain("Retrieval benchmark");
+    expect(html).toContain("task_only");
+    expect(html).toContain("0.5 ms");
+    expect(html).toContain("src/shared.js: not selected &lt;safe&gt;");
+    expect(html).not.toContain("fixture <local>");
+    expect(html).toContain("fixture &lt;local&gt;");
+    expect(html).not.toContain("formatTitle <safe>");
   });
 
   it("escapes task and symbol metadata before writing HTML", () => {

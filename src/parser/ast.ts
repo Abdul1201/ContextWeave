@@ -18,6 +18,10 @@ export interface ParsedSymbol extends SourceLocation {
   signature: string;
   /** Internal syntax fingerprint; do not expose in CLI output or logs. */
   normalizedAst: string;
+  /** Internal structural evidence; excludes identifier and literal contents. */
+  astFeatures: string[];
+  /** Tree-sitter parameter count for callables, otherwise null. */
+  parameterCount: number | null;
 }
 
 export interface ParsedImport extends SourceLocation {
@@ -78,6 +82,28 @@ function canonicalize(node: Parser.SyntaxNode): string {
   return `${node.type}[${children.join(" ")}]`;
 }
 
+function structuralLabel(node: Parser.SyntaxNode): string {
+  if (node.type === "comment") return "";
+  return node.isNamed ? `node:${node.type}` : `token:${node.text}`;
+}
+
+function structuralFeatures(node: Parser.SyntaxNode): string[] {
+  const features: string[] = [];
+  const visit = (current: Parser.SyntaxNode): void => {
+    if (current.type === "comment") return;
+    const parentLabel = structuralLabel(current);
+    if (parentLabel) features.push(parentLabel);
+    for (const child of current.children) {
+      if (child.type === "comment") continue;
+      const childLabel = structuralLabel(child);
+      if (parentLabel && childLabel) features.push(`edge:${parentLabel}>${childLabel}`);
+      visit(child);
+    }
+  };
+  visit(node);
+  return features;
+}
+
 function declarationName(node: Parser.SyntaxNode): string | undefined {
   const nameNode = node.childForFieldName("name");
   if (nameNode) return nameNode.text;
@@ -111,6 +137,11 @@ function signatureFor(node: Parser.SyntaxNode, kind: string, name: string): stri
   return `${kind} ${name}/${parameterCount}`;
 }
 
+function parameterCountFor(node: Parser.SyntaxNode): number | null {
+  const parameters = parameterNode(node);
+  return parameters ? parameters.namedChildren.filter((parameter) => !parameter.isExtra).length : null;
+}
+
 function pushSymbols(node: Parser.SyntaxNode, output: ParsedSymbol[]): void {
   const kind = kindForNode(node);
   const name = declarationName(node);
@@ -120,6 +151,8 @@ function pushSymbols(node: Parser.SyntaxNode, output: ParsedSymbol[]): void {
       kind,
       signature: signatureFor(node, kind, name),
       normalizedAst: createHash("sha256").update(canonicalize(node)).digest("hex"),
+      astFeatures: structuralFeatures(node),
+      parameterCount: parameterCountFor(node),
       ...lineSpan(node),
     });
   }

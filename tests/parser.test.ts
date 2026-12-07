@@ -29,6 +29,15 @@ describe("parseSource", () => {
     expect(parsed.symbols[0].signature).toBe("function add/2");
   });
 
+  it("derives privacy-safe structural features from Tree-sitter nodes and retains syntax operators", () => {
+    const parsed = parseSource("src/math.js", "function add(left, right) { return left + 5; }");
+    const symbol = parsed.symbols[0];
+
+    expect(symbol.parameterCount).toBe(2);
+    expect(symbol.astFeatures).toContain("token:+");
+    expect(symbol.astFeatures.some((feature) => feature.includes("left") || feature.includes("5"))).toBe(false);
+  });
+
   it("keeps block-local variables out of repository-level symbols", () => {
     const parsed = parseSource("src/math.js", "export function add(a, b) { const temporary = a + b; return temporary; }");
 

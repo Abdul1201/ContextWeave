@@ -78,4 +78,79 @@ describe("ContextWeave dashboard CLI", () => {
     expect(code).toBe(1);
     expect(errors[0]).toContain("models array");
   });
+
+  it("includes a validated benchmark report supplied by the caller", async () => {
+    const { workspace, root, output } = await makeProject();
+    const benchmarkPath = path.join(workspace, "benchmark.json");
+    const measurement = (strategy: string, retained: string[], missing: string[]) => ({
+      strategy,
+      status: "ready",
+      inputTokens: 20,
+      outputTokens: 8,
+      reductionPercentage: 60,
+      selectedFiles: [{ path: "index.js", roles: ["task_match"], matchedTerms: ["answer"], relevanceScore: 5 }],
+      omittedFiles: [{ path: "unused.js", reason: "not selected <by strategy>" }],
+      requiredContext: { requiredPaths: ["index.js"], retainedPaths: retained, missingPaths: missing, retentionPercentage: retained.length ? 100 : 0 },
+      latency: { sampleCount: 5, medianMs: 0.5, minMs: 0.4, maxMs: 0.6 },
+      bundleSha256: "b".repeat(64),
+    });
+    await writeFile(benchmarkPath, JSON.stringify({
+      product: "ContextWeave",
+      schemaVersion: 2,
+      fixture: "licensed fixture <demo>",
+      encoding: "cl100k_base",
+      tokenBudget: 100_000,
+      reproducibilitySha256: "a".repeat(64),
+      cases: [{
+        id: "answer-task",
+        task: "answer",
+        requiredPaths: ["index.js"],
+        measurements: [measurement("repository_baseline", ["index.js"], []), measurement("task_only", [], ["index.js"]), measurement("expanded", ["index.js"], [])],
+      }],
+    }));
+
+    const args = [...dashboardArgs(root, output), "--benchmark", benchmarkPath];
+    const code = await runCli(args, { stdout: () => undefined, stderr: () => undefined });
+    const html = await readFile(output, "utf8");
+
+    expect(code).toBe(0);
+    expect(html).toContain("Retrieval benchmark");
+    expect(html).toContain("task_only");
+    expect(html).toContain("0.5 ms");
+    expect(html).toContain("unused.js: not selected &lt;by strategy&gt;");
+    expect(html).toContain("licensed fixture &lt;demo&gt;");
+    expect(html).not.toContain("licensed fixture <demo>");
+  });
+
+  it("rejects a malformed benchmark report without writing a dashboard", async () => {
+    const { workspace, root, output } = await makeProject();
+    const benchmarkPath = path.join(workspace, "benchmark.json");
+    await writeFile(benchmarkPath, JSON.stringify({ product: "Other", schemaVersion: 2 }));
+    const errors: string[] = [];
+
+    const code = await runCli([...dashboardArgs(root, output), "--benchmark", benchmarkPath], {
+      stdout: () => undefined,
+      stderr: (value) => errors.push(value),
+    });
+
+    expect(code).toBe(1);
+    expect(errors.join(" ")).toContain("invalid ContextWeave schema");
+    await expect(readFile(output, "utf8")).rejects.toThrow();
+  });
+
+  it("rejects benchmark report files above the size limit", async () => {
+    const { workspace, root, output } = await makeProject();
+    const benchmarkPath = path.join(workspace, "oversized-benchmark.json");
+    await writeFile(benchmarkPath, " ".repeat(2_000_001));
+    const errors: string[] = [];
+
+    const code = await runCli([...dashboardArgs(root, output), "--benchmark", benchmarkPath], {
+      stdout: () => undefined,
+      stderr: (value) => errors.push(value),
+    });
+
+    expect(code).toBe(1);
+    expect(errors.join(" ")).toContain("no larger than 2 MB");
+    await expect(readFile(output, "utf8")).rejects.toThrow();
+  });
 });

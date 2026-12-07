@@ -4,12 +4,17 @@
     {
       "id": "format-title",
       "task": "formatTitle",
-      "expectedPaths": ["src/format.js", "src/shared.js", "tests/shared.test.js"]
+      "requiredPaths": ["src/format.js", "src/shared.js", "tests/shared.test.js"]
     },
     {
       "id": "report-category",
       "task": "summarizeCategory",
-      "expectedPaths": ["src/reporting.js"]
+      "requiredPaths": ["src/reporting.js"]
+    },
+    {
+      "id": "p-limit-real-world",
+      "task": "pLimit concurrency",
+      "requiredPaths": ["third-party/p-limit/index.js", "third-party/yocto-queue/index.js"]
     }
   ]
 }

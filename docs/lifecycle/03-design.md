@@ -80,6 +80,27 @@ Provide a local CLI that can explain where reusable JavaScript/TypeScript code l
 - Execute the documented command twice and compare generated JSON byte-for-byte; run `npm test` and `npm run build`.
 - Review fixture licensing/provenance, checked-in result freshness, deterministic ordering, and claims in README/evidence documentation.
 
+### CLI benchmark command design — 2026-12-07
+
+#### Acceptance criteria
+- Add `contextweave benchmark <repository> --tasks <manifest.json> [--out <report.json>] [--json]` to the public help and installed CLI.
+- Accept the checked-in manifest shape (`fixture` label plus `cases`) and reject malformed or oversized manifests before indexing/measurement. Bound case count and field sizes to keep untrusted inputs from creating unbounded benchmark work.
+- Reuse `indexRepository` and `runRetrievalBenchmark`; preserve the existing report schema, stable digest, production serializer, tokenizer, timing strategy, and explicit required-path miss reporting.
+- `--json` prints the complete schema-v2 report. Optional `--out` writes the same report with exclusive creation and refuses a destination inside the analyzed repository. Do not overwrite an existing file.
+- Convert `npm run benchmark` to call the CLI workflow so the npm script and installed binary exercise the same command implementation.
+- Add CLI tests for successful JSON/report output, malformed manifests, unknown/missing/duplicate flags, output-root escape prevention, and overwrite refusal.
+
+#### Design decisions
+- Keep benchmark measurement pure in `src/benchmark/benchmark.ts`; implement only manifest parsing, indexing orchestration, formatting, and artifact writing in `src/cli/run.ts`.
+- Extract the dashboard's existing canonical-parent/root-boundary/exclusive-write logic into one private CLI artifact writer and reuse it for dashboard and benchmark outputs.
+- Treat a required-path miss as benchmark evidence, not a command crash. The report must retain the miss and exit normally so experiments can record regressions.
+- Keep npm's fixture manifest as the canonical example; `fixture` is a report label and never a filesystem path used to select the repository.
+
+#### Verification plan
+- First add failing CLI tests for the command, manifest contract, output boundary, and exclusive create.
+- Run focused CLI/benchmark tests; then `npm test`, `npm run build`, `npm run benchmark` twice and compare stable digest/JSON, demo, package dry-run, and `git diff --check`.
+- Run the built CLI against a temporary fixture and the checked-in licensed fixture. Confirm no generated artifact is placed within the analyzed repository and no source file changes.
+
 ## Model advisor and dry-run routing design
 
 ### Acceptance criteria
@@ -139,4 +160,61 @@ Provide a local CLI that can explain where reusable JavaScript/TypeScript code l
 - Apply defaults for maximum directory entries, eligible files, aggregate source/context bytes, recursion depth, `.gitignore` bytes, and `.gitignore` rules. Check limits before adding paths, reading eligible content, or descending into another directory.
 - Preserve the existing 1 MB per-file skip behavior. Report exceeded aggregate limits with a specific error and stop indexing rather than returning a silently incomplete index.
 - Tests will use smaller stricter limit values to verify each boundary without creating huge fixtures. No parser, reuse, compiler, or router helper is needed; existing interfaces are sufficient.
+
+## Ranked structural reuse
+- Keep current exact normalized-AST groups as `matchType: exact`, score 1.0, and preserve the legacy `findReuseCandidates(index)` API as a wrapper.
+- Add `analyzeReuseCandidates(index, { maxComparisons? })` with candidates, performed-comparison count, and truncation status. Limits may tighten but never raise a finite default; cap returned candidates and report truncation.
+- Preserve `findReuseCandidates` for source compatibility but throw with guidance to the detailed analyzer if its bounded result is truncated, so the legacy array-only API cannot silently hide incompleteness.
+- Tree-sitter emits internal AST features from node kinds and syntax tokens. Identifier and literal contents are normalized; node kinds and anonymous syntax operators remain. Compare feature multisets with Jaccard similarity.
+
+## Licensed retrieval fixture
+- Add pinned upstream JavaScript sources under a dedicated subdirectory of the existing offline fixture. Keep source licenses and provenance in adjacent fixture documentation.
+- Adapt only p-limit's bare package import to a relative path to the vendored yocto-queue module; note the exact one-line adaptation and source commits.
+- Add a manifest case for `pLimit` with the p-limit and queue paths as required context. Existing benchmark runner/compiler behavior remains shared so baseline, task-only, and expanded measurements stay comparable.
+- Preserve schema-v2 report structure; the new case is appended to the same fixture report. Update docs with the generated values and label all results as local fixture measurements.
+
+## Runtime compatibility verification
+- Use an official, pinned Node 22 Windows x64 archive and verify its SHA-256 before extraction to a temporary directory. Do not alter package metadata or system PATH.
+- Invoke the existing npm CLI JavaScript through the explicit Node 22 executable for clean install, tests, and build; repeat using the installed Node 24 executable to restore the workspace dependency tree.
+- Record local runtime outcomes only. Remote CI execution remains separate evidence.
+
+## Packed package installation verification
+- Use `npm pack --pack-destination <temp>` from the repository after a successful build, then install the tarball into a fresh temporary consumer using explicit pinned Node 24/npm executables.
+- Grant install scripts only for the pinned Tree-sitter/esbuild packages listed by the project's native dependency policy; do not run project scripts from the analyzed fixture.
+- Invoke the consumer's generated `contextweave` command to index the checked-in fixture as JSON. Verify the command identity, result product name, and successful exit.
+- Document separate checkout and local-tarball steps in `docs/installation.md`; do not imply registry publication or remote installation.
+- Structural suggestions are individual symbol pairs, require matching declaration kind and parameter arity (both null for non-callables), and use a documented minimum similarity threshold. Exact pairs are excluded from structural duplication.
+
+## Benchmark evidence quality
+- Add `repository_baseline` to the shared compiler strategy enum so baseline serialization and token counting use the same production path as retrieval. It selects all safe eligible files and returns normal omission reasons.
+- Rename the benchmark manifest path contract to `requiredPaths`. For every strategy, report retained/missing required paths and retention percentage (`null` when none are required), selected files, omission path/reasons, token counts, and status. Do not pass required paths into retrieval because that would force the answer.
+- Time a warmup plus five measured compiler runs per strategy with `performance.now()`; report median/min/max milliseconds and sample count. Timing fields vary by run and are not part of the canonical reproducibility digest.
+- Compute a SHA-256 reproducibility digest from the stable report payload (case metadata, selected paths/roles, omissions, token/status/retention fields, and bundle hashes), excluding latency and the digest itself.
+- Extend standalone dashboard input with optional `--benchmark <report.json>`. Validate the ContextWeave schema and render strategy/token/latency/retention/omission evidence. If absent, state that no benchmark report was supplied. Never silently load the package fixture for an unrelated analyzed repository.
+- Update the demo to run the benchmark and print each task's three strategies and results before the existing compile/budget-conflict demonstration.
+- Tests cover baseline compilation, required-path manifests/retention per strategy, omissions, repeated latency samples, stable digest across runs, malformed dashboard benchmark data, report escaping, and demo behavior.
+- Candidate results add exact/structural match type and exact/compatible signature compatibility. Sort by score descending, exact first on ties, then normalized path and source line. Hide fingerprint/features/arity from user-facing output.
+- CLI and dashboard surface score, match type, and search completeness; no output claims behavioral equivalence. Test normalization/operator retention, arity compatibility, ranking stability, caps/truncation, and serialization privacy.
 - Verification includes indexer unit tests, full `npm test`, `npm run build`, fixture demo, benchmark determinism, and security diff review. Confirm existing supported code still parses using the shared Tree-sitter parser.
+
+## Ranked structural reuse evidence
+- Preserve the current exact normalized-AST grouping as `matchType: exact` with score `1.0`.
+- During the existing Tree-sitter symbol traversal, derive an internal ordered multiset of structural edge features. Preserve AST node kinds and syntax operators while normalizing identifier and literal contents; do not parse source with regex or reparse code in the reuse module.
+- Derive callable arity directly from the parameter AST node. Structural comparisons are allowed only when declaration kind and callable arity match; non-callable declarations compare only to the same kind with no arity.
+- Score compatible structures with multiset Jaccard similarity over AST edge features. This is a syntactic ranking score, not semantic equivalence, type compatibility, or a probability.
+- Bound comparisons with a configurable lower-only `maxComparisons` limit and return explicit `comparisonsPerformed`/`truncated` metadata so large repositories never silently imply complete ranking.
+- Rank by score descending, exact-match precedence on ties, then stable path and line ordering. Include source locations and a plain explanation for each candidate.
+- Keep AST shape/arity fields internal; strip them from index JSON and reuse candidate symbols. CLI and dashboard render score/match type but never internal syntax data.
+- Tests cover exact preservation, identifier/comment/literal normalization, operator and arity differences, score ordering, deterministic truncation, and safe evidence display.
+
+## Benchmark security remediation design — 2026-12-07
+- Human-readable benchmark fields use a character-wise encoder that renders C0/C1 control code points as visible Unicode escape text. JSON output remains standard JSON serialization.
+- Report validation rejects more than 25 cases and more than 1,000 required/retained/missing paths per measurement. It verifies path set consistency and uniqueness.
+- Membership and subset checks build sets once and perform linear scans; report byte limits remain a separate CLI boundary.
+- Tests cover terminal controls, oversized schema arrays, duplicate path sets, and acceptance of the actual generated report.
+
+## MCP and judge handoff design — 2026-12-07
+- Use the official MCP TypeScript SDK v2, local stdio transport, one `compile_context` tool, and the same `indexRepository` / `compileContext` functions used by the CLI. No server-side HTTP endpoint or provider call.
+- Accept only bounded repository path, task, budget, and required-path arguments. Let the bounded indexer resolve and enforce in-root traversal; do not execute repository files. Return compile status, file/provenance/token evidence, and the bundle only as a caller-requested MCP result. Never log arguments or context.
+- Use the SDK client to initialize, list, invoke, and close a spawned server process. Assert stdout contains protocol frames only and malformed arguments are rejected.
+- Document the public challenge's five scoring categories and points, cite the source pages, provide a two-minute demo, and separate protocol verification from real host verification.

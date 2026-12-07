@@ -7,8 +7,30 @@ export interface DashboardSymbol {
 }
 
 export interface DashboardReuseCandidate {
+  matchType: "exact" | "structural";
+  score: number;
   explanation: string;
   symbols: Array<Pick<DashboardSymbol, "name" | "signature" | "path" | "startLine">>;
+}
+
+export interface DashboardBenchmarkReport {
+  fixture: string;
+  encoding: string;
+  reproducibilitySha256: string;
+  cases: Array<{
+    id: string;
+    task: string;
+    requiredPaths: string[];
+    measurements: Array<{
+      strategy: string;
+      status: string;
+      inputTokens: number;
+      outputTokens: number | null;
+      latency: { medianMs: number; minMs: number; maxMs: number; sampleCount: number };
+      requiredContext: { retentionPercentage: number | null; retainedPaths: string[]; missingPaths: string[] };
+      omittedFiles: Array<{ path: string; reason: string }>;
+    }>;
+  }>;
 }
 
 export interface DashboardData {
@@ -18,6 +40,8 @@ export interface DashboardData {
   indexedFileCount: number;
   symbols: DashboardSymbol[];
   reuseCandidates: DashboardReuseCandidate[];
+  reuseSearch: { comparisonsPerformed: number; truncated: boolean };
+  benchmark?: DashboardBenchmarkReport;
   compilation: {
     status: string;
     inputTokenEstimate: number;
@@ -57,13 +81,31 @@ export function renderDashboard(data: DashboardData): string {
     `${symbol.name} ${symbol.kind} ${symbol.signature} ${symbol.path}`,
   )).join("\n");
   const reuseRows = data.reuseCandidates.flatMap((candidate) => candidate.symbols.map((symbol) => tableRow(
-    [symbol.name, symbol.signature, `${symbol.path}:${symbol.startLine}`, candidate.explanation],
-    `${symbol.name} ${symbol.signature} ${symbol.path} ${candidate.explanation}`,
+    [symbol.name, candidate.matchType, `${Math.round(candidate.score * 100)}%`, symbol.signature, `${symbol.path}:${symbol.startLine}`, candidate.explanation],
+    `${symbol.name} ${candidate.matchType} ${candidate.score} ${symbol.signature} ${symbol.path} ${candidate.explanation}`,
   ))).join("\n");
   const selectedRows = data.compilation.selectedFiles.map((file) => tableRow(
     [file.path, file.roles.join(", ")],
     `${file.path} ${file.roles.join(" ")}`,
   )).join("\n");
+  const benchmarkRows = data.benchmark?.cases.flatMap((benchmarkCase) => benchmarkCase.measurements.map((measurement) => {
+    const outputTokens = measurement.outputTokens === null ? "Unavailable" : number(measurement.outputTokens);
+    const retention = measurement.requiredContext.retentionPercentage === null
+      ? "n/a"
+      : `${measurement.requiredContext.retentionPercentage.toFixed(2)}%`;
+    const missing = measurement.requiredContext.missingPaths.join(", ") || "None";
+    const omissions = measurement.omittedFiles.map((item) => `${item.path}: ${item.reason}`).join("; ") || "None";
+    return tableRow([
+      benchmarkCase.task,
+      measurement.strategy,
+      measurement.status,
+      `${number(measurement.inputTokens)} → ${outputTokens}`,
+      `${number(measurement.latency.medianMs)} ms (${number(measurement.latency.minMs)}–${number(measurement.latency.maxMs)}, n=${measurement.latency.sampleCount})`,
+      retention,
+      missing,
+      omissions,
+    ], `${benchmarkCase.task} ${benchmarkCase.requiredPaths.join(" ")} ${measurement.strategy} ${missing} ${omissions}`);
+  })).join("\n") ?? "";
   const selectedModel = data.route.modelId
     ? `${data.route.modelId}${data.route.provider ? ` (${data.route.provider})` : ""}`
     : "No model selected";
@@ -122,6 +164,7 @@ export function renderDashboard(data: DashboardData): string {
         <div class="metric"><span>Indexed files</span><strong>${number(data.indexedFileCount)}</strong></div>
         <div class="metric"><span>AST symbols</span><strong>${number(data.symbols.length)}</strong></div>
         <div class="metric"><span>Reuse candidate groups</span><strong>${number(data.reuseCandidates.length)}</strong></div>
+        <div class="metric"><span>Structural comparisons</span><strong>${number(data.reuseSearch.comparisonsPerformed)}${data.reuseSearch.truncated ? " · truncated" : ""}</strong></div>
         <div class="metric"><span>Context reduction</span><strong>${reduction}</strong></div>
       </div>
     </section>
@@ -138,6 +181,13 @@ export function renderDashboard(data: DashboardData): string {
       <div class="route"><div><p><span class="muted">Status</span> ${escapeHtml(data.route.status)}</p><p><span class="muted">Sample profile</span> ${escapeHtml(selectedModel)}</p></div><p>${escapeHtml(data.route.explanation)}</p></div>
       <p class="muted">Illustrative local recommendation from the checked-in example catalog. No provider is contacted.</p>
     </section>
+    <section aria-labelledby="benchmark-heading">
+      <h2 id="benchmark-heading">Retrieval benchmark</h2>
+      ${data.benchmark
+        ? `<p class="muted">Fixture: ${escapeHtml(data.benchmark.fixture)} · Encoding: ${escapeHtml(data.benchmark.encoding)} · Stable digest: <code>${escapeHtml(data.benchmark.reproducibilitySha256)}</code></p>
+      <div class="table-wrap"><table><caption>Measured baseline, task-only, and expanded retrieval evidence. Latency is local compiler time and varies between runs.</caption><thead><tr><th scope="col">Task</th><th scope="col">Strategy</th><th scope="col">Status</th><th scope="col">Input → output tokens</th><th scope="col">Median latency</th><th scope="col">Required context retained</th><th scope="col">Missing required paths</th><th scope="col">Omissions and reasons</th></tr></thead><tbody>${benchmarkRows || "<tr><td colspan=\"8\" class=\"muted\">No benchmark cases are present.</td></tr>"}</tbody></table></div>`
+        : "<p class=\"muted\">No benchmark report supplied. Pass --benchmark with a ContextWeave report to include comparison evidence.</p>"}
+    </section>
     <section aria-labelledby="symbols-heading">
       <h2 id="symbols-heading">AST symbols</h2>
       <label for="evidence-filter">Filter symbols and reuse evidence</label>
@@ -146,8 +196,8 @@ export function renderDashboard(data: DashboardData): string {
     </section>
     <section aria-labelledby="reuse-heading">
       <h2 id="reuse-heading">Reuse evidence</h2>
-      <p class="muted">Exact normalized AST matches are review candidates, not claims of behavioral equivalence.</p>
-      <div class="table-wrap"><table><caption>Declarations grouped by identical normalized syntax.</caption><thead><tr><th scope="col">Name</th><th scope="col">Signature</th><th scope="col">Location</th><th scope="col">Evidence</th></tr></thead><tbody>${reuseRows || "<tr><td colspan=\"4\" class=\"muted\">No reuse candidates found.</td></tr>"}</tbody></table></div>
+      <p class="muted">AST similarity and signature compatibility are review evidence, not claims of behavioral equivalence. ${data.reuseSearch.truncated ? "The bounded search was truncated; results may be incomplete." : "Search completed within configured bounds."}</p>
+      <div class="table-wrap"><table><caption>Exact and structural syntax evidence with score and source locations.</caption><thead><tr><th scope="col">Name</th><th scope="col">Match</th><th scope="col">Score</th><th scope="col">Signature</th><th scope="col">Location</th><th scope="col">Evidence</th></tr></thead><tbody>${reuseRows || "<tr><td colspan=\"6\" class=\"muted\">No reuse candidates found.</td></tr>"}</tbody></table></div>
     </section>
   </main>
   <footer>Generated locally by ContextWeave. This report contains metadata and evidence, not source bodies.</footer>

@@ -9,7 +9,7 @@ export interface CompileOptions {
   task: string;
   budget: number;
   requiredPaths?: string[];
-  retrievalStrategy?: "task_only" | "expanded";
+  retrievalStrategy?: "repository_baseline" | "task_only" | "expanded";
 }
 
 export interface SelectedContextFile {
@@ -50,7 +50,7 @@ export interface CompileResult {
   bundle?: string;
 }
 
-type FileRole = "task_match" | "dependency" | "related_test" | "instruction" | "project_metadata" | "required";
+type FileRole = "task_match" | "dependency" | "related_test" | "instruction" | "project_metadata" | "required" | "eligible repository context";
 
 interface MutableSelection {
   roles: Set<FileRole>;
@@ -262,16 +262,20 @@ export function compileContext(index: RepositoryIndex, options: CompileOptions):
   const terms = taskTerms(taskText);
   const seedScores = new Map<string, { score: number; matchedTerms: Set<string> }>();
 
-  for (const symbol of index.symbols) {
-    const scored = scoreSymbol(symbol.path, symbol.name, symbol.signature, terms);
-    if (scored.score === 0) continue;
-    const fileScore = seedScores.get(symbol.path) ?? { score: 0, matchedTerms: new Set<string>() };
-    fileScore.score = Math.max(fileScore.score, scored.score);
-    for (const term of scored.matchedTerms) fileScore.matchedTerms.add(term);
-    seedScores.set(symbol.path, fileScore);
-  }
-  for (const [filePath, match] of seedScores) {
-    addSelection(selection, filePath, "task_match", match.matchedTerms, match.score);
+  if (retrievalStrategy === "repository_baseline") {
+    for (const filePath of safeContent.keys()) addSelection(selection, filePath, "eligible repository context");
+  } else {
+    for (const symbol of index.symbols) {
+      const scored = scoreSymbol(symbol.path, symbol.name, symbol.signature, terms);
+      if (scored.score === 0) continue;
+      const fileScore = seedScores.get(symbol.path) ?? { score: 0, matchedTerms: new Set<string>() };
+      fileScore.score = Math.max(fileScore.score, scored.score);
+      for (const term of scored.matchedTerms) fileScore.matchedTerms.add(term);
+      seedScores.set(symbol.path, fileScore);
+    }
+    for (const [filePath, match] of seedScores) {
+      addSelection(selection, filePath, "task_match", match.matchedTerms, match.score);
+    }
   }
 
   const missingRequiredFiles: string[] = [];

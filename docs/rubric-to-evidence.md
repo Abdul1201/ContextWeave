@@ -2,19 +2,38 @@
 
 ## Challenge materials status
 
-As of 2026-12-06, web searches did not locate authoritative terms for the referenced GeeksforGeeks × OpenAI “1-Month Build Challenge”, its alleged 100-point rubric, deadline, or exact submission requirements. Search results included a separate invite-only GeeksforGeeks “Build with Codex” promotion and unrelated OpenAI Build Week materials; neither is used as the target rubric. These competition details remain **unverified**. Supply official materials when available and update this checklist before submission.
+As checked on 2026-12-07, the official [Build with Codex page](https://www.geeksforgeeks.org/build-with-codex/) describes an invite-only program for working tech professionals, a 90-minute live build across five checkpoints, and a one-month contest. Its [access and challenge page](https://www.geeksforgeeks.org/build-with-codex-access-code) publishes a 100-point rubric, required submission artifacts, and a one-month-from-workshop deadline. The invite-specific session date, slot, and joining link remain private. The exact five checkpoint names and submission form fields are not published. The separate [OpenAI Build Week rules](https://openai.devpost.com/rules) describe a different event and are not treated as this contest's rubric.
 
 ## Evidence from the supplied ContextWeave master prompt
 
 | Prompt criterion | Observable artifact | Current status |
 |---|---|---|
 | Local JavaScript/TypeScript AST indexing | `src/parser/ast.ts`, `src/indexer/index.ts`, parser/indexer tests | Implemented; tests pass |
-| Explainable reuse candidate with provenance | `src/reuse/match.ts`, CLI `reuse` output, demo fixture | Implemented; candidates do not claim behavioral equivalence |
-| Context compilation and token accounting | `src/compressor/compiler.ts`, `contextweave compile`, compiler tests | Implemented for whole-file retrieval; demo measured 389 input / 214 output tokens (44.99% reduction) on one task; not a benchmark result |
+| Explainable reuse candidate with provenance and structural ranking | `src/reuse/match.ts`, CLI `reuse` output, demo fixture | Implemented: exact groups plus bounded Tree-sitter structural scores, kind/arity compatibility, deterministic ranking, and explicit truncation; no behavior-equivalence claim |
+| Context compilation and token accounting | `src/compressor/compiler.ts`, `contextweave compile`, compiler tests | Implemented for whole-file retrieval; see the same-task, same-budget comparative measurements in `docs/benchmarks.md`; not a provider measurement |
 | Model/reasoning advisor or authorized routing | `src/router/advisor.ts`, `contextweave route`, `examples/models.json`, router tests | Local explainable recommendation implemented; no provider calls; catalog facts are caller-maintained |
-| Dashboard | `contextweave dashboard`, `src/dashboard/render.ts`, `docs/dashboard.md`, dashboard tests | Implemented as standalone metadata-only HTML; no server or source bodies |
-| Read-only MCP adapter | `docs/mcp-integration-plan.md` | Plan documented; runtime not implemented |
-| Reproducible comparison of three retrieval strategies | `npm run benchmark`, `docs/benchmarks.md`, raw report | Implemented; two synthetic tasks, deterministic output; token volume only |
-| Tests and build | Vitest suite and TypeScript build | 40 tests pass; build passes on Node 24.22.3 |
-| Clean install and release package | lockfile, install docs, package metadata | Clean install and package dry run pass; not published |
-| Demo flow | `examples/fixture/` and CLI commands | Built CLI verified; index/reuse/compile commands work; the 1-token compile rerun returns a budget conflict with no bundle |
+| Dashboard with repository, reuse, context, token, and benchmark evidence | `contextweave dashboard`, `src/dashboard/render.ts`, `docs/dashboard.md`, dashboard tests | Implemented for an explicitly supplied validated schema-v2 report: strategy, token, latency, retention, omissions, and digest are rendered; reports are size-bounded and escaped; prior local browser walkthrough verified the main view and symbol filter; this continuation's browser reopen was blocked for the local `file:` URL |
+| Read-only MCP adapter | `src/mcp/index.ts`, `npm run mcp`, `tests/mcp.test.ts`, `docs/mcp-integration-plan.md` | `compile_context` implemented; protocol smoke passes; Codex CLI tool invocation also succeeded under a per-tool approval override and read-only sandbox |
+| Reproducible comparison of three retrieval strategies | `contextweave benchmark`, `npm run benchmark`, `docs/benchmarks.md`, raw report | Three tasks cover two synthetic examples and a pinned, MIT-licensed p-limit/yocto-queue sample; all strategies report retention, omissions, median latency, and stable digest; CLI reports required-path misses |
+| Tests and build | Vitest suite and TypeScript build | Current tree: 64 tests and build pass on Node 22.23.5; final clean-install verification on Node 22/24 is recorded in `05-verify.md` |
+| Clean install and release package | lockfile, `docs/installation.md`, package metadata | Clean installs pass on Node 22/24; local tarball installs and its CLI work on Windows x64; registry publication and other platforms unverified |
+| Demo flow | `examples/fixture/` and CLI commands | Index, exact/structural reuse, all three benchmark strategy results, successful compile, and budget-conflict paths are shown |
+
+## Official judging rubric
+
+| Public criterion | Points | ContextWeave evidence |
+|---|---:|---|
+| Lifecycle Coverage and Depth | 30 | `docs/lifecycle/01-understand.md` through `08-ship-automate.md`, plus `evidence/model-discipline-log.md` |
+| Codex Capability Use and Fit | 25 | AST compiler/reuse, benchmark tooling, CLI, and lifecycle evidence; record observable model settings only |
+| Model and Reasoning-Effort Discipline | 20 | Timestamped evidence log; observed model/effort is recorded only when available |
+| Working Result and Engineering Craft | 15 | `npm test`, build, benchmark, demo, MCP protocol smoke, and local tarball install evidence |
+| Problem Worth Solving and Originality | 10 | Local-first developer workflow, explainable AST reuse, dependency-aware token budgeting, and routing advice |
+
+The public rubric totals 100 points. It is a judging framework, not a score prediction; no ContextWeave score is claimed.
+
+## Remaining gaps
+
+- The exact five checkpoint names and submission form fields remain unpublished. The public deadline is one month from the workshop date; the invite gives a session slot and link.
+- Automated MCP protocol smoke and a real Codex CLI MCP call are recorded as separate results in `docs/lifecycle/05-verify.md`.
+- CI has not been observed on the remote provider, and registry/global installs remain unverified. Local clean installs and a local tarball consumer were tested on Windows x64 only.
+- The scorecard is public, but ContextWeave has not been evaluated by the judges. Do not claim 100/100.

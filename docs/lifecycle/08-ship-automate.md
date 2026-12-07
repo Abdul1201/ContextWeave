@@ -11,6 +11,10 @@
 - Release packaging and public publication are out of scope until explicitly requested.
 
 ## Status
-The package passes local clean install, 40 Vitest tests, TypeScript build, the repeatable CLI demo, and `npm pack --dry-run`; CI is configured but has not run on a remote provider. No publication, push, or release was requested or performed.
+The latest working tree passes 64 Vitest tests and the TypeScript build under Node 22.23.5 and Node 24.23.0 after clean installs. The current `contextweave-0.1.0.tgz` passed a fresh consumer CLI and packaged-MCP smoke. Benchmark/demo checks and a 42-file zero-finding Codex Security diff review pass. CI has no remote because this checkout has no Git remote; no push or publication was performed.
 
-The compiler milestone satisfies local exit criteria. The success path emits a bundle; the budget-conflict path exits 3 without emitting one. The benchmark milestone has a deterministic offline runner and checked-in raw results. Routing is a local recommendation only. Dashboard is a standalone report with no server; MCP is documented as a future adapter only.
+The compiler milestone satisfies local runtime exit criteria. The success path emits a bundle; the budget-conflict path exits 3 without emitting one. Structural reuse is covered by parser/reuse/CLI/dashboard tests and the demo shows exact and structural candidates. The benchmark has a deterministic offline runner, repeated latency, required-context retention, and a pinned, attributed MIT source sample. Its small fixtures do not establish production performance or answer quality. Routing is a local recommendation only. Dashboard is a standalone report with no server; MCP exposes a read-only compile tool.
+
+The dashboard browser walkthrough now verifies the actual standalone report and symbol-filter interaction using the fixture benchmark. The report was written outside the fixture and does not reference external scripts or stylesheets; remote CI and registry publication remain unverified.
+
+The 2026-12-07 working-tree diff security scan reviewed 21 changed files and found no reportable candidates. Its source-review limitations are recorded in `06-review.md` and the generated report.
