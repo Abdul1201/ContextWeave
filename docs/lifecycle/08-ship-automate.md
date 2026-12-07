@@ -11,7 +11,7 @@
 - Release packaging and public publication are out of scope until explicitly requested.
 
 ## Status
-The latest working tree passes 64 Vitest tests and the TypeScript build under Node 22.23.5 and Node 24.23.0 after clean installs. The local `contextweave-0.1.0.tgz` passed a fresh consumer CLI and packaged-MCP smoke. Benchmark/demo checks and a 42-file zero-finding Codex Security diff review pass. The public repository is [`Abdul1201/ContextWeave`](https://github.com/Abdul1201/ContextWeave); its `main` branch points to `23d45af9b65714b58c7fef74900bdfb69baadc01`.
+The latest working tree passes 64 Vitest tests and the TypeScript build under Node 22.23.5 and Node 24.23.0 after clean installs. The local `contextweave-0.1.0.tgz` passed a fresh consumer CLI and packaged-MCP smoke. Benchmark/demo checks and a 42-file zero-finding Codex Security diff review pass. The public repository is [`Abdul1201/ContextWeave`](https://github.com/Abdul1201/ContextWeave); initial source/benchmark commit `23d45af9b65714b58c7fef74900bdfb69baadc01` and the subsequent documentation handoff are pushed, with successful Node 22/24 Actions runs verified for each.
 
 The compiler milestone satisfies local runtime exit criteria. The success path emits a bundle; the budget-conflict path exits 3 without emitting one. Structural reuse is covered by parser/reuse/CLI/dashboard tests and the demo shows exact and structural candidates. The benchmark has a deterministic offline runner, repeated latency, required-context retention, and a pinned, attributed MIT source sample. Its small fixtures do not establish production performance or answer quality. Routing is a local recommendation only. Dashboard is a standalone report with no server; MCP exposes a read-only compile tool.
 
