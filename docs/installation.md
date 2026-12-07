@@ -57,7 +57,7 @@ $reportPath = Join-Path $env:TEMP 'contextweave-benchmark.json'
 .\node_modules\.bin\contextweave.cmd benchmark $repositoryPath --tasks $taskManifest --out $reportPath --json
 ```
 
-The local tarball install, `index`, and `benchmark` commands were smoke-tested in a fresh temporary consumer on Windows x64. The benchmark smoke used the checked-in task manifest and wrote its report outside the analyzed fixture. Registry publication, global installation, and remote consumer environments remain unverified.
+The local tarball install, `index`, and `benchmark` commands were smoke-tested in fresh temporary consumers on Windows x64. The benchmark smoke used the checked-in task manifest and wrote its report outside the analyzed fixture. The public GitHub tarball URL was installed and smoke-tested in a fresh consumer; npm registry publication, global installation, and other operating systems/architectures remain unverified.
 
 ### Latest local tarball evidence
 
@@ -85,7 +85,7 @@ The verified `contextweave-0.1.0.tgz` is also available at the versioned reposit
 node_modules\.bin\contextweave.cmd index C:\path\to\repository --json
 ```
 
-This is a public GitHub-hosted tarball, not an npm registry publication. The direct URL is verified against the fresh-consumer smoke after the artifact commit is pushed.
+This is a public GitHub-hosted tarball, not an npm registry publication. A fresh consumer installed from the direct URL; the download hash matched `bc0389d1135471a704da42408e88a1e3cc0a5b2ea9f2a5761d54c75fe8f6e00b`, npm installed 12 packages with zero vulnerabilities, and the CLI indexed seven fixture files with zero parser issues on Node `v24.22.3`.
 
 ## Run the local MCP server
 
