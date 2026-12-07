@@ -12,10 +12,10 @@ As checked on 2026-12-07, the official [Build with Codex page](https://www.geeks
 | Explainable reuse candidate with provenance and structural ranking | `src/reuse/match.ts`, CLI `reuse` output, demo fixture | Implemented: exact groups plus bounded Tree-sitter structural scores, kind/arity compatibility, deterministic ranking, and explicit truncation; no behavior-equivalence claim |
 | Context compilation and token accounting | `src/compressor/compiler.ts`, `contextweave compile`, compiler tests | Implemented for whole-file retrieval; see the same-task, same-budget comparative measurements in `docs/benchmarks.md`; not a provider measurement |
 | Model/reasoning advisor or authorized routing | `src/router/advisor.ts`, `contextweave route`, `examples/models.json`, router tests | Local explainable recommendation implemented; no provider calls; catalog facts are caller-maintained |
-| Dashboard with repository, reuse, context, token, and benchmark evidence | `contextweave dashboard`, `src/dashboard/render.ts`, `docs/dashboard.md`, dashboard tests | Implemented for an explicitly supplied validated schema-v2 report: strategy, token, latency, retention, omissions, and digest are rendered; reports are size-bounded and escaped; prior local browser walkthrough verified the main view and symbol filter; this continuation's browser reopen was blocked for the local `file:` URL |
+| Dashboard with repository, reuse, context, token, and benchmark evidence | `contextweave dashboard`, `src/dashboard/render.ts`, `docs/dashboard.md`, dashboard tests | Implemented for an explicitly supplied validated schema-v2 report: strategy, token, latency, retention, omissions, and digest are rendered; reports are size-bounded and escaped; localhost browser walkthrough verified the main view, all nine benchmark rows, and the `pLimit` symbol filter on 2026-12-07 |
 | Read-only MCP adapter | `src/mcp/index.ts`, `npm run mcp`, `tests/mcp.test.ts`, `docs/mcp-integration-plan.md` | `compile_context` implemented; protocol smoke passes; Codex CLI tool invocation also succeeded under a per-tool approval override and read-only sandbox |
 | Reproducible comparison of three retrieval strategies | `contextweave benchmark`, `npm run benchmark`, `docs/benchmarks.md`, raw report | Three tasks cover two synthetic examples and a pinned, MIT-licensed p-limit/yocto-queue sample; all strategies report retention, omissions, median latency, and stable digest; CLI reports required-path misses |
-| Tests and build | Vitest suite and TypeScript build | Current tree: 64 tests and build pass on Node 22.23.5; final clean-install verification on Node 22/24 is recorded in `05-verify.md` |
+| Tests and build | Vitest suite and TypeScript build | Current tree: 64 tests and build pass on Node 24.22.3; clean-install/test/build evidence across Node 22 and 24 is recorded in `05-verify.md` |
 | Clean install and release package | lockfile, `docs/installation.md`, package metadata | Clean installs pass on Node 22/24; local tarball installs and its CLI work on Windows x64; registry publication and other platforms unverified |
 | Demo flow | `examples/fixture/` and CLI commands | Index, exact/structural reuse, all three benchmark strategy results, successful compile, and budget-conflict paths are shown |
 
@@ -30,6 +30,14 @@ As checked on 2026-12-07, the official [Build with Codex page](https://www.geeks
 | Problem Worth Solving and Originality | 10 | Local-first developer workflow, explainable AST reuse, dependency-aware token budgeting, and routing advice |
 
 The public rubric totals 100 points. It is a judging framework, not a score prediction; no ContextWeave score is claimed.
+
+## Official submission checklist
+
+| Published requirement | Current evidence | Status |
+|---|---|---|
+| Public GitHub repository with commit history and `AGENTS.md` | Local Git history and [`AGENTS.md`](../AGENTS.md) are present; no Git remote is configured | Incomplete pending repository URL and explicit push authorization |
+| Codex Evidence Pack of lifecycle stages and models used | [`evidence/README.md`](../evidence/README.md), lifecycle records, and [`model-discipline-log.md`](../evidence/model-discipline-log.md) | Prepared locally; observed model/effort is recorded only when observable |
+| Live URL or runnable release | Local `contextweave-0.1.0.tgz` install and CLI/MCP smoke are documented in [`installation.md`](installation.md) | Local runnable tarball verified; no public release or URL |
 
 ## Remaining gaps
 

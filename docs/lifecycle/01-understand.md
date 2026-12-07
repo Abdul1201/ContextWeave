@@ -39,7 +39,7 @@
 ## Challenge materials audit — 2026-12-07
 - The official GfG × OpenAI page describes a 90-minute live build with five unnamed checkpoints and a month-long contest. The invite supplies session date/slot/link, and the public page says submissions remain open for a short but unspecified period after the session.
 - The official access/challenge page now publishes the 100-point judging rubric, the public submission artifacts, and the deadline as one month from the workshop. The exact five checkpoint names, submission form fields, and invite-specific schedule remain unpublished/private.
-- The dashboard walkthrough is recorded in `05-verify.md`; its file-based artifact could not be reopened in the current browser policy. The MCP protocol and real Codex CLI call have both been verified and are separately recorded.
+- The dashboard walkthrough is recorded in `05-verify.md`; a later localhost-served report was successfully opened and its benchmark rows and symbol filter were verified in-browser. The MCP protocol smoke and real Codex CLI call have both been verified and are separately recorded.
 
 ## Goal
 Bootstrap ContextWeave in the empty `D:\ContextWeave` workspace as a local-first context compiler for JavaScript and TypeScript repositories. The first milestone is the Day 1 CLI workflow: parse a fixture, index symbols and imports, and explain a reuse candidate.
