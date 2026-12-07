@@ -1,0 +1,23 @@
+diff --git a/source/core/Ky.ts b/source/core/Ky.ts
+index 1b33523..478ad41 100644
+--- a/source/core/Ky.ts
++++ b/source/core/Ky.ts
+@@ -77 +77 @@ export class Ky {
+-				return ky._stream(response.clone(), ky._options.onDownloadProgress);
++				return ky._decorateResponse(ky._stream(response.clone(), ky._options.onDownloadProgress));
+@@ -105 +105 @@ export class Ky {
+-						return options.parseJson(await response.text());
++						return options.parseJson(await response.text(), response);
+@@ -250 +250 @@ export class Ky {
+-			response.json = async () => this._options.parseJson!(await response.text());
++			response.json = async () => this._options.parseJson!(await response.text(), response);
+diff --git a/source/types/options.ts b/source/types/options.ts
+index 1142617..5a0df40 100644
+--- a/source/types/options.ts
++++ b/source/types/options.ts
+@@ -41 +41 @@ export type KyOptions = {
+-	User-defined JSON-parsing function.
++	User-defined JSON-parsing function that receives the body text and the `Response` it was read from.
+@@ -59 +59 @@ export type KyOptions = {
+-	parseJson?: (text: string) => unknown;
++	parseJson?: (text: string, response: Response) => unknown;

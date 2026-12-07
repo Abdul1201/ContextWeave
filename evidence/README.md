@@ -21,6 +21,8 @@ Prepared 2026-12-07 for the one-month Build with Codex challenge. This index lin
 
 ## Reproduction and engineering evidence
 
+- [Ky coding comparison](ky-study/README.md) with the frozen protocol, Codex transcripts, saved patches and grading commands that require no model call
+
 - [Two-minute demo and judge questions](../docs/demo.md)
 - [Benchmark method, strategy results, task manifests, and stable content digest](../docs/benchmarks.md) and [`benchmarks/results/contextweave-fixture.json`](../benchmarks/results/contextweave-fixture.json)
 - [Clean install, local tarball checksum/package contents, consumer CLI, and MCP package smoke](../docs/installation.md)

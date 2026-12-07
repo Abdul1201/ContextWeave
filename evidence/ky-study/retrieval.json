@@ -1,0 +1,609 @@
+{
+  "task": "parseJson",
+  "budget": 40000,
+  "sourceFiles": 34,
+  "indexingMs": 1386.6863999999998,
+  "taskOnlyMs": 343.0693000000001,
+  "mcpMs": 2197.8229999999994,
+  "a": {
+    "product": "ContextWeave",
+    "command": "compile",
+    "task": "parseJson",
+    "budget": 40000,
+    "encoding": "cl100k_base",
+    "inputTokenEstimate": 34672,
+    "outputTokenEstimate": 3673,
+    "reductionPercentage": 89.41,
+    "selectedFiles": [
+      {
+        "path": "test/helpers/parse-body.ts",
+        "roles": [
+          "task_match"
+        ],
+        "matchedTerms": [
+          "parsejson"
+        ],
+        "relevanceScore": 5
+      },
+      {
+        "path": "test/hooks.ts",
+        "roles": [
+          "task_match"
+        ],
+        "matchedTerms": [
+          "parsejson"
+        ],
+        "relevanceScore": 5
+      }
+    ],
+    "omittedFiles": [
+      {
+        "path": ".editorconfig",
+        "reason": "unsupported file type"
+      },
+      {
+        "path": ".git/",
+        "reason": "directory excluded by ContextWeave defaults"
+      },
+      {
+        "path": ".gitattributes",
+        "reason": "unsupported file type"
+      },
+      {
+        "path": ".github/funding.yml",
+        "reason": "unsupported file type"
+      },
+      {
+        "path": ".github/security.md",
+        "reason": "unsupported file type"
+      },
+      {
+        "path": ".github/workflows/main.yml",
+        "reason": "unsupported file type"
+      },
+      {
+        "path": ".gitignore",
+        "reason": "unsupported file type"
+      },
+      {
+        "path": ".npmrc",
+        "reason": "unsupported file type"
+      },
+      {
+        "path": "license",
+        "reason": "unsupported file type"
+      },
+      {
+        "path": "media/logo.ai",
+        "reason": "unsupported file type"
+      },
+      {
+        "path": "media/logo.png",
+        "reason": "unsupported file type"
+      },
+      {
+        "path": "media/logo.svg",
+        "reason": "unsupported file type"
+      },
+      {
+        "path": "package.json",
+        "reason": "not selected by task retrieval"
+      },
+      {
+        "path": "readme.md",
+        "reason": "unsupported file type"
+      },
+      {
+        "path": "source/core/constants.ts",
+        "reason": "not selected by task retrieval"
+      },
+      {
+        "path": "source/core/Ky.ts",
+        "reason": "not selected by task retrieval"
+      },
+      {
+        "path": "source/errors/HTTPError.ts",
+        "reason": "not selected by task retrieval"
+      },
+      {
+        "path": "source/errors/TimeoutError.ts",
+        "reason": "not selected by task retrieval"
+      },
+      {
+        "path": "source/index.ts",
+        "reason": "not selected by task retrieval"
+      },
+      {
+        "path": "source/types/common.ts",
+        "reason": "not selected by task retrieval"
+      },
+      {
+        "path": "source/types/hooks.ts",
+        "reason": "not selected by task retrieval"
+      },
+      {
+        "path": "source/types/ky.ts",
+        "reason": "not selected by task retrieval"
+      },
+      {
+        "path": "source/types/options.ts",
+        "reason": "not selected by task retrieval"
+      },
+      {
+        "path": "source/types/request.ts",
+        "reason": "not selected by task retrieval"
+      },
+      {
+        "path": "source/types/response.ts",
+        "reason": "not selected by task retrieval"
+      },
+      {
+        "path": "source/types/ResponsePromise.ts",
+        "reason": "not selected by task retrieval"
+      },
+      {
+        "path": "source/types/retry.ts",
+        "reason": "not selected by task retrieval"
+      },
+      {
+        "path": "source/utils/delay.ts",
+        "reason": "not selected by task retrieval"
+      },
+      {
+        "path": "source/utils/is.ts",
+        "reason": "not selected by task retrieval"
+      },
+      {
+        "path": "source/utils/merge.ts",
+        "reason": "not selected by task retrieval"
+      },
+      {
+        "path": "source/utils/normalize.ts",
+        "reason": "not selected by task retrieval"
+      },
+      {
+        "path": "source/utils/options.ts",
+        "reason": "not selected by task retrieval"
+      },
+      {
+        "path": "source/utils/timeout.ts",
+        "reason": "not selected by task retrieval"
+      },
+      {
+        "path": "source/utils/types.ts",
+        "reason": "not selected by task retrieval"
+      },
+      {
+        "path": "test/browser.ts",
+        "reason": "not selected by task retrieval"
+      },
+      {
+        "path": "test/fetch.ts",
+        "reason": "not selected by task retrieval"
+      },
+      {
+        "path": "test/headers.ts",
+        "reason": "not selected by task retrieval"
+      },
+      {
+        "path": "test/helpers/create-http-test-server.ts",
+        "reason": "not selected by task retrieval"
+      },
+      {
+        "path": "test/helpers/index.ts",
+        "reason": "not selected by task retrieval"
+      },
+      {
+        "path": "test/helpers/with-page.ts",
+        "reason": "not selected by task retrieval"
+      },
+      {
+        "path": "test/helpers/with-performance.ts",
+        "reason": "not selected by task retrieval"
+      },
+      {
+        "path": "test/http-error.ts",
+        "reason": "not selected by task retrieval"
+      },
+      {
+        "path": "test/main.ts",
+        "reason": "not selected by task retrieval"
+      },
+      {
+        "path": "test/methods.ts",
+        "reason": "not selected by task retrieval"
+      },
+      {
+        "path": "test/prefix-url.ts",
+        "reason": "not selected by task retrieval"
+      },
+      {
+        "path": "test/retry.ts",
+        "reason": "not selected by task retrieval"
+      },
+      {
+        "path": "tsconfig.dist.json",
+        "reason": "unsupported file type"
+      },
+      {
+        "path": "tsconfig.json",
+        "reason": "unsupported file type"
+      }
+    ],
+    "missingRequiredFiles": [],
+    "unresolvedImports": [],
+    "syntaxIssues": [],
+    "budgetConflict": null,
+    "status": "ready",
+    "requiredRetained": []
+  },
+  "b": {
+    "product": "ContextWeave",
+    "command": "compile",
+    "task": "parseJson",
+    "budget": 40000,
+    "encoding": "cl100k_base",
+    "inputTokenEstimate": 34672,
+    "outputTokenEstimate": 34619,
+    "reductionPercentage": 0.15,
+    "selectedFiles": [
+      {
+        "path": "package.json",
+        "roles": [
+          "project_metadata"
+        ],
+        "matchedTerms": [],
+        "relevanceScore": 0
+      },
+      {
+        "path": "source/core/constants.ts",
+        "roles": [
+          "dependency"
+        ],
+        "matchedTerms": [],
+        "relevanceScore": 0
+      },
+      {
+        "path": "source/core/Ky.ts",
+        "roles": [
+          "dependency"
+        ],
+        "matchedTerms": [],
+        "relevanceScore": 0
+      },
+      {
+        "path": "source/errors/HTTPError.ts",
+        "roles": [
+          "dependency"
+        ],
+        "matchedTerms": [],
+        "relevanceScore": 0
+      },
+      {
+        "path": "source/errors/TimeoutError.ts",
+        "roles": [
+          "dependency"
+        ],
+        "matchedTerms": [],
+        "relevanceScore": 0
+      },
+      {
+        "path": "source/index.ts",
+        "roles": [
+          "dependency"
+        ],
+        "matchedTerms": [],
+        "relevanceScore": 0
+      },
+      {
+        "path": "source/types/common.ts",
+        "roles": [
+          "dependency"
+        ],
+        "matchedTerms": [],
+        "relevanceScore": 0
+      },
+      {
+        "path": "source/types/hooks.ts",
+        "roles": [
+          "dependency"
+        ],
+        "matchedTerms": [],
+        "relevanceScore": 0
+      },
+      {
+        "path": "source/types/ky.ts",
+        "roles": [
+          "dependency"
+        ],
+        "matchedTerms": [],
+        "relevanceScore": 0
+      },
+      {
+        "path": "source/types/options.ts",
+        "roles": [
+          "dependency"
+        ],
+        "matchedTerms": [],
+        "relevanceScore": 0
+      },
+      {
+        "path": "source/types/request.ts",
+        "roles": [
+          "dependency"
+        ],
+        "matchedTerms": [],
+        "relevanceScore": 0
+      },
+      {
+        "path": "source/types/response.ts",
+        "roles": [
+          "dependency"
+        ],
+        "matchedTerms": [],
+        "relevanceScore": 0
+      },
+      {
+        "path": "source/types/ResponsePromise.ts",
+        "roles": [
+          "dependency"
+        ],
+        "matchedTerms": [],
+        "relevanceScore": 0
+      },
+      {
+        "path": "source/types/retry.ts",
+        "roles": [
+          "dependency"
+        ],
+        "matchedTerms": [],
+        "relevanceScore": 0
+      },
+      {
+        "path": "source/utils/delay.ts",
+        "roles": [
+          "dependency"
+        ],
+        "matchedTerms": [],
+        "relevanceScore": 0
+      },
+      {
+        "path": "source/utils/is.ts",
+        "roles": [
+          "dependency"
+        ],
+        "matchedTerms": [],
+        "relevanceScore": 0
+      },
+      {
+        "path": "source/utils/merge.ts",
+        "roles": [
+          "dependency"
+        ],
+        "matchedTerms": [],
+        "relevanceScore": 0
+      },
+      {
+        "path": "source/utils/normalize.ts",
+        "roles": [
+          "dependency"
+        ],
+        "matchedTerms": [],
+        "relevanceScore": 0
+      },
+      {
+        "path": "source/utils/options.ts",
+        "roles": [
+          "dependency"
+        ],
+        "matchedTerms": [],
+        "relevanceScore": 0
+      },
+      {
+        "path": "source/utils/timeout.ts",
+        "roles": [
+          "dependency"
+        ],
+        "matchedTerms": [],
+        "relevanceScore": 0
+      },
+      {
+        "path": "source/utils/types.ts",
+        "roles": [
+          "dependency"
+        ],
+        "matchedTerms": [],
+        "relevanceScore": 0
+      },
+      {
+        "path": "test/browser.ts",
+        "roles": [
+          "related_test"
+        ],
+        "matchedTerms": [],
+        "relevanceScore": 0
+      },
+      {
+        "path": "test/fetch.ts",
+        "roles": [
+          "related_test"
+        ],
+        "matchedTerms": [],
+        "relevanceScore": 0
+      },
+      {
+        "path": "test/headers.ts",
+        "roles": [
+          "related_test"
+        ],
+        "matchedTerms": [],
+        "relevanceScore": 0
+      },
+      {
+        "path": "test/helpers/create-http-test-server.ts",
+        "roles": [
+          "dependency"
+        ],
+        "matchedTerms": [],
+        "relevanceScore": 0
+      },
+      {
+        "path": "test/helpers/index.ts",
+        "roles": [
+          "related_test"
+        ],
+        "matchedTerms": [],
+        "relevanceScore": 0
+      },
+      {
+        "path": "test/helpers/parse-body.ts",
+        "roles": [
+          "dependency",
+          "task_match"
+        ],
+        "matchedTerms": [
+          "parsejson"
+        ],
+        "relevanceScore": 5
+      },
+      {
+        "path": "test/helpers/with-page.ts",
+        "roles": [
+          "dependency"
+        ],
+        "matchedTerms": [],
+        "relevanceScore": 0
+      },
+      {
+        "path": "test/helpers/with-performance.ts",
+        "roles": [
+          "dependency"
+        ],
+        "matchedTerms": [],
+        "relevanceScore": 0
+      },
+      {
+        "path": "test/hooks.ts",
+        "roles": [
+          "related_test",
+          "task_match"
+        ],
+        "matchedTerms": [
+          "parsejson"
+        ],
+        "relevanceScore": 5
+      },
+      {
+        "path": "test/http-error.ts",
+        "roles": [
+          "related_test"
+        ],
+        "matchedTerms": [],
+        "relevanceScore": 0
+      },
+      {
+        "path": "test/main.ts",
+        "roles": [
+          "related_test"
+        ],
+        "matchedTerms": [],
+        "relevanceScore": 0
+      },
+      {
+        "path": "test/methods.ts",
+        "roles": [
+          "related_test"
+        ],
+        "matchedTerms": [],
+        "relevanceScore": 0
+      },
+      {
+        "path": "test/prefix-url.ts",
+        "roles": [
+          "related_test"
+        ],
+        "matchedTerms": [],
+        "relevanceScore": 0
+      },
+      {
+        "path": "test/retry.ts",
+        "roles": [
+          "related_test"
+        ],
+        "matchedTerms": [],
+        "relevanceScore": 0
+      }
+    ],
+    "omittedFiles": [
+      {
+        "path": ".editorconfig",
+        "reason": "unsupported file type"
+      },
+      {
+        "path": ".git/",
+        "reason": "directory excluded by ContextWeave defaults"
+      },
+      {
+        "path": ".gitattributes",
+        "reason": "unsupported file type"
+      },
+      {
+        "path": ".github/funding.yml",
+        "reason": "unsupported file type"
+      },
+      {
+        "path": ".github/security.md",
+        "reason": "unsupported file type"
+      },
+      {
+        "path": ".github/workflows/main.yml",
+        "reason": "unsupported file type"
+      },
+      {
+        "path": ".gitignore",
+        "reason": "unsupported file type"
+      },
+      {
+        "path": ".npmrc",
+        "reason": "unsupported file type"
+      },
+      {
+        "path": "license",
+        "reason": "unsupported file type"
+      },
+      {
+        "path": "media/logo.ai",
+        "reason": "unsupported file type"
+      },
+      {
+        "path": "media/logo.png",
+        "reason": "unsupported file type"
+      },
+      {
+        "path": "media/logo.svg",
+        "reason": "unsupported file type"
+      },
+      {
+        "path": "readme.md",
+        "reason": "unsupported file type"
+      },
+      {
+        "path": "tsconfig.dist.json",
+        "reason": "unsupported file type"
+      },
+      {
+        "path": "tsconfig.json",
+        "reason": "unsupported file type"
+      }
+    ],
+    "missingRequiredFiles": [],
+    "unresolvedImports": [],
+    "syntaxIssues": [],
+    "budgetConflict": null,
+    "status": "ready",
+    "requiredRetained": [
+      "source/core/Ky.ts",
+      "source/types/options.ts"
+    ]
+  }
+}

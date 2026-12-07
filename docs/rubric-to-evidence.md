@@ -31,6 +31,8 @@ As checked on 2026-12-07, the official [Build with Codex page](https://www.geeks
 
 The public rubric totals 100 points. It is a judging framework, not a score prediction; no ContextWeave score is claimed.
 
+The [Ky coding comparison](../evidence/ky-study/README.md) maps the documented developer workflow, controlled Codex sessions, measured retrieval, independent grading and external tool comparison to the five criteria.
+
 ## Official submission checklist
 
 | Published requirement | Current evidence | Status |
