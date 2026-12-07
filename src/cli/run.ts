@@ -124,6 +124,7 @@ export async function runCli(args: string[], output: Output = defaultOutput): Pr
           outputTokenEstimate: compilation.outputTokenEstimate,
           reductionPercentage: compilation.reductionPercentage,
           selectedFiles: compilation.selectedFiles.map(({ path: filePath, roles }) => ({ path: filePath, roles })),
+          omittedDependencies: compilation.omittedDependencies,
         },
         route: {
           status: route.status,
@@ -180,6 +181,9 @@ export async function runCli(args: string[], output: Output = defaultOutput): Pr
       else if (result.status === "ready" && result.bundle) {
         output.stderr(`ContextWeave compile ready: input≈${result.inputTokenEstimate}, output=${result.outputTokenEstimate}, reduction=${result.reductionPercentage ?? "n/a"}% (${result.encoding}).`);
         output.stderr(`Included ${result.selectedFiles.length} file(s); omitted ${result.omittedFiles.length} file(s).`);
+        for (const { fromPath, path: dependency, reason } of result.omittedDependencies) {
+          output.stderr(`  omitted local dependency ${dependency} (imported by ${fromPath}): ${reason}`);
+        }
         output.stdout(result.bundle, false);
       } else {
         output.stderr(`ContextWeave compile ${result.status}: input≈${result.inputTokenEstimate}, candidate=${result.outputTokenEstimate ?? "unavailable"}, budget=${result.budget}.`);

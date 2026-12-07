@@ -24,6 +24,10 @@ export interface ContextOmission {
   reason: string;
 }
 
+export interface OmittedContextDependency extends ContextOmission {
+  fromPath: string;
+}
+
 export interface UnresolvedContextImport {
   fromPath: string;
   specifier: string;
@@ -43,6 +47,7 @@ export interface CompileResult {
   reductionPercentage: number | null;
   selectedFiles: SelectedContextFile[];
   omittedFiles: ContextOmission[];
+  omittedDependencies: OmittedContextDependency[];
   missingRequiredFiles: string[];
   unresolvedImports: UnresolvedContextImport[];
   syntaxIssues: Array<{ path: string; startLine: number; endLine: number; kind: string }>;
@@ -250,6 +255,7 @@ export function compileContext(index: RepositoryIndex, options: CompileOptions):
       reductionPercentage: null,
       selectedFiles: [],
       omittedFiles: omittedFiles.sort((left, right) => left.path.localeCompare(right.path)),
+      omittedDependencies: [],
       missingRequiredFiles: [],
       unresolvedImports: [],
       syntaxIssues: [],
@@ -428,6 +434,19 @@ export function compileContext(index: RepositoryIndex, options: CompileOptions):
     }
   }
   omittedFiles.sort((left, right) => left.path.localeCompare(right.path) || left.reason.localeCompare(right.reason));
+  const omissionReasons = new Map(omittedFiles.map(({ path: filePath, reason }) => [filePath, reason]));
+  const omittedDependencies: OmittedContextDependency[] = [];
+  for (const { path: fromPath } of selectedFiles) {
+    const targets = new Set<string>();
+    for (const { specifier } of importsByPath.get(fromPath) ?? []) {
+      const resolution = resolveImport(fromPath, specifier, availablePaths);
+      if (resolution.status === "local" && !selectedPaths.has(resolution.path)) targets.add(resolution.path);
+    }
+    for (const dependency of [...targets].sort()) {
+      const reason = omissionReasons.get(dependency);
+      if (reason) omittedDependencies.push({ fromPath, path: dependency, reason });
+    }
+  }
 
   const baseResult = {
     product: "ContextWeave" as const,
@@ -440,6 +459,7 @@ export function compileContext(index: RepositoryIndex, options: CompileOptions):
     reductionPercentage: null,
     selectedFiles,
     omittedFiles,
+    omittedDependencies,
     missingRequiredFiles: missingRequiredFilesSorted,
     unresolvedImports: unresolvedImports.filter((item) => selectedPaths.has(item.fromPath))
       .sort((left, right) => left.fromPath.localeCompare(right.fromPath) || left.specifier.localeCompare(right.specifier)),

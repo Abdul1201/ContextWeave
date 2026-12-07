@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { readFileSync } from "node:fs";
 import { McpServer, type CallToolResult } from "@modelcontextprotocol/server";
 import { serveStdio } from "@modelcontextprotocol/server/stdio";
 import { z } from "zod";
@@ -10,9 +11,10 @@ const MAX_TASK_LENGTH = 10_000;
 const MAX_TOKEN_BUDGET = 1_000_000;
 const MAX_REQUIRED_PATHS = 1_000;
 const MAX_REQUIRED_PATH_LENGTH = 2_048;
+const { version } = JSON.parse(readFileSync(new URL("../../package.json", import.meta.url), "utf8")) as { version: string };
 
 function createContextWeaveMcpServer(): McpServer {
-  const server = new McpServer({ name: "ContextWeave", version: "0.1.0" });
+  const server = new McpServer({ name: "ContextWeave", version });
 
   server.registerTool(
     "compile_context",

@@ -27,6 +27,18 @@ function dashboardArgs(root: string, output: string): string[] {
 }
 
 describe("ContextWeave dashboard CLI", () => {
+  it("shows why a usable bundle omits an indexed local dependency", async () => {
+    const { root, output } = await makeProject();
+    await writeFile(path.join(root, "index.js"),
+      'import { helper } from "./helper.js"; export function answer() { return helper(); }');
+    await writeFile(path.join(root, "helper.js"), `export const helper = () => "${" x".repeat(5000)}";`);
+    const code = await runCli(dashboardArgs(root, output), { stdout: () => undefined, stderr: () => undefined });
+    const html = await readFile(output, "utf8");
+    expect(code).toBe(0);
+    expect(html).toContain("Omitted local dependencies");
+    expect(html).toContain("<td>index.js</td><td>helper.js</td><td>omitted to fit token budget</td>");
+  });
+
   it("writes a standalone metadata report outside the analyzed repository", async () => {
     const { root, output } = await makeProject();
     const code = await runCli(dashboardArgs(root, output), {

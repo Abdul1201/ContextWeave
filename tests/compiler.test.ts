@@ -60,6 +60,9 @@ describe("compileContext", () => {
     expect(optional.omittedFiles).toContainEqual({
       path: "src/shared.js", reason: "omitted to fit token budget",
     });
+    expect(optional.omittedDependencies).toEqual([{
+      fromPath: "src/format.js", path: "src/shared.js", reason: "omitted to fit token budget",
+    }]);
     expect(optional.outputTokenEstimate).toBe(getEncoding("cl100k_base").encode(optional.bundle!, [], []).length);
     expect(optional.outputTokenEstimate).toBeLessThanOrEqual(options.budget);
     expect(optional.selectedFiles.map(({ path: filePath }) => filePath)).toContain("src/AGENTS.md");

@@ -1,3 +1,5 @@
+import type { OmittedContextDependency } from "../compressor/compiler.js";
+
 export interface DashboardSymbol {
   name: string;
   kind: string;
@@ -48,6 +50,7 @@ export interface DashboardData {
     outputTokenEstimate: number | null;
     reductionPercentage: number | null;
     selectedFiles: Array<{ path: string; roles: string[] }>;
+    omittedDependencies?: OmittedContextDependency[];
   };
   route: {
     status: string;
@@ -88,6 +91,9 @@ export function renderDashboard(data: DashboardData): string {
     [file.path, file.roles.join(", ")],
     `${file.path} ${file.roles.join(" ")}`,
   )).join("\n");
+  const dependencyRows = (data.compilation.omittedDependencies ?? []).map(({ fromPath, path, reason }) =>
+    `<tr><td>${escapeHtml(fromPath)}</td><td>${escapeHtml(path)}</td><td>${escapeHtml(reason)}</td></tr>`
+  ).join("\n");
   const benchmarkRows = data.benchmark?.cases.flatMap((benchmarkCase) => benchmarkCase.measurements.map((measurement) => {
     const outputTokens = measurement.outputTokens === null ? "Unavailable" : number(measurement.outputTokens);
     const retention = measurement.requiredContext.retentionPercentage === null
@@ -175,6 +181,7 @@ export function renderDashboard(data: DashboardData): string {
         <div><p><span class="muted">Status</span></p><p><span class="status">${escapeHtml(data.compilation.status)}</span></p><p><span class="muted">Eligible baseline</span> ${number(data.compilation.inputTokenEstimate)} tokens</p><p><span class="muted">Selected bundle</span> ${outputTokens} tokens</p></div>
       </div>
       <div class="table-wrap"><table><caption>Selected files and evidence roles; source contents are not included.</caption><thead><tr><th scope="col">Path</th><th scope="col">Role</th></tr></thead><tbody>${selectedRows || "<tr><td colspan=\"2\" class=\"muted\">No selected files.</td></tr>"}</tbody></table></div>
+      ${dependencyRows ? `<div class="table-wrap"><table><caption>Omitted local dependencies</caption><thead><tr><th scope="col">Selected importer</th><th scope="col">Omitted path</th><th scope="col">Reason</th></tr></thead><tbody>${dependencyRows}</tbody></table></div>` : ""}
     </section>
     <section aria-labelledby="route-heading">
       <h2 id="route-heading">Example route recommendation</h2>

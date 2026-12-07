@@ -20,6 +20,25 @@
 
 See [`installation.md`](installation.md) for checkout setup, `npm ci`, tests, build, local tarball creation, fresh-consumer installation, and the installed binary smoke command. The [public runnable tarball](https://raw.githubusercontent.com/Abdul1201/ContextWeave/main/release/contextweave-0.1.0.tgz) is version `0.1.0`; its clean-consumer smoke is recorded as local tarball evidence, not an npm registry release. The fixture is in the [public repository](https://github.com/Abdul1201/ContextWeave/tree/main/examples/fixture), and the public [Codex Evidence Pack index](https://github.com/Abdul1201/ContextWeave/blob/main/evidence/README.md) links the lifecycle records.
 
+## Candidate demo using the installed CLI
+
+From the fresh consumer that installed `0.1.1-rc.1`, set `$checkout` to the ContextWeave source checkout, `$kyCheckout` to the pinned Ky checkout from the [installation guide](installation.md), and `$report` to a new HTML path outside Ky.
+
+```powershell
+$cw = '.\node_modules\.bin\contextweave.cmd'
+$fixture = Join-Path $checkout 'examples/fixture'
+& $cw reuse $fixture
+& $cw benchmark $fixture --tasks (Join-Path $checkout 'benchmarks/tasks.json') --json
+& $cw compile $fixture --task 'formatTitle normalizeTitle' --budget 10000 --json
+& $cw compile $fixture --task formatTitle --budget 1 --json
+$LASTEXITCODE
+& $cw compile $kyCheckout --task parseJson --budget 16000 --json
+& $cw compile $kyCheckout --task parseJson --budget 8000
+& $cw dashboard $kyCheckout --task parseJson --budget 8000 --models (Join-Path $checkout 'examples/models.json') --task-kind edit --reasoning-effort medium --output-tokens 1000 --out $report
+```
+
+The 8,000-token run emits 7,075 tokens and exposes the missing local import from `source/index.ts` to `source/core/Ky.ts`. Show that row in the dashboard alongside the budget reason. The relevance manifest and counts are in the [full follow-up matrix](../evidence/ky-study/follow-up.md).
+
 ## Judge questions
 
 - **What reuse did it find?** Exact and structural Tree-sitter candidate pairs with source locations and scores.

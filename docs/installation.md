@@ -76,6 +76,18 @@ node $npmCli install <path-to-contextweave-0.1.0.tgz>
 
 The tarball was again 36 files with SHA-256 `bc0389d1135471a704da42408e88a1e3cc0a5b2ea9f2a5761d54c75fe8f6e00b`; it included `dist/cli/index.js` and `dist/mcp/index.js` and excluded `src/` and `tests/`. The fresh consumer installed 12 packages with zero reported vulnerabilities, and the installed command reported seven indexed source files. npm-pack and consumer-install evidence is local; this is not a registry publication.
 
+## Local release candidate
+
+The candidate is `contextweave@0.1.1-rc.1`. Give a fresh consumer the `allowScripts` configuration shown above, then install the actual candidate tarball and invoke the installed Windows shim:
+
+```powershell
+npm install $candidateTarball
+.\node_modules\.bin\contextweave.cmd compile $kyCheckout --task parseJson --budget 16000 --json
+.\node_modules\.bin\contextweave.cmd compile $kyCheckout --task parseJson --budget 8000
+```
+
+Use an absolute path for `$candidateTarball` and point `$kyCheckout` at Ky v1.7.5 pinned to `f9a9f3889752d033f06335868fc44877fca04953`. For local MCP configuration, use the installed `node_modules/contextweave/dist/mcp/index.js` entrypoint under the consumer directory. [Candidate handoff](../evidence/ky-study/local-release.md)
+
 ## Public runnable tarball
 
 The verified `contextweave-0.1.0.tgz` is also available at the versioned repository path [`release/contextweave-0.1.0.tgz`](https://raw.githubusercontent.com/Abdul1201/ContextWeave/main/release/contextweave-0.1.0.tgz), with its digest in [`release/SHA256SUMS`](https://raw.githubusercontent.com/Abdul1201/ContextWeave/main/release/SHA256SUMS). Install and run it with Node.js 22.12 or newer:
