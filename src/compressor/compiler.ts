@@ -5,7 +5,10 @@ import { publicDeclarationLinks, resolveImport, type ImportResolution } from "..
 
 export const TOKEN_ENCODING = "cl100k_base" as const;
 
+export type RetrievalMode = "retention" | "aggressive";
+
 export interface CompileOptions {
+  mode?: RetrievalMode;
   task: string;
   budget: number;
   requiredPaths?: string[];
@@ -390,7 +393,7 @@ export function compileContext(index: RepositoryIndex, options: CompileOptions):
       && !index.issues.some((issue) => selection.has(issue.path))) {
       emittedBundle = serializeSelection(selection.keys());
       emittedTokens = countTokens(emittedBundle);
-      if (emittedTokens > options.budget) {
+      if (emittedTokens > options.budget && options.mode !== "retention") {
         for (const [filePath, item] of selection) {
           if (item.roles.has("instruction")) mandatory.add(filePath);
         }

@@ -3,7 +3,7 @@ import path from "node:path";
 import { indexRepository } from "../indexer/index.js";
 import { analyzeReuseCandidates } from "../reuse/match.js";
 import { isRetrievalBenchmarkReport, runRetrievalBenchmark, type RetrievalBenchmarkCase } from "../benchmark/benchmark.js";
-import { compileContext } from "../compressor/compiler.js";
+import { compileContext, type RetrievalMode } from "../compressor/compiler.js";
 import { recommendModel, type ModelProfile, type RouteRequest } from "../router/advisor.js";
 import { renderDashboard, type DashboardBenchmarkReport } from "../dashboard/render.js";
 
@@ -17,10 +17,10 @@ const HELP = `ContextWeave — Find reusable code. Build focused context.
 Usage:
   contextweave index <repository> [--json]
   contextweave reuse <repository> [--json]
-  contextweave compile <repository> --task <text> --budget <tokens> [--required <path>] [--json]
+  contextweave compile <repository> --task <text> --budget <tokens> [--mode retention|aggressive] [--required <path>] [--json]
   contextweave benchmark <repository> --tasks <manifest.json> [--out <report.json>] [--json]
   contextweave route --models <catalog.json> --task-kind <kind> --reasoning-effort <effort> --context-tokens <n> --output-tokens <n> [--json]
-  contextweave dashboard <repository> --task <text> --budget <tokens> --models <catalog.json> --task-kind <kind> --reasoning-effort <effort> --output-tokens <n> --out <report.html> [--benchmark <results.json>]
+  contextweave dashboard <repository> --task <text> --budget <tokens> [--mode retention|aggressive] --models <catalog.json> --task-kind <kind> --reasoning-effort <effort> --output-tokens <n> --out <report.html> [--benchmark <results.json>]
   contextweave --help
 
 Commands:
@@ -92,7 +92,7 @@ export async function runCli(args: string[], output: Output = defaultOutput): Pr
     }
     try {
       const index = await indexRepository(parsed.root);
-      const compilation = compileContext(index, { task: parsed.task, budget: parsed.budget });
+      const compilation = compileContext(index, { task: parsed.task, budget: parsed.budget, mode: parsed.mode });
       const models = await readModelCatalog(parsed.modelsPath);
       const benchmark = parsed.benchmarkPath ? await readBenchmarkReport(parsed.benchmarkPath) : undefined;
       const route: { status: string; explanation: string; selectedModel?: { id: string; provider: string } } = compilation.outputTokenEstimate === null
@@ -120,6 +120,7 @@ export async function runCli(args: string[], output: Output = defaultOutput): Pr
         ...(benchmark ? { benchmark } : {}),
         compilation: {
           status: compilation.status,
+          mode: parsed.mode,
           inputTokenEstimate: compilation.inputTokenEstimate,
           outputTokenEstimate: compilation.outputTokenEstimate,
           reductionPercentage: compilation.reductionPercentage,
@@ -184,7 +185,8 @@ export async function runCli(args: string[], output: Output = defaultOutput): Pr
           if (oversizedPaths.has(filePath)) output.stderr(`  omitted ${escapeTerminalControls(filePath)}: ${reason}`);
         }
       }
-      if (parsed.json) output.stdout(JSON.stringify(result, null, 2));
+      if (!parsed.json) output.stderr(`ContextWeave retrieval mode: ${parsed.options.mode}.`);
+      if (parsed.json) output.stdout(JSON.stringify({ ...result, mode: parsed.options.mode }, null, 2));
       else if (result.status === "ready" && result.bundle) {
         output.stderr(`ContextWeave compile ready: input≈${result.inputTokenEstimate}, output=${result.outputTokenEstimate}, reduction=${result.reductionPercentage ?? "n/a"}% (${result.encoding}).`);
         output.stderr(`Included ${result.selectedFiles.length} file(s); omitted ${result.omittedFiles.length} file(s).`);
@@ -397,6 +399,7 @@ function parseDashboardArguments(args: string[]): {
   root: string;
   task: string;
   budget: number;
+  mode: RetrievalMode;
   modelsPath: string;
   request: RouteRequest;
   outputPath: string;
@@ -404,7 +407,7 @@ function parseDashboardArguments(args: string[]): {
 } | { error: string } {
   const root = args[0];
   if (!root || root.startsWith("--")) return { error: "dashboard requires a repository path" };
-  const valueFlags = new Set(["--task", "--budget", "--models", "--task-kind", "--reasoning-effort", "--output-tokens", "--out", "--benchmark"]);
+  const valueFlags = new Set(["--task", "--budget", "--models", "--task-kind", "--reasoning-effort", "--output-tokens", "--out", "--benchmark", "--mode"]);
   const values = new Map<string, string>();
   for (let index = 1; index < args.length; index += 1) {
     const flag = args[index]!;
@@ -415,8 +418,10 @@ function parseDashboardArguments(args: string[]): {
     values.set(flag, value);
     index += 1;
   }
-  const missing = [...valueFlags].filter((flag) => flag !== "--benchmark" && !values.has(flag));
+  const missing = [...valueFlags].filter((flag) => flag !== "--benchmark" && flag !== "--mode" && !values.has(flag));
   if (missing.length > 0) return { error: `dashboard requires ${missing.join(", ")}` };
+  const mode = values.get("--mode") ?? "aggressive";
+  if (mode !== "retention" && mode !== "aggressive") return { error: "--mode must be retention or aggressive" };
   const budget = Number(values.get("--budget"));
   const outputTokens = Number(values.get("--output-tokens"));
   if (!Number.isSafeInteger(budget) || budget <= 0 || !Number.isSafeInteger(outputTokens) || outputTokens < 0) {
@@ -426,6 +431,7 @@ function parseDashboardArguments(args: string[]): {
     root,
     task: values.get("--task")!,
     budget,
+    mode,
     modelsPath: values.get("--models")!,
     request: {
       taskKind: values.get("--task-kind") as RouteRequest["taskKind"],
@@ -486,12 +492,13 @@ function parseRouteArguments(args: string[]): { modelsPath: string; request: Rou
 }
 
 function parseCompileArguments(args: string[]):
-  | { root: string; json: boolean; options: { task: string; budget: number; requiredPaths: string[] } }
+  | { root: string; json: boolean; options: { task: string; budget: number; requiredPaths: string[]; mode: RetrievalMode } }
   | { error: string } {
   let root: string | undefined;
   let task: string | undefined;
   let budget: number | undefined;
   const requiredPaths: string[] = [];
+  let mode: RetrievalMode = "aggressive";
   let json = false;
 
   for (let index = 0; index < args.length; index += 1) {
@@ -500,13 +507,16 @@ function parseCompileArguments(args: string[]):
       json = true;
       continue;
     }
-    if (argument === "--task" || argument === "--budget" || argument === "--required") {
+    if (argument === "--task" || argument === "--budget" || argument === "--required" || argument === "--mode") {
       const value = args[index + 1];
       if (!value || value.startsWith("--")) return { error: `${argument} requires a value.` };
       index += 1;
       if (argument === "--task") task = value;
       else if (argument === "--budget") budget = Number(value);
-      else requiredPaths.push(value);
+      else if (argument === "--mode") {
+        if (value !== "retention" && value !== "aggressive") return { error: "--mode must be retention or aggressive" };
+        mode = value;
+      } else requiredPaths.push(value);
       continue;
     }
     if (argument.startsWith("--")) return { error: `unknown compile option "${argument}".` };
@@ -517,5 +527,5 @@ function parseCompileArguments(args: string[]):
   if (!root) return { error: "compile requires one repository path." };
   if (!task?.trim()) return { error: "compile requires a non-empty --task value." };
   if (!Number.isSafeInteger(budget) || (budget ?? 0) <= 0) return { error: "--budget must be a positive integer." };
-  return { root, json, options: { task, budget: budget!, requiredPaths } };
+  return { root, json, options: { task, budget: budget!, requiredPaths, mode } };
 }

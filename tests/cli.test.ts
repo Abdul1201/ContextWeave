@@ -235,3 +235,18 @@ it("marks size-limited context incomplete and names the skipped file", async () 
   expect(text.stderr.join("\n")).toContain("index incomplete");
   expect(text.stderr.join("\n")).toContain("large.js: source file exceeds the 1 MB indexing limit");
 });
+
+it("honors the explicit retention and aggressive budget policies", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "contextweave-mode-"));
+  roots.push(root);
+  await writeFile(path.join(root, "entry.js"), 'import { helper } from "./helper.js"; export function answer() { return helper(); }');
+  await writeFile(path.join(root, "helper.js"), `export function helper() { return "${" word".repeat(400)}"; }`);
+  const args = ["compile", root, "--task", "answer", "--budget", "150", "--json", "--mode"];
+  const aggressive = capture();
+  const retention = capture();
+  expect(await runCli([...args, "aggressive"], aggressive.output)).toBe(0);
+  expect(JSON.parse(aggressive.stdout[0]!)).toMatchObject({ mode: "aggressive", status: "ready" });
+  expect(await runCli([...args, "retention"], retention.output)).toBe(3);
+  expect(JSON.parse(retention.stdout[0]!)).toMatchObject({ mode: "retention", status: "budget_conflict" });
+  expect(await runCli([...args, "invalid"], capture().output)).toBe(2);
+});

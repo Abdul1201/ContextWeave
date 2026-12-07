@@ -45,6 +45,7 @@ export interface DashboardData {
   reuseSearch: { comparisonsPerformed: number; truncated: boolean };
   benchmark?: DashboardBenchmarkReport;
   compilation: {
+    mode?: "retention" | "aggressive";
     status: string;
     inputTokenEstimate: number;
     outputTokenEstimate: number | null;
@@ -178,14 +179,14 @@ export function renderDashboard(data: DashboardData): string {
       <h2 id="compile-heading">Context compilation</h2>
       <div class="context">
         <div><p><span class="muted">Task</span></p><p>${escapeHtml(data.task)}</p><p><span class="muted">Budget</span> ${number(data.budget)} tokens</p></div>
-        <div><p><span class="muted">Status</span></p><p><span class="status">${escapeHtml(data.compilation.status)}</span></p><p><span class="muted">Eligible baseline</span> ${number(data.compilation.inputTokenEstimate)} tokens</p><p><span class="muted">Selected bundle</span> ${outputTokens} tokens</p></div>
+        <div><p><span class="muted">Mode</span> ${escapeHtml(data.compilation.mode ?? "aggressive")}</p><p>Retention keeps the full static expansion or reports a budget conflict. Aggressive can omit optional files to fit the budget.</p><p><span class="muted">Status</span></p><p><span class="status">${escapeHtml(data.compilation.status)}</span></p><p><span class="muted">Eligible baseline</span> ${number(data.compilation.inputTokenEstimate)} tokens</p><p><span class="muted">Selected bundle</span> ${outputTokens} tokens</p></div>
       </div>
       <div class="table-wrap"><table><caption>Selected files and evidence roles; source contents are not included.</caption><thead><tr><th scope="col">Path</th><th scope="col">Role</th></tr></thead><tbody>${selectedRows || "<tr><td colspan=\"2\" class=\"muted\">No selected files.</td></tr>"}</tbody></table></div>
       ${dependencyRows ? `<div class="table-wrap"><table><caption>Omitted local dependencies</caption><thead><tr><th scope="col">Selected importer</th><th scope="col">Omitted path</th><th scope="col">Reason</th></tr></thead><tbody>${dependencyRows}</tbody></table></div>` : ""}
     </section>
     <section aria-labelledby="route-heading">
       <h2 id="route-heading">Example route recommendation</h2>
-      <div class="route"><div><p><span class="muted">Status</span> ${escapeHtml(data.route.status)}</p><p><span class="muted">Sample profile</span> ${escapeHtml(selectedModel)}</p></div><p>${escapeHtml(data.route.explanation)}</p></div>
+      <div class="route"><div><p><span class="muted">Mode</span> ${escapeHtml(data.compilation.mode ?? "aggressive")}</p><p>Retention keeps the full static expansion or reports a budget conflict. Aggressive can omit optional files to fit the budget.</p><p><span class="muted">Status</span> ${escapeHtml(data.route.status)}</p><p><span class="muted">Sample profile</span> ${escapeHtml(selectedModel)}</p></div><p>${escapeHtml(data.route.explanation)}</p></div>
       <p class="muted">Illustrative local recommendation from the checked-in example catalog. No provider is contacted.</p>
     </section>
     <section aria-labelledby="benchmark-heading">
