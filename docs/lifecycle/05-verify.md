@@ -213,3 +213,5 @@
 - `scripts/demo.ps1` exited 0 and exercised indexing, reuse, all three benchmark strategies, p-limit dependency inclusion, successful compilation, and the expected budget conflict with no bundle. The script regenerates the checked-in benchmark report; its pre-run SHA-256 was preserved and restored after the demo.
 - Two isolated `node dist/cli/index.js benchmark examples/fixture --tasks benchmarks/tasks.json --out <temp-report> --json` runs reproduced digest `d8dc40d08909903f1d9e4fd7ca7a86fc65fda38549683ecb8acd8b57fd4741ae`.
 - `npm pack --dry-run --json` listed 36 package files and excluded the repository `release/` directory. No source fix was needed because the full suite and release checks passed.
+
+Public TypeScript declaration retrieval (2026-12-07) is tracked in the [frozen protocol](../../evidence/public-declarations/protocol.md).

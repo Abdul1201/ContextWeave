@@ -119,3 +119,5 @@ The audit found that the reuse module only groups exact AST fingerprints and ass
 - Also deliver a two-minute demo, clean-install commands, and evidence mapped to the public 100-point rubric. Report protocol smoke separately from real Codex host use.
 - Unknowns: host configuration may require a Codex restart or project trust; the public page does not name its five checkpoints or submission form fields. Never claim a judge score.
 - Reasoning tier: High for the protocol boundary; Low/Fast for the presentation script and rubric documentation.
+
+Public TypeScript declaration retrieval (2026-12-07) is tracked in the [frozen protocol](../../evidence/public-declarations/protocol.md).

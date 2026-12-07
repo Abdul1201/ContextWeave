@@ -1,0 +1,7 @@
+# Public declaration retrieval protocol
+
+The frozen p-map study used v7.0.8 at bc8380d3097926eb89c9dc96a94bf0d4ddc4bc03. The first lost link is selection: inventory includes index.d.ts and package.json, Tree-sitter reports zero declaration issues, and the index has declaration text and symbols but no exact pMapIterable symbol. Expansion uses AST import edges only. The package links exports.types to index.d.ts and exports.default to index.js. Without a candidate edge, serialization never sees the declaration.
+
+Separately, the 38,027-character test.js throws Invalid argument at Tree-sitter Parser.parse with string input. A 4,096-character callback input probe parses without syntax errors. Leave that parser defect outside this change and retain the frozen exclusion in the primary comparison.
+
+The comparison uses the original pMapIterable query and 16,000-token cap. The independent MIT fixture is an original JS package with an exact root export, distinct lib and contracts directories, and an unrelated declaration negative control. Freeze it before implementation. Expected selection for formatLabel is lib/entry.js and contracts/label.d.ts, with unrelated.d.ts absent. Only explicit types metadata and exact indexed targets count. Additional checks cover budget pruning, missing targets, packages without declarations, existing benchmarks, Ky, and packaged CLI/MCP. A fresh coding attempt uses only the candidate bundle and the exact frozen prompt and is reported separately.

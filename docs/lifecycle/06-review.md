@@ -89,3 +89,5 @@ Dashboard review must confirm no source or compiled bundle is embedded, all deri
 - Confirm structural features come from Tree-sitter nodes and comments/identifier/literal normalization is documented.
 - Confirm incompatible declaration kinds and callable arities are excluded, scores are labeled as syntactic similarity, and output never suggests behavioral equivalence.
 - Confirm comparison caps are visible to callers and all internal AST features remain private.
+
+Public TypeScript declaration retrieval (2026-12-07) is tracked in the [frozen protocol](../../evidence/public-declarations/protocol.md).

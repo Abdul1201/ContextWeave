@@ -224,3 +224,5 @@ Provide a local CLI that can explain where reusable JavaScript/TypeScript code l
 - Preserve the verified `npm pack` tarball and SHA-256 manifest under a versioned repository `release/` path so judges can install the exact package without npm registry publication.
 - Document direct HTTPS installation from `raw.githubusercontent.com`, the Node requirement, and checksum; verify the public URL from a fresh consumer after push.
 - Do not upload via a browser flow that requires expanding extension access to local files. Keep the package tarball out of the npm package payload and record the registry-auth limitation separately.
+
+Public TypeScript declaration retrieval (2026-12-07) is tracked in the [frozen protocol](../../evidence/public-declarations/protocol.md).

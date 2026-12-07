@@ -1,0 +1,1 @@
+{"name":"public-label-fixture","license":"MIT","type":"module","exports":{".":{"types":"./contracts/label.d.ts","import":"./lib/entry.js"}}}
